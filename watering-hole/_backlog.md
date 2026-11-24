@@ -47,6 +47,12 @@ chat.
   on its own; only series ids go in `library.txt` in the data repository (`tembo-data`). Also look over the
   existing series once in a while and add levels to chunks that have only
   one.
+- Some material has no harder level, and its series stays at one level. A
+  plain list (the Greek alphabet) has no pairs to flip. Material whose items
+  are paired with something that can be read off the item itself (each NATO
+  code word begins with its letter) counts as a list too: as a prompt, that
+  side only cues the answer, and asking for it in reverse tests nothing.
+  Build such material in list mode with no flipped level.
 - Which direction comes first: when one side of a pair is a name being
   learned (the Muses, phobias) and the other is a plain description, the
   first level shows the name and asks for the description (Clio → history),
