@@ -26,6 +26,7 @@ Dover Beach :: Matthew Arnold | Arnold ;; 1867
 Jabberwocky :: Lewis Carroll | Carroll | Charles Dodgson | Charles Lutwidge Dodgson ;; 1871
 Because I could not stop for Death :: Emily Dickinson | Dickinson ;; 1890
 If— :: Rudyard Kipling | Kipling ;; 1910
+The Love Song of J. Alfred Prufrock :: T. S. Eliot | Eliot | Thomas Stearns Eliot ;; 1915
 The Road Not Taken :: Robert Frost | Frost ;; 1915
 Dulce et Decorum est :: Wilfred Owen | Owen ;; 1920
 The Second Coming :: W. B. Yeats | Yeats | William Butler Yeats ;; 1920
