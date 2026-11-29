@@ -12,11 +12,35 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# Ask for the new version and write it to tauri.conf.json, package.json
+# (and package-lock.json) and Cargo.toml. Pressing Enter keeps the current one.
+current=$(node -p "JSON.parse(require('fs').readFileSync('src-tauri/tauri.conf.json', 'utf8')).version")
+echo "Current version: $current"
+printf "New version (Enter to keep %s): " "$current"
+read -r version
+version=${version:-$current}
+if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  echo "Not a version of the form X.Y.Z: $version" >&2
+  exit 1
+fi
+if [ "$version" != "$current" ]; then
+  if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+    echo "Tag v$version already exists." >&2
+    exit 1
+  fi
+  node -e "
+    const fs = require('fs'), f = 'src-tauri/tauri.conf.json';
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/\"version\": \"[^\"]*\"/, '\"version\": \"$version\"'));
+  "
+  npm version "$version" --no-git-tag-version --allow-same-version >/dev/null
+  sed -i '' "1,/^version = /s/^version = \".*\"/version = \"$version\"/" src-tauri/Cargo.toml
+  echo "Set version to $version"
+fi
+
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm install --no-audit --no-fund
 npx tauri build --bundles app --target universal-apple-darwin
 
-version=$(node -p "JSON.parse(require('fs').readFileSync('src-tauri/tauri.conf.json', 'utf8')).version")
 app=src-tauri/target/universal-apple-darwin/release/bundle/macos/Tembo.app
 zip=src-tauri/target/Tembo-$version.zip
 rm -f "$zip"

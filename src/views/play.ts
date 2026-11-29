@@ -308,9 +308,11 @@ function playDiagram(quiz: Quiz): void {
   const inputs = new Map<number, HTMLInputElement>();
   const settled = (idx: number) => found(idx) || session.locked.has(idx);
   const open = () => order.filter((idx) => !settled(idx));
-  const nextOpen = (after: number) => {
-    for (let k = 1; k < order.length; k++) {
-      const idx = (after + k) % order.length;
+  // dir is 1 for forward, -1 for backward (Shift+Enter, like Shift+Tab).
+  const nextOpen = (after: number, dir = 1) => {
+    const n = order.length;
+    for (let k = 1; k < n; k++) {
+      const idx = (((after + dir * k) % n) + n) % n;
       if (!settled(idx)) return inputs.get(idx) ?? null;
     }
     return null;
@@ -320,23 +322,23 @@ function playDiagram(quiz: Quiz): void {
   // inside a typed answer.
   const ARROWS: Record<string, [number, number]> = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 
-  function submit(idx: number): void {
+  function submit(idx: number, dir = 1): void {
     const input = inputs.get(idx)!;
-    if (input.value.trim() === "") { focusBox(nextOpen(idx)); return; }
+    if (input.value.trim() === "") { focusBox(nextOpen(idx, dir)); return; }
     if (matchesItem(input.value, quiz.items[idx])) {
       const typed = input.value;
       const shown = answer(idx);
       input.replaceWith(shown);
       inputs.delete(idx);
       display.nodeOf.get(idx)!.classList.add("found");
-      const next = nextOpen(idx);
+      const next = nextOpen(idx, dir);
       if (markFound(session, idx, typed)) shown.append(firstMark());
       focusBox(next);
     } else if (wrongGuess(session, input, idx)) {
       input.replaceWith(lockedAnswer(session, idx, "dnode-answer"));
       inputs.delete(idx);
       display.nodeOf.get(idx)!.classList.add("locked");
-      const next = nextOpen(idx);
+      const next = nextOpen(idx, dir);
       if (allSettled(session)) session.finish(false);
       else focusBox(next);
     }
@@ -349,7 +351,7 @@ function playDiagram(quiz: Quiz): void {
     input.addEventListener("input", fit);
     input.addEventListener("focus", () => { session.timing[idx].focusedMs = session.elapsedMs(); });
     input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); submit(idx); return; }
+      if (e.key === "Enter") { e.preventDefault(); submit(idx, e.shiftKey ? -1 : 1); return; }
       if (e.key === "Escape") { input.value = ""; fit(); return; }
       const dir = ARROWS[e.key];
       const vertical = e.key === "ArrowUp" || e.key === "ArrowDown";
@@ -421,19 +423,21 @@ function playPrompt(quiz: Quiz): void {
   let inputs = new Map<number, AnswerBox>();
   let switching = false;
 
-  function nextUnanswered(after: number): AnswerBox | null {
+  // dir is 1 for forward, -1 for backward (Shift+Enter, like Shift+Tab).
+  function nextUnanswered(after: number, dir = 1): AnswerBox | null {
     const pos = order.indexOf(after);
-    for (let k = 1; k <= order.length; k++) {
-      const idx = order[(pos + k) % order.length];
+    const n = order.length;
+    for (let k = 1; k <= n; k++) {
+      const idx = order[(((pos + dir * k) % n) + n) % n];
       if (!settled(idx) && idx !== after) return inputs.get(idx) ?? null;
     }
     return null;
   }
   const firstUnanswered = () => inputs.get(order.find((idx) => !settled(idx)) ?? -1) ?? null;
 
-  function submit(idx: number): void {
+  function submit(idx: number, dir = 1): void {
     const input = inputs.get(idx)!;
-    if (input.value.trim() === "") { focusBox(nextUnanswered(idx)); return; }
+    if (input.value.trim() === "") { focusBox(nextUnanswered(idx, dir)); return; }
     if (matchesItem(input.value, quiz.items[idx])) {
       const typed = input.value;
       drafts.delete(idx);
@@ -441,14 +445,14 @@ function playPrompt(quiz: Quiz): void {
       const shown = h("div", { class: "card-answer accepted" }, quiz.items[idx].canonical);
       input.replaceWith(shown);
       inputs.delete(idx);
-      const next = nextUnanswered(idx);
+      const next = nextUnanswered(idx, dir);
       if (markFound(session, idx, typed)) shown.append(" ", firstMark());
       focusBox(next);
     } else if (wrongGuess(session, input, idx)) {
       drafts.delete(idx);
       input.replaceWith(lockedAnswer(session, idx, "card-answer"));
       inputs.delete(idx);
-      const next = nextUnanswered(idx);
+      const next = nextUnanswered(idx, dir);
       if (allSettled(session)) session.finish(false);
       else focusBox(next);
     }
@@ -465,7 +469,7 @@ function playPrompt(quiz: Quiz): void {
     });
     input.addEventListener("keydown", (ev) => {
       const e = ev as KeyboardEvent;
-      if (e.key === "Enter") { e.preventDefault(); submit(idx); }
+      if (e.key === "Enter") { e.preventDefault(); submit(idx, e.shiftKey ? -1 : 1); }
       if (e.key === "Escape") { input.value = ""; drafts.delete(idx); }
     });
     inputs.set(idx, input);
