@@ -1,0 +1,17 @@
+chunk: 27 BC–AD 96
+mode: list
+pass: 100
+answer-label: Emperor
+wiki-answer: {answer}
+---
+Augustus | Octavian | Octavius | Caesar Augustus
+Tiberius
+Caligula | Gaius | Gaius Caesar
+Claudius
+Nero
+Galba
+Otho
+Vitellius
+Vespasian | Vespasianus
+Titus
+Domitian | Domitianus

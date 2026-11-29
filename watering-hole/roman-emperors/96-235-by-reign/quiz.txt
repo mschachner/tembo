@@ -1,0 +1,24 @@
+chunk: 96–235
+level: by reign
+mode: prompt
+pass: 100
+prompt-label: Reign
+answer-label: Emperor
+wiki-answer: {answer}
+---
+96–98 :: Nerva
+98–117 :: Trajan | Traianus | Trajanus
+117–138 :: Hadrian | Hadrianus
+138–161 :: Antoninus Pius | Antoninus
+161–180 :: Marcus Aurelius | Marcus
+161–169 :: Lucius Verus | Verus
+177–192 :: Commodus
+Jan–Mar 193 :: Pertinax
+Mar–Jun 193 :: Didius Julianus | Julianus
+193–211 :: Septimius Severus
+198–217 :: Caracalla
+209–211 :: Geta
+217–218 :: Macrinus
+218 :: Diadumenian | Diadumenianus
+218–222 :: Elagabalus | Heliogabalus
+222–235 :: Severus Alexander | Alexander Severus | Alexander

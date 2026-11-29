@@ -1,0 +1,22 @@
+chunk: 96–235
+mode: list
+pass: 100
+answer-label: Emperor
+wiki-answer: {answer}
+---
+Nerva
+Trajan | Traianus | Trajanus
+Hadrian | Hadrianus
+Antoninus Pius | Antoninus
+Marcus Aurelius | Marcus
+Lucius Verus | Verus
+Commodus
+Pertinax
+Didius Julianus | Julianus
+Septimius Severus
+Caracalla
+Geta
+Macrinus
+Diadumenian | Diadumenianus
+Elagabalus | Heliogabalus
+Severus Alexander | Alexander Severus | Alexander

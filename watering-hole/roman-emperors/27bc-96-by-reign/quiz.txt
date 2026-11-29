@@ -1,0 +1,19 @@
+chunk: 27 BC–AD 96
+level: by reign
+mode: prompt
+pass: 100
+prompt-label: Reign
+answer-label: Emperor
+wiki-answer: {answer}
+---
+27 BC–AD 14 :: Augustus | Octavian | Octavius | Caesar Augustus
+14–37 :: Tiberius
+37–41 :: Caligula | Gaius | Gaius Caesar
+41–54 :: Claudius
+54–68 :: Nero
+68–69 :: Galba
+Jan–Apr 69 :: Otho
+Apr–Dec 69 :: Vitellius
+69–79 :: Vespasian | Vespasianus
+79–81 :: Titus
+81–96 :: Domitian | Domitianus
