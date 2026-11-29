@@ -331,7 +331,7 @@ a.wiki.image:hover img { outline: 2px solid var(--accent); outline-offset: 2px; 
 .dnode.locked { border-color: color-mix(in srgb, var(--missed) 50%, var(--line)); }
 
 .view-toggle { display: inline-flex; gap: 2px; }
-.give-up kbd, .actions.keys kbd { margin-right: 2px; }
+.give-up kbd, .cancel kbd, .actions.keys kbd { margin-right: 2px; }
 button.give-up.armed { color: var(--missed); background: color-mix(in srgb, var(--missed) 10%, transparent); }
 .actions.keys { gap: calc(var(--u) * 0.5); }
 .actions.keys .key { font-size: 1em; padding: calc(var(--u) * 0.5) calc(var(--u) * 1); }

@@ -30,8 +30,10 @@ interface Session {
   clock: HTMLElement;
   score: HTMLElement;
   giveUp: HTMLButtonElement;
+  cancelButton: HTMLButtonElement;
   elapsedMs: () => number;
   finish: (gaveUp: boolean) => void;
+  cancel: () => void;
 }
 
 // Prompt quizzes lock an item after the configured number of wrong
@@ -54,8 +56,10 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
     clock: h("span", { class: "clock mono" }, "0:00"),
     score: h("span", { class: "score mono" }, `0 / ${quiz.items.length}`),
     giveUp: h("button", { class: "quiet give-up", onclick: () => session.finish(true) }, h("kbd", {}, "esc esc"), " Give up"),
+    cancelButton: h("button", { class: "quiet cancel", onclick: () => session.cancel() }, h("kbd", {}, "⇧esc"), " Cancel"),
     elapsedMs: () => Date.now() - session.startedAt.getTime(),
     finish,
+    cancel,
   };
   session.timer = window.setInterval(() => {
     session.clock.textContent = formatClock(session.elapsedMs() / 1000);
@@ -69,6 +73,14 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
     recordAttempt(attempt);
     if (gaveUp) sounds.giveUp(); else sounds.complete();
     onFinish(attempt);
+  }
+
+  // Leave without recording anything: the attempt never happened.
+  function cancel(): void {
+    if (session.finished) return;
+    session.finished = true;
+    window.clearInterval(session.timer);
+    nav.home();
   }
   return session;
 }
@@ -152,13 +164,14 @@ function playHeader(session: Session, toggle: Node | null = null): HTMLElement {
     { class: "play-header" },
     h("h1", {}, session.quiz.title),
     session.quiz.note ? h("p", { class: "play-note muted" }, session.quiz.note) : null,
-    h("div", { class: "status" }, session.clock, session.score, toggle, canGiveUp(session.quiz) ? session.giveUp : null),
+    h("div", { class: "status" }, session.clock, session.score, toggle, session.cancelButton, canGiveUp(session.quiz) ? session.giveUp : null),
   );
 }
 
 // Keys during play. The answer boxes handle typing, Enter and Escape (which
-// clears a box); here: Escape in an empty box, pressed twice, gives up
-// (except on the calibration quiz);
+// clears a box); here: Shift+Escape cancels the attempt without recording
+// it; Escape in an empty box, pressed twice, gives up (except on the
+// calibration quiz);
 // ⌘L switches between list and cards; and typing while no box has focus
 // goes to the first open box.
 function playKeys(session: Session, focusFirst: () => void, toggleView?: () => void): void {
@@ -170,6 +183,7 @@ function playKeys(session: Session, focusFirst: () => void, toggleView?: () => v
   };
   setKeys((e) => {
     if (session.finished) return false;
+    if (e.key === "Escape" && e.shiftKey && plainKey(e)) { disarm(); session.cancel(); return true; }
     if (e.key === "Escape" && plainKey(e) && canGiveUp(session.quiz)) {
       const box = (e.target as HTMLElement).closest?.("input, textarea") as AnswerBox | null;
       if (box && box.value !== "") { disarm(); return false; }
