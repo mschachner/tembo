@@ -1,0 +1,34 @@
+chunk: set 2
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Work
+answer-label: Composer
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Canon in D :: Johann Pachelbel | Pachelbel
+Water Music :: George Frideric Handel | Handel | George Frederick Handel | Georg Friedrich Händel
+Goldberg Variations :: Johann Sebastian Bach | Bach | J. S. Bach
+Eine kleine Nachtmusik :: Wolfgang Amadeus Mozart | Mozart
+Surprise Symphony :: Joseph Haydn | Haydn | Franz Joseph Haydn
+Für Elise :: Ludwig van Beethoven | Beethoven
+Trout Quintet :: Franz Schubert | Schubert
+Fingal's Cave :: Felix Mendelssohn | Mendelssohn | Felix Mendelssohn Bartholdy | Mendelssohn Bartholdy
+Minute Waltz :: Frédéric Chopin | Chopin | Fryderyk Chopin
+Hungarian Rhapsody No. 2 :: Franz Liszt | Liszt | Ferenc Liszt
+The Moldau :: Bedřich Smetana | Smetana
+The Carnival of the Animals :: Camille Saint-Saëns | Saint-Saëns
+Gymnopédies :: Erik Satie | Satie
+Scheherazade :: Nikolai Rimsky-Korsakov | Rimsky-Korsakov | Nikolay Rimsky-Korsakov | Rimsky-Korsakoff
+The Nutcracker :: Pyotr Ilyich Tchaikovsky | Tchaikovsky | Pyotr Tchaikovsky | Peter Tchaikovsky | Tchaikowsky | Tschaikowsky | Chaikovsky
+Also sprach Zarathustra :: Richard Strauss | Strauss | R. Strauss
+The Sorcerer's Apprentice :: Paul Dukas | Dukas
+Enigma Variations :: Edward Elgar | Elgar
+Finlandia :: Jean Sibelius | Sibelius
+The Lark Ascending :: Ralph Vaughan Williams | Vaughan Williams
+Jerusalem :: Hubert Parry | Parry | C. Hubert H. Parry | Charles Hubert Hastings Parry
+Rhapsody on a Theme of Paganini :: Sergei Rachmaninoff | Rachmaninoff | Rachmaninov | Sergei Rachmaninov | Sergey Rachmaninoff | Rachmaninof
+Sabre Dance :: Aram Khachaturian | Khachaturian | Khachaturyan | Aram Khachaturyan
+The Young Person's Guide to the Orchestra :: Benjamin Britten | Britten
+4′33″ :: John Cage | Cage

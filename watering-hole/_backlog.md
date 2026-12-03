@@ -132,7 +132,7 @@ chat.
 - [x] Poet of the poem (prompt) — added 2026-11-27 as poet-of-the-poem
 - [x] Chinese zodiac in order (prompt) — added 2026-11-28 as chinese-zodiac
 - [x] Roman emperors, Julio-Claudian to Severan (list) — added 2026-11-29 as roman-emperors
-- [ ] Pbzcbfref bs snzbhf jbexf, frg 2 (cebzcg) — arj puhax bs pbzcbfref-bs-snzbhf-jbexf
+- [x] Composers of famous works, set 2 (prompt) — new chunk of composers-of-famous-works — added 2026-12-03 as composers-of-famous-works/set-2
 - [ ] Syntf bs Rhebcr (cebzcg, vzntrf)
 - [ ] Pncvgnyf bs Nfvn, frg 1 (cebzcg) — fgnegf pncvgnyf-bs-nfvn
 - [ ] Pbzcbfre bs gur zhfvpny (cebzcg)

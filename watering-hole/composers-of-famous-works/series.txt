@@ -1,7 +1,7 @@
 title: Composers of famous works
 tags: music, composers
 levels: standard, no clues
-chunks: set 1
+chunks: set 1, set 2
 ---
 The Four Seasons => The Four Seasons (Vivaldi)
 Messiah => Messiah (Handel)
@@ -10,3 +10,12 @@ A German Requiem => A German Requiem (Brahms)
 Peer Gynt (incidental music) => Peer Gynt (Grieg)
 Clair de lune => Suite bergamasque#3. Clair de lune
 Carmina Burana => Carmina Burana (Orff)
+Canon in D => Pachelbel's Canon
+Surprise Symphony => Symphony No. 94 (Haydn)
+Fingal's Cave => The Hebrides (overture)
+The Moldau => Má vlast#Vltava
+Scheherazade => Scheherazade (Rimsky-Korsakov)
+Also sprach Zarathustra => Also sprach Zarathustra (Strauss)
+The Sorcerer's Apprentice => The Sorcerer's Apprentice (Dukas)
+The Lark Ascending => The Lark Ascending (Vaughan Williams)
+Jerusalem => And did those feet in ancient time

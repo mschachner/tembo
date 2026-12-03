@@ -1,0 +1,34 @@
+chunk: set 2
+mode: prompt
+pass: 100
+columns: Composed
+prompt-label: Work
+answer-label: Composer
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Canon in D :: Johann Pachelbel | Pachelbel ;; c. 1680–1706
+Water Music :: George Frideric Handel | Handel | George Frederick Handel | Georg Friedrich Händel ;; 1717
+Goldberg Variations :: Johann Sebastian Bach | Bach | J. S. Bach ;; 1741
+Eine kleine Nachtmusik :: Wolfgang Amadeus Mozart | Mozart ;; 1787
+Surprise Symphony :: Joseph Haydn | Haydn | Franz Joseph Haydn ;; 1791
+Für Elise :: Ludwig van Beethoven | Beethoven ;; 1810
+Trout Quintet :: Franz Schubert | Schubert ;; 1819
+Fingal's Cave :: Felix Mendelssohn | Mendelssohn | Felix Mendelssohn Bartholdy | Mendelssohn Bartholdy ;; 1830
+Minute Waltz :: Frédéric Chopin | Chopin | Fryderyk Chopin ;; 1847
+Hungarian Rhapsody No. 2 :: Franz Liszt | Liszt | Ferenc Liszt ;; 1847
+The Moldau :: Bedřich Smetana | Smetana ;; 1874
+The Carnival of the Animals :: Camille Saint-Saëns | Saint-Saëns ;; 1886
+Gymnopédies :: Erik Satie | Satie ;; 1888
+Scheherazade :: Nikolai Rimsky-Korsakov | Rimsky-Korsakov | Nikolay Rimsky-Korsakov | Rimsky-Korsakoff ;; 1888
+The Nutcracker :: Pyotr Ilyich Tchaikovsky | Tchaikovsky | Pyotr Tchaikovsky | Peter Tchaikovsky | Tchaikowsky | Tschaikowsky | Chaikovsky ;; 1891–1892
+Also sprach Zarathustra :: Richard Strauss | Strauss | R. Strauss ;; 1896
+The Sorcerer's Apprentice :: Paul Dukas | Dukas ;; 1897
+Enigma Variations :: Edward Elgar | Elgar ;; 1898–1899
+Finlandia :: Jean Sibelius | Sibelius ;; 1899
+The Lark Ascending :: Ralph Vaughan Williams | Vaughan Williams ;; 1914
+Jerusalem :: Hubert Parry | Parry | C. Hubert H. Parry | Charles Hubert Hastings Parry ;; 1916
+Rhapsody on a Theme of Paganini :: Sergei Rachmaninoff | Rachmaninoff | Rachmaninov | Sergei Rachmaninov | Sergey Rachmaninoff | Rachmaninof ;; 1934
+Sabre Dance :: Aram Khachaturian | Khachaturian | Khachaturyan | Aram Khachaturyan ;; 1942
+The Young Person's Guide to the Orchestra :: Benjamin Britten | Britten ;; 1945
+4′33″ :: John Cage | Cage ;; 1952
