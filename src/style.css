@@ -440,6 +440,11 @@ kbd {
 .quiz-row { grid-template-columns: 1.1em minmax(0, 1fr) auto auto; }
 .quiz-row .row-title { min-width: 0; overflow-wrap: break-word; }
 .quiz-row .row-meta { color: var(--fg-3); font-size: 0.85em; white-space: nowrap; }
+/* The stamp and the meta have fixed columns, so the meta lines up on the
+   right whether or not a row has a stamp. The stamp centers its elephant
+   (inline-block would leave room for descenders under it). */
+.quiz-row .stamp { grid-column: 3; display: inline-flex; align-items: center; align-self: center; }
+.quiz-row .row-meta { grid-column: 4; }
 .quiz-row:not(.playable) .row-title { color: var(--fg-2); }
 .quiz-row .marker::before { content: "○"; color: var(--fg-3); font-size: 0.8em; }
 .quiz-row.playable .marker::before { content: "●"; color: var(--accent); }

@@ -287,9 +287,13 @@ function keyPane(q: Quiz, own: AnyAttempt[], back: () => void, opts: { full: boo
   ];
   const cols = [
     // The answers take the room left over; without them, the clues do.
-    ...(withClue ? [opts.hidden ? "minmax(0, 1fr)" : "fit-content(34%)"] : []),
+    // That column is `auto`, not `1fr`: a flexible column is sized after
+    // the fit-content ones have grown, and gets nothing when they use up
+    // the width. An `auto` column grows along with them, so in a narrow
+    // window the text columns share the width and wrap.
+    ...(withClue ? [opts.hidden ? "auto" : "fit-content(34%)"] : []),
     ...data.map(() => "fit-content(20%)"),
-    ...(opts.hidden ? [] : ["minmax(0, 1fr)"]),
+    ...(opts.hidden ? [] : ["auto"]),
     ...Array.from({ length: opts.full ? 6 : 3 }, () => "max-content"),
   ];
   return tablePane({
