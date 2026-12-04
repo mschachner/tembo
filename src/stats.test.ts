@@ -7,7 +7,7 @@ import { itemStats, median, trouble } from "./stats";
 
 const quiz: Quiz = {
   path: "p", dir: "d", id: "q", title: "q", note: "", mode: "prompt", kind: "normal", retired: false, tags: [], series: "", chunk: "", level: "standard",
-  passPercent: 100, imageHeight: 72, columns: [], promptLabel: "", answerLabel: "",
+  passPercent: 100, imageHeight: 72, columns: [], promptLabel: "", answerLabel: "", order: "file",
   items: [{ canonical: "A", aliases: [], data: [] }, { canonical: "B", aliases: [], data: [] }],
 };
 

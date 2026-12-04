@@ -4,6 +4,7 @@ pass: 100
 prompt-label: Capital
 answer-label: Country
 wiki-prompt: {prompt}
+order: prompt
 ---
 Buenos Aires :: Argentina
 Sucre :: Bolivia

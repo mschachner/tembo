@@ -5,6 +5,7 @@ pass: 100
 prompt-label: Capital
 answer-label: State
 wiki-prompt: {prompt}, {answer}
+order: prompt
 ---
 Lincoln :: Nebraska
 Carson City :: Nevada

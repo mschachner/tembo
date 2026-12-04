@@ -47,6 +47,13 @@ chat.
   on its own; only series ids go in `library.txt` in the data repository (`tembo-data`). Also look over the
   existing series once in a while and add levels to chunks that have only
   one.
+- Prompt order: a prompt quiz keeps the order of its lines until it is
+  proficient, so lines listed A–Z by answer give answers away through their
+  neighbors. Write lines in an order that is part of the material (presidents,
+  rivers by length) or that gives nothing away, or set `order: prompt` (A–Z by
+  text prompt) or `order: scrambled` (image prompts, such as flags) in the
+  quiz.txt header; see "Order" in `src/quiz/format.ts`. `npm run check`
+  reports quizzes that need it.
 - Some material has no harder level, and its series stays at one level. A
   plain list (the Greek alphabet) has no pairs to flip. Material whose items
   are paired with something that can be read off the item itself (each NATO

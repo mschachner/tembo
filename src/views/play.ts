@@ -8,7 +8,7 @@ import { nav } from "../nav";
 import type { Item, Quiz } from "../quiz/format";
 import { findMatch, matchesItem } from "../quiz/match";
 import { renderScreen } from "../shell";
-import { shuffled } from "../shuffle";
+import { promptOrder } from "../quiz/order";
 import { sounds } from "../sound";
 import { answerNode, dueLabel, promptNode } from "./common";
 import { rich } from "../rich";
@@ -424,11 +424,9 @@ function playList(quiz: Quiz): void {
 }
 
 function playPrompt(quiz: Quiz): void {
-  // Prompts come in file order while you're learning a quiz, and shuffled
-  // once it's proficient (the calibration quiz is always shuffled).
-  const inOrder = quiz.items.map((_, i) => i);
-  const shuffle = quiz.kind === "calibration" || stateOf(quiz).status === "proficient";
-  const order = shuffle ? shuffled(inOrder) : inOrder;
+  // Laid out the same way on every attempt while you're learning a quiz (as
+  // its `order:` header says), and shuffled once it's proficient.
+  const order = promptOrder(quiz, stateOf(quiz).status === "proficient");
   const session = startSession(quiz, order, (attempt) => showResults(quiz, attempt, order));
   const found = (idx: number) => session.foundOrder.includes(idx);
   const settled = (idx: number) => found(idx) || session.locked.has(idx);

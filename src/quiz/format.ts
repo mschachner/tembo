@@ -8,7 +8,8 @@
 // appears once the previous chunk has been cleared, and the next level of a
 // chunk unlocks when the previous one is proficient. Level names are free
 // text; by convention a flipped level swaps prompts and answers (capital →
-// country). Order is not a level: a prompt quiz is shuffled once proficient.
+// country). Order is not a level: a prompt quiz is shuffled once proficient;
+// until then its `order:` header says how its prompts are laid out.
 //
 // series.txt:
 //
@@ -38,6 +39,7 @@
 //   wiki-prompt: Flag of {answer}   # optional; see "Wikipedia links" below
 //   wiki-answer: {answer}           # optional
 //   layout: diagram       # optional; see "Diagrams" below
+//   order: scrambled      # optional; see "Order" below
 //   ---
 //   Algeria
 //   Côte d'Ivoire | Ivory Coast        # canonical answer, then aliases
@@ -78,6 +80,22 @@
 // exactly that text, in place of what the quiz's header would give.
 // `npm run check -- --links` looks every title up on Wikipedia.
 //
+// Order. Until a prompt quiz is proficient its prompts are laid out the
+// same way on every attempt, as the `order:` header says:
+//
+//   order: file        # as the lines come (the default); right when the
+//                      # order is part of the material (presidents, rivers
+//                      # by length) or gives nothing away
+//   order: prompt      # A–Z by prompt text (text prompts only)
+//   order: scrambled   # one fixed scramble, the same on every attempt
+//
+// A quiz whose lines are A–Z by answer must not keep file order, since a
+// prompt's neighbors would give away its answer's first letter (flags of
+// countries listed A–Z). `npm run check` reports such quizzes. Use `prompt`
+// when the prompts are text and `scrambled` when they are images. Once the
+// quiz is proficient it is shuffled afresh on every attempt, whatever the
+// header says. Diagrams ignore `order:`.
+//
 // Diagrams. With `layout: diagram` the answers are nodes of a picture
 // that Tembo draws, and the lines after `---` are of three kinds:
 //
@@ -96,6 +114,7 @@
 
 export type Mode = "list" | "prompt";
 export type Kind = "normal" | "calibration";
+export type Order = "file" | "prompt" | "scrambled";
 
 export interface Prompt {
   text: string;
@@ -150,6 +169,7 @@ export interface Quiz {
   columns: string[];     // names of the per-item data columns
   promptLabel: string;   // table headings ("" for none)
   answerLabel: string;
+  order: Order;          // how prompts are laid out before the quiz is proficient
   items: Item[];
   diagram?: Diagram;     // set when `layout: diagram`
 }
@@ -338,6 +358,14 @@ export function parseQuiz(source: string, path = "", dir = "", series?: SeriesMe
     }
   }
   if (items.length === 0) throw new QuizFormatError(lines.length, "quiz has no items");
+
+  const order = (header.order ?? "file") as Order;
+  if (order !== "file" && order !== "prompt" && order !== "scrambled") {
+    throw new QuizFormatError(0, `unknown order "${header.order}"`);
+  }
+  if (order === "prompt" && items.some((it) => it.prompt?.image)) {
+    throw new QuizFormatError(0, "`order: prompt` needs text prompts; use `order: scrambled` for images");
+  }
   linkItems(items, header["wiki-prompt"], header["wiki-answer"], series?.articles);
 
   return {
@@ -358,6 +386,7 @@ export function parseQuiz(source: string, path = "", dir = "", series?: SeriesMe
     columns,
     promptLabel: header["prompt-label"] ?? "",
     answerLabel: header["answer-label"] ?? "",
+    order,
     items,
     ...(diagram ? { diagram } : {}),
   };

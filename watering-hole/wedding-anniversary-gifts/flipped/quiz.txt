@@ -3,6 +3,7 @@ mode: prompt
 pass: 100
 prompt-label: Gift
 answer-label: Anniversary
+order: prompt
 ---
 Paper :: 1st | 1 | First
 Cotton :: 2nd | 2 | Second

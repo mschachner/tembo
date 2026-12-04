@@ -5,6 +5,7 @@ pass: 100
 prompt-label: Capital
 answer-label: Country
 wiki-prompt: {prompt}
+order: prompt
 ---
 Tirana :: Albania
 Andorra la Vella :: Andorra

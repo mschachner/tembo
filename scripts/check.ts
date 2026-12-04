@@ -4,7 +4,8 @@
 // their series' grid (an unknown chunk or level, two quizzes in one cell, a
 // chunk with no first-level quiz), missing image files, answers or aliases
 // that collide within a quiz after normalization, untagged series, article
-// lines in series.txt that match no prompt or answer, and imported ids
+// lines in series.txt that match no prompt or answer, prompt quizzes in file
+// order whose answers are listed A–Z (see "Order" in format.ts), and imported ids
 // (library.txt in the data folder) that match no series. The data folder is
 // TEMBO_DATA, else where the app keeps it on a Mac.
 //
@@ -16,6 +17,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { assembleSeries, parseQuiz, parseSeries, type Quiz } from "../src/quiz/format";
 import { normalize } from "../src/quiz/match";
+import { answersInOrder, byText } from "../src/quiz/order";
 
 const root = join(import.meta.dirname, "..", "watering-hole");
 let problems = 0;
@@ -50,6 +52,14 @@ function checkQuiz(where: string, quiz: Quiz, dir: string): void {
       if (title) links.set(title, (links.get(title) ?? new Set()).add(where));
     }
   });
+  // Answers listed A–Z let a prompt's neighbors give its answer away, unless
+  // the prompts are text in the same order (letter → code word), where the
+  // prompt itself already says as much.
+  if (quiz.mode === "prompt" && !quiz.diagram && quiz.kind === "normal" && quiz.order === "file" && answersInOrder(quiz)) {
+    const texts = quiz.items.map((it) => it.prompt?.text ?? "");
+    const promptsAlike = quiz.items.every((it) => !it.prompt?.image) && texts.every((t, i) => i === 0 || byText(texts[i - 1], t) <= 0);
+    if (!promptsAlike) report(where, `answers are listed A–Z, so their order gives them away; add \`order: ${quiz.items.some((it) => it.prompt?.image) ? "scrambled" : "prompt"}\``);
+  }
 }
 
 const AGENT = { "User-Agent": "TemboQuizCheck/0.1 (https://github.com/mschachner/tembo)" };
