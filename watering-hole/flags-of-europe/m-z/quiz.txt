@@ -1,0 +1,29 @@
+chunk: M–Z
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+---
+![Malta](flags/mt.svg) :: Malta
+![Moldova](flags/md.svg) :: Moldova
+![Monaco](flags/mc.svg) :: Monaco
+![Montenegro](flags/me.svg) :: Montenegro
+![Netherlands](flags/nl.svg) :: Netherlands | The Netherlands | Holland
+![North Macedonia](flags/mk.svg) :: North Macedonia | Macedonia
+![Norway](flags/no.svg) :: Norway
+![Poland](flags/pl.svg) :: Poland
+![Portugal](flags/pt.svg) :: Portugal
+![Romania](flags/ro.svg) :: Romania
+![Russia](flags/ru.svg) :: Russia | Russian Federation
+![San Marino](flags/sm.svg) :: San Marino
+![Serbia](flags/rs.svg) :: Serbia
+![Slovakia](flags/sk.svg) :: Slovakia
+![Slovenia](flags/si.svg) :: Slovenia
+![Spain](flags/es.svg) :: Spain | España
+![Sweden](flags/se.svg) :: Sweden
+![Switzerland](flags/ch.svg) :: Switzerland
+![Ukraine](flags/ua.svg) :: Ukraine
+![United Kingdom](flags/gb.svg) :: United Kingdom | UK | Britain | Great Britain
+![Vatican City](flags/va.svg) :: Vatican City | Vatican | Holy See

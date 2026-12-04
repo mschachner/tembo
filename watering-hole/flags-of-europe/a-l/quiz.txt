@@ -1,0 +1,31 @@
+chunk: A–L
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+---
+![Albania](flags/al.svg) :: Albania
+![Andorra](flags/ad.svg) :: Andorra
+![Austria](flags/at.svg) :: Austria | Österreich
+![Belarus](flags/by.svg) :: Belarus
+![Belgium](flags/be.svg) :: Belgium
+![Bosnia and Herzegovina](flags/ba.svg) :: Bosnia and Herzegovina | Bosnia | Bosnia-Herzegovina
+![Bulgaria](flags/bg.svg) :: Bulgaria
+![Croatia](flags/hr.svg) :: Croatia | Hrvatska
+![Czechia](flags/cz.svg) :: Czechia | Czech Republic
+![Denmark](flags/dk.svg) :: Denmark
+![Estonia](flags/ee.svg) :: Estonia
+![Finland](flags/fi.svg) :: Finland
+![France](flags/fr.svg) :: France
+![Germany](flags/de.svg) :: Germany | Deutschland
+![Greece](flags/gr.svg) :: Greece
+![Hungary](flags/hu.svg) :: Hungary
+![Iceland](flags/is.svg) :: Iceland
+![Flag of Ireland](flags/ie.svg) :: Ireland | Republic of Ireland | Éire
+![Italy](flags/it.svg) :: Italy
+![Latvia](flags/lv.svg) :: Latvia
+![Liechtenstein](flags/li.svg) :: Liechtenstein
+![Lithuania](flags/lt.svg) :: Lithuania
+![Luxembourg](flags/lu.svg) :: Luxembourg

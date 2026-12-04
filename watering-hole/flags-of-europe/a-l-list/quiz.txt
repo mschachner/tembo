@@ -1,0 +1,30 @@
+chunk: A–L
+level: list
+title: Countries of Europe, A–L
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Albania
+Andorra
+Austria | Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina | Bosnia | Bosnia-Herzegovina
+Bulgaria
+Croatia | Hrvatska
+Czechia | Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany | Deutschland
+Greece
+Hungary
+Iceland
+Ireland | Republic of Ireland | Éire
+Italy
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
