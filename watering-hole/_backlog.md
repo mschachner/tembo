@@ -133,7 +133,7 @@ chat.
 - [x] Chinese zodiac in order (prompt) — added 2026-11-28 as chinese-zodiac
 - [x] Roman emperors, Julio-Claudian to Severan (list) — added 2026-11-29 as roman-emperors
 - [x] Composers of famous works, set 2 (prompt) — new chunk of composers-of-famous-works — added 2026-12-03 as composers-of-famous-works/set-2
-- [ ] Syntf bs Rhebcr (cebzcg, vzntrf)
+- [x] Flags of Europe (prompt, images) — added 2026-12-04 as flags-of-europe
 - [ ] Pncvgnyf bs Nfvn, frg 1 (cebzcg) — fgnegf pncvgnyf-bs-nfvn
 - [ ] Pbzcbfre bs gur zhfvpny (cebzcg)
 - [ ] Orfg Cvpgher jvaaref, 2000f naq 2010f (cebzcg: lrne → svyz)

@@ -1,0 +1,28 @@
+chunk: M–Z
+level: list
+title: Countries of Europe, M–Z
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Malta
+Moldova
+Monaco
+Montenegro
+Netherlands | The Netherlands | Holland
+North Macedonia | Macedonia
+Norway
+Poland
+Portugal
+Romania
+Russia | Russian Federation
+San Marino
+Serbia
+Slovakia
+Slovenia
+Spain | España
+Sweden
+Switzerland
+Ukraine
+United Kingdom | UK | Britain | Great Britain
+Vatican City | Vatican | Holy See

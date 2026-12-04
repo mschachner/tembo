@@ -1,0 +1,6 @@
+title: Flags of Europe
+tags: geography, flags
+levels: standard, list
+chunks: A–L, M–Z
+---
+Ireland => Republic of Ireland
