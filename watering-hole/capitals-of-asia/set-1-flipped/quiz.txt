@@ -1,0 +1,31 @@
+chunk: set 1
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: Country
+wiki-prompt: {prompt}
+---
+Amman :: Jordan
+Astana :: Kazakhstan
+Baghdad :: Iraq
+Baku :: Azerbaijan
+Bandar Seri Begawan :: Brunei | Brunei Darussalam
+Beijing :: China
+Beirut :: Lebanon
+Bishkek :: Kyrgyzstan | Kyrgyz Republic
+Dhaka :: Bangladesh
+Jakarta :: Indonesia
+Jerusalem :: Israel
+Kabul :: Afghanistan
+Kuwait City :: Kuwait
+Manama :: Bahrain
+New Delhi :: India
+Nicosia :: Cyprus
+Phnom Penh :: Cambodia
+Tbilisi :: Georgia
+Tehran :: Iran | Persia
+Thimphu :: Bhutan
+Tokyo :: Japan
+Vientiane :: Laos | Lao PDR
+Yerevan :: Armenia

@@ -1,0 +1,32 @@
+chunk: set 2
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: Country
+wiki-prompt: {prompt}
+---
+Abu Dhabi :: United Arab Emirates | UAE
+Ankara :: Turkey | Türkiye
+Ashgabat :: Turkmenistan
+Bangkok :: Thailand
+Damascus :: Syria | Syrian Arab Republic
+Dili :: Timor-Leste | East Timor
+Doha :: Qatar
+Dushanbe :: Tajikistan
+Hanoi :: Vietnam | Viet Nam
+Islamabad :: Pakistan
+Kathmandu :: Nepal
+Kuala Lumpur :: Malaysia
+Malé :: Maldives
+Manila :: Philippines
+Muscat :: Oman
+Naypyidaw :: Myanmar | Burma
+Pyongyang :: North Korea | DPRK
+Riyadh :: Saudi Arabia
+Sanaa :: Yemen
+Seoul :: South Korea | Republic of Korea
+Singapore :: Singapore
+Sri Jayawardenepura Kotte :: Sri Lanka
+Tashkent :: Uzbekistan
+Ulaanbaatar :: Mongolia

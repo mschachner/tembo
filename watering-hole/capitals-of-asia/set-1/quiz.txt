@@ -1,0 +1,30 @@
+chunk: set 1
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Capital
+wiki-answer: {answer}
+---
+Afghanistan :: Kabul
+Armenia :: Yerevan | Erevan
+Azerbaijan :: Baku
+Bahrain :: Manama
+Bangladesh :: Dhaka | Dacca
+Bhutan :: Thimphu
+Brunei :: Bandar Seri Begawan
+Cambodia :: Phnom Penh
+China :: Beijing | Peking
+Cyprus :: Nicosia | Lefkosia
+Georgia :: Tbilisi | Tiflis
+India :: New Delhi
+Indonesia :: Jakarta | Djakarta
+Iran :: Tehran | Teheran
+Iraq :: Baghdad
+Israel :: Jerusalem | Tel Aviv
+Japan :: Tokyo
+Jordan :: Amman
+Kazakhstan :: Astana | Nur-Sultan
+Kuwait :: Kuwait City | Kuwait
+Kyrgyzstan :: Bishkek
+Laos :: Vientiane
+Lebanon :: Beirut

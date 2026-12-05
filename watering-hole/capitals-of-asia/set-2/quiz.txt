@@ -1,0 +1,31 @@
+chunk: set 2
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Capital
+wiki-answer: {answer}
+---
+Malaysia :: Kuala Lumpur | KL | Putrajaya
+Maldives :: Malé
+Mongolia :: Ulaanbaatar | Ulan Bator
+Myanmar :: Naypyidaw | Nay Pyi Taw | Naypyitaw
+Nepal :: Kathmandu
+North Korea :: Pyongyang
+Oman :: Muscat
+Pakistan :: Islamabad
+Philippines :: Manila
+Qatar :: Doha
+Saudi Arabia :: Riyadh
+Singapore :: Singapore
+South Korea :: Seoul
+Sri Lanka :: Sri Jayawardenepura Kotte | Kotte | Colombo
+Syria :: Damascus
+Tajikistan :: Dushanbe
+Thailand :: Bangkok
+Timor-Leste :: Dili
+Turkey :: Ankara
+Turkmenistan :: Ashgabat | Ashkhabad
+United Arab Emirates :: Abu Dhabi
+Uzbekistan :: Tashkent | Toshkent
+Vietnam :: Hanoi
+Yemen :: Sanaa

@@ -141,7 +141,7 @@ chat.
 - [x] Roman emperors, Julio-Claudian to Severan (list) — added 2026-11-29 as roman-emperors
 - [x] Composers of famous works, set 2 (prompt) — new chunk of composers-of-famous-works — added 2026-12-03 as composers-of-famous-works/set-2
 - [x] Flags of Europe (prompt, images) — added 2026-12-04 as flags-of-europe
-- [ ] Pncvgnyf bs Nfvn, frg 1 (cebzcg) — fgnegf pncvgnyf-bs-nfvn
+- [x] Capitals of Asia, set 1 (prompt) — starts capitals-of-asia — added 2026-12-05 as capitals-of-asia
 - [ ] Pbzcbfre bs gur zhfvpny (cebzcg)
 - [ ] Orfg Cvpgher jvaaref, 2000f naq 2010f (cebzcg: lrne → svyz)
 - [ ] Obarf bs gur obql (yvfg)
@@ -153,7 +153,6 @@ chat.
 - [ ] Ynaqybpxrq pbhagevrf (yvfg)
 - [ ] Cnvagre bs gur cnvagvat (cebzcg, vzntrf)
 - [ ] Ryrzrag flzobyf, 61–86 (cebzcg) — arj puhax bs ryrzrag-flzobyf
-- [ ] Pncvgnyf bs Nfvn, frg 2 (cebzcg) — arj puhax bs pncvgnyf-bs-nfvn
 - [ ] AON grnzf ol pvgl (cebzcg)
 - [ ] Syntf bs Nsevpn (cebzcg, vzntrf)
 - [ ] Pncvgnyf bs Abegu Nzrevpn naq gur Pnevoorna (cebzcg)
