@@ -5,6 +5,7 @@ prompt-label: Flag
 answer-label: Country
 wiki-prompt: Flag of {answer}
 wiki-answer: {answer}
+order: scrambled
 ---
 ![Malta](flags/mt.svg) :: Malta
 ![Moldova](flags/md.svg) :: Moldova
