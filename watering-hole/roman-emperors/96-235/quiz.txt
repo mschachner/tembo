@@ -1,22 +1,24 @@
 chunk: 96–235
-mode: list
+mode: prompt
 pass: 100
+columns: Known for
+prompt-label: Reign
 answer-label: Emperor
 wiki-answer: {answer}
 ---
-Nerva
-Trajan | Traianus | Trajanus
-Hadrian | Hadrianus
-Antoninus Pius | Antoninus
-Marcus Aurelius | Marcus
-Lucius Verus | Verus
-Commodus
-Pertinax
-Didius Julianus | Julianus
-Septimius Severus
-Caracalla
-Geta
-Macrinus
-Diadumenian | Diadumenianus
-Elagabalus | Heliogabalus
-Severus Alexander | Alexander Severus | Alexander
+96–98 :: Nerva ;; Elderly senator, first of the Five Good Emperors
+98–117 :: Trajan | Traianus | Trajanus ;; Born in Hispania, brought the empire to its greatest extent
+117–138 :: Hadrian | Hadrianus ;; Built a wall across northern Britain
+138–161 :: Antoninus Pius | Antoninus ;; Long peaceful reign, adoptive father of two co-emperors
+161–180 :: Marcus Aurelius | Marcus ;; Stoic philosopher, author of the Meditations
+161–169 :: Lucius Verus | Verus ;; Co-emperor with his adoptive brother, led the war against Parthia
+177–192 :: Commodus ;; Son of Marcus Aurelius who fought as a gladiator
+Jan–Mar 193 :: Pertinax ;; Strict former general killed by the Praetorian Guard after 87 days
+Mar–Jun 193 :: Didius Julianus | Julianus ;; Bought the throne when the Praetorian Guard auctioned it
+193–211 :: Septimius Severus ;; Born at Leptis Magna in Africa, died at York
+198–217 :: Caracalla ;; Gave citizenship to all free men of the empire, murdered his brother
+209–211 :: Geta ;; Younger son of Septimius Severus, murdered by his brother
+217–218 :: Macrinus ;; Praetorian prefect, first emperor not from the senatorial class
+218 :: Diadumenian | Diadumenianus ;; Son of Macrinus, made co-emperor as a boy
+218–222 :: Elagabalus | Heliogabalus ;; Teenage priest of a Syrian sun god
+222–235 :: Severus Alexander | Alexander Severus | Alexander ;; Cousin of Elagabalus, his murder began the Crisis of the Third Century

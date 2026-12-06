@@ -1,17 +1,19 @@
 chunk: 27 BC–AD 96
-mode: list
+mode: prompt
 pass: 100
+columns: Known for
+prompt-label: Reign
 answer-label: Emperor
 wiki-answer: {answer}
 ---
-Augustus | Octavian | Octavius | Caesar Augustus
-Tiberius
-Caligula | Gaius | Gaius Caesar
-Claudius
-Nero
-Galba
-Otho
-Vitellius
-Vespasian | Vespasianus
-Titus
-Domitian | Domitianus
+27 BC–AD 14 :: Augustus | Octavian | Octavius | Caesar Augustus ;; Victor at Actium, adopted heir of Julius Caesar
+14–37 :: Tiberius ;; Stepson of Augustus who spent his last years on Capri
+37–41 :: Caligula | Gaius | Gaius Caesar ;; Said to have planned to make his horse a consul
+41–54 :: Claudius ;; Stammering scholar who began the conquest of Britain
+54–68 :: Nero ;; Last of the Julio-Claudians, emperor during the Great Fire of Rome
+68–69 :: Galba ;; Elderly governor of Hispania, killed by the Praetorian Guard
+Jan–Apr 69 :: Otho ;; Former husband of Poppaea, took his own life after defeat at Bedriacum
+Apr–Dec 69 :: Vitellius ;; Commander of the Rhine legions, known for his gluttony
+69–79 :: Vespasian | Vespasianus ;; Founder of the Flavian dynasty, began the Colosseum
+79–81 :: Titus ;; Captured Jerusalem in 70, emperor when Vesuvius erupted
+81–96 :: Domitian | Domitianus ;; Last of the Flavians, killed in a palace conspiracy

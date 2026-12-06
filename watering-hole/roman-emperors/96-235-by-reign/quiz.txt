@@ -1,5 +1,5 @@
 chunk: 96–235
-level: by reign
+level: no clues
 mode: prompt
 pass: 100
 prompt-label: Reign
