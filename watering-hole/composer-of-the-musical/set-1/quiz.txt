@@ -1,0 +1,33 @@
+chunk: set 1
+mode: prompt
+pass: 100
+columns: Premiered
+prompt-label: Musical
+answer-label: Composer
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Show Boat :: Jerome Kern | Kern ;; 1927
+The Threepenny Opera :: Kurt Weill | Weill ;; 1928
+Oklahoma! :: Richard Rodgers | Rodgers ;; 1943
+Annie Get Your Gun :: Irving Berlin | Berlin ;; 1946
+Kiss Me, Kate :: Cole Porter | Porter ;; 1948
+Guys and Dolls :: Frank Loesser | Loesser ;; 1950
+My Fair Lady :: Frederick Loewe | Loewe | Fritz Loewe ;; 1956
+West Side Story :: Leonard Bernstein | Bernstein ;; 1957
+The Music Man :: Meredith Willson | Willson | Meredith Wilson ;; 1957
+Gypsy :: Jule Styne | Styne ;; 1959
+Oliver! :: Lionel Bart | Bart ;; 1960
+Hello, Dolly! :: Jerry Herman | Herman ;; 1964
+Fiddler on the Roof :: Jerry Bock | Bock ;; 1964
+Cabaret :: John Kander | Kander ;; 1966
+Hair :: Galt MacDermot | MacDermot | McDermot | Galt McDermot ;; 1967
+A Chorus Line :: Marvin Hamlisch | Hamlisch ;; 1975
+Annie :: Charles Strouse | Strouse ;; 1976
+Sweeney Todd :: Stephen Sondheim | Sondheim ;; 1979
+Les Misérables :: Claude-Michel Schönberg | Schönberg | Schonberg | Schoenberg | Claude-Michel Schoenberg ;; 1980
+Little Shop of Horrors :: Alan Menken | Menken ;; 1982
+The Phantom of the Opera :: Andrew Lloyd Webber | Lloyd Webber | Webber ;; 1986
+Rent :: Jonathan Larson | Larson ;; 1996
+Wicked :: Stephen Schwartz | Schwartz ;; 2003
+Hamilton :: Lin-Manuel Miranda | Miranda ;; 2015

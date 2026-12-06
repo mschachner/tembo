@@ -142,7 +142,7 @@ chat.
 - [x] Composers of famous works, set 2 (prompt) — new chunk of composers-of-famous-works — added 2026-12-03 as composers-of-famous-works/set-2
 - [x] Flags of Europe (prompt, images) — added 2026-12-04 as flags-of-europe
 - [x] Capitals of Asia, set 1 (prompt) — starts capitals-of-asia — added 2026-12-05 as capitals-of-asia
-- [ ] Pbzcbfre bs gur zhfvpny (cebzcg)
+- [x] Composer of the musical (prompt) — added 2026-12-06 as composer-of-the-musical
 - [ ] Orfg Cvpgher jvaaref, 2000f naq 2010f (cebzcg: lrne → svyz)
 - [ ] Obarf bs gur obql (yvfg)
 - [ ] Frira fhzzvgf (cebzcg: pbagvarag → zbhagnva)
