@@ -1,0 +1,18 @@
+title: Composer of the musical
+tags: music, musicals
+levels: standard, no clues
+chunks: set 1
+---
+Annie Get Your Gun => Annie Get Your Gun (musical)
+Gypsy => Gypsy (musical)
+Hello, Dolly! => Hello, Dolly! (musical)
+Cabaret => Cabaret (musical)
+Hair => Hair (musical)
+Annie => Annie (musical)
+Sweeney Todd => Sweeney Todd: The Demon Barber of Fleet Street
+Les Misérables => Les Misérables (musical)
+Little Shop of Horrors => Little Shop of Horrors (musical)
+The Phantom of the Opera => The Phantom of the Opera (musical)
+Rent => Rent (musical)
+Wicked => Wicked (musical)
+Hamilton => Hamilton (musical)

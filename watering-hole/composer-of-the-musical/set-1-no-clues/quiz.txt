@@ -1,0 +1,33 @@
+chunk: set 1
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Musical
+answer-label: Composer
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Show Boat :: Jerome Kern | Kern
+The Threepenny Opera :: Kurt Weill | Weill
+Oklahoma! :: Richard Rodgers | Rodgers
+Annie Get Your Gun :: Irving Berlin | Berlin
+Kiss Me, Kate :: Cole Porter | Porter
+Guys and Dolls :: Frank Loesser | Loesser
+My Fair Lady :: Frederick Loewe | Loewe | Fritz Loewe
+West Side Story :: Leonard Bernstein | Bernstein
+The Music Man :: Meredith Willson | Willson | Meredith Wilson
+Gypsy :: Jule Styne | Styne
+Oliver! :: Lionel Bart | Bart
+Hello, Dolly! :: Jerry Herman | Herman
+Fiddler on the Roof :: Jerry Bock | Bock
+Cabaret :: John Kander | Kander
+Hair :: Galt MacDermot | MacDermot | McDermot | Galt McDermot
+A Chorus Line :: Marvin Hamlisch | Hamlisch
+Annie :: Charles Strouse | Strouse
+Sweeney Todd :: Stephen Sondheim | Sondheim
+Les Misérables :: Claude-Michel Schönberg | Schönberg | Schonberg | Schoenberg | Claude-Michel Schoenberg
+Little Shop of Horrors :: Alan Menken | Menken
+The Phantom of the Opera :: Andrew Lloyd Webber | Lloyd Webber | Webber
+Rent :: Jonathan Larson | Larson
+Wicked :: Stephen Schwartz | Schwartz
+Hamilton :: Lin-Manuel Miranda | Miranda
