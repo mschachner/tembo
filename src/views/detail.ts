@@ -1,6 +1,6 @@
 // The quiz, attempt and item screens: a head pane and table panes filling
 // the window, driven from the keyboard like the home screen.
-import { app, attemptsOf, playable, stateOf } from "../app";
+import { app, attemptsOf, playable, removeAttempt, stateOf } from "../app";
 import { formatClock, h } from "../dom";
 import { gradeOf, itemRecord, itemRecordAt, type ItemRecord } from "../grade";
 import type { AnyAttempt } from "../log";
@@ -22,10 +22,12 @@ function mountScreen(scope: string, head: HTMLElement, grid: HTMLElement, panes:
   const legend = h("nav", { class: "keys" });
   const root = h("div", { class: "detail screen-detail" }, head, grid);
   renderScreen(h("div", { class: "panes-wrap" }, legend, root), { panes: true });
-  const actions = (_p: Pane | null, row: Row | null): KeyAction[] => [
-    ...(row?.activate ? [{ keys: ["Enter"], hint: "enter", label: "Open", run: row.activate }] : []),
-    ...extra(row),
-  ];
+  // A screen's own Enter (a confirmation) wins over opening the row.
+  const actions = (_p: Pane | null, row: Row | null): KeyAction[] => {
+    const own = extra(row);
+    const open = row?.activate && !own.some((a) => a.keys.includes("Enter"));
+    return [...(open ? [{ keys: ["Enter"], hint: "enter", label: "Open", run: row.activate! }] : []), ...own];
+  };
   mountPanes({ scope, root, legend, panes, actions });
 }
 
@@ -75,7 +77,9 @@ function attemptRows(quiz: Quiz, attempt: AnyAttempt): { answer: string; item: I
   return answers.map((answer, k) => ({ answer, item: itemOf(own[k]), r: itemRecord(attempt, answer, app.cps) }));
 }
 
-export function showAttempt(quiz: Quiz, attempt: AnyAttempt, back: () => void): void {
+// x asks to delete the attempt; a second x (or enter) deletes it, esc
+// keeps it. `confirm` is that second step, `error` a failed delete.
+export function showAttempt(quiz: Quiz, attempt: AnyAttempt, back: () => void, confirm = false, error = ""): void {
   const facts = [
     fmtDate(attempt.endedAt),
     `${attempt.score} / ${attempt.total}`,
@@ -86,7 +90,9 @@ export function showAttempt(quiz: Quiz, attempt: AnyAttempt, back: () => void): 
   ].join(" · ");
   const head = h("section", { class: "pane detail-head" },
     h("div", { class: "detail-title" }, attempt.title),
-    h("div", { class: "muted small" }, facts));
+    h("div", { class: "muted small" }, facts),
+    confirm ? h("div", { class: "error small" }, "Delete this attempt? Its quiz's schedule and stats will be worked out again without it. x or enter to delete, esc to keep it.") : null,
+    error ? h("div", { class: "error small" }, `Couldn't delete: ${error}`) : null);
 
   // Every item as it was asked: its clue (the prompt, then any data
   // columns), then the answer and how it went.
@@ -121,9 +127,20 @@ export function showAttempt(quiz: Quiz, attempt: AnyAttempt, back: () => void): 
     activate: ({ answer, r }) => r ? () => nav.item(quiz, answer, () => showAttempt(quiz, attempt, back)) : undefined,
   });
   const grid = h("div", { class: "detail-grid" }, items.el);
-  mountScreen(`attempt:${attempt.endedAt}`, head, grid, [items], (row) => [
+  const again = (confirm = false, error = "") => showAttempt(quiz, attempt, back, confirm, error);
+  // Once it's gone, the screen it came from may be about it (the results
+  // screen), so land on the quiz instead.
+  const remove = () => removeAttempt(attempt).then(() => nav.quiz(quiz), (e) => again(false, String(e)));
+  const actions: KeyAction[] = confirm
+    ? [
+      { keys: ["x", "Enter"], hint: "x", label: "Delete attempt", run: () => void remove() },
+      { keys: ["Escape", "Backspace"], hint: "esc", label: "Keep it", run: () => again() },
+    ]
+    : [];
+  mountScreen(`attempt:${attempt.endedAt}`, head, grid, [items], (row) => confirm ? actions : [
     ...wikiActions(quiz, rows[Number(row?.id ?? -1)]?.item),
     { keys: ["q"], hint: "q", label: "Quiz", run: () => nav.quiz(quiz) },
+    { keys: ["x"], hint: "x", label: "Delete", run: () => again(true) },
     BACK(back),
   ]);
 }

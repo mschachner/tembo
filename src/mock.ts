@@ -64,6 +64,16 @@ export async function mockInvoke<T>(cmd: string, args: Record<string, unknown> =
       attempts = "";
       localStorage.setItem("mock-attempts", "");
       return "/mock/data/attempts.backup.jsonl" as T; // nothing is written
+    case "delete_attempt": {
+      const same = (a: { quiz: string; startedAt: string; endedAt: string }) =>
+        a.quiz === args.quiz && a.startedAt === args.startedAt && a.endedAt === args.endedAt;
+      const lines = (localStorage.getItem("mock-attempts") ?? attempts).split("\n").filter((l) => l.trim() !== "");
+      const kept = lines.filter((l) => { try { return !same(JSON.parse(l)); } catch { return true; } });
+      if (kept.length !== lines.length - 1) throw new Error("that attempt is not in the log");
+      attempts = kept.map((l) => `${l}\n`).join("");
+      localStorage.setItem("mock-attempts", attempts);
+      return undefined as T;
+    }
     case "append_attempt":
       attempts = `${localStorage.getItem("mock-attempts") ?? attempts}${args.line}\n`;
       localStorage.setItem("mock-attempts", attempts);

@@ -328,6 +328,48 @@ fn append_attempt(app: tauri::AppHandle, line: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Take one attempt out of the log: the line whose quiz, start and end match.
+/// Everything shown about a quiz is recomputed from the log, so this is all
+/// it takes; synced data commits the removal, so git history keeps it.
+#[tauri::command]
+fn delete_attempt(app: tauri::AppHandle, quiz: String, started_at: String, ended_at: String) -> Result<(), String> {
+    let path = data().join("attempts.jsonl");
+    let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let (kept, title) = without_attempt(&text, &quiz, &started_at, &ended_at)?;
+    let tmp = path.with_extension("jsonl.tmp");
+    fs::write(&tmp, kept).map_err(|e| format!("{}: {e}", tmp.display()))?;
+    fs::rename(&tmp, &path).map_err(|e| format!("{}: {e}", path.display()))?;
+    sync::push(app, data(), format!("Delete attempt: {title}"));
+    Ok(())
+}
+
+/// The log without the one matching attempt, and that attempt's title.
+/// Refuses unless exactly one line matches.
+fn without_attempt(text: &str, quiz: &str, started_at: &str, ended_at: &str) -> Result<(String, String), String> {
+    let mut kept = String::with_capacity(text.len());
+    let mut title = None;
+    let mut matches = 0;
+    for line in text.lines() {
+        let v = serde_json::from_str::<serde_json::Value>(line).ok();
+        let field = |k: &str| v.as_ref().and_then(|v| v.get(k)?.as_str().map(str::to_owned));
+        if field("quiz").as_deref() == Some(quiz)
+            && field("startedAt").as_deref() == Some(started_at)
+            && field("endedAt").as_deref() == Some(ended_at)
+        {
+            matches += 1;
+            title = field("title");
+            continue;
+        }
+        kept.push_str(line);
+        kept.push('\n');
+    }
+    match matches {
+        1 => Ok((kept, title.unwrap_or_else(|| "quiz".into()))),
+        0 => Err("that attempt is not in the log".into()),
+        n => Err(format!("{n} attempts match; deleted none")),
+    }
+}
+
 /// In the background: check for a newer Watering Hole, and pull the data
 /// folder from its remote if it has one.
 #[tauri::command]
@@ -415,6 +457,7 @@ pub fn run() {
             list_series, read_asset, read_banner, read_attempts, append_attempt,
             folders, list_themes, write_theme, delete_theme, read_settings, write_settings,
             read_library, write_library, open_folder, open_url, clear_attempts,
+            delete_attempt,
             sync_now, sync_status
         ])
         // Closing the main window quits the app, settings window included.
@@ -467,4 +510,33 @@ pub fn run() {
         #[cfg(not(target_os = "macos"))]
         let _ = (handle, event);
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::without_attempt;
+
+    const A: &str = r#"{"quiz":"q/a","title":"A","startedAt":"1","endedAt":"2"}"#;
+    const B: &str = r#"{"quiz":"q/b","title":"B","startedAt":"1","endedAt":"2"}"#;
+    const C: &str = r#"{"quiz":"q/a","title":"A","startedAt":"3","endedAt":"4"}"#;
+
+    #[test]
+    fn removes_only_the_matching_line() {
+        let log = format!("{A}\n{B}\n{C}\n");
+        let (kept, title) = without_attempt(&log, "q/a", "1", "2").unwrap();
+        assert_eq!(kept, format!("{B}\n{C}\n"));
+        assert_eq!(title, "A");
+    }
+
+    #[test]
+    fn refuses_no_match_or_several() {
+        assert!(without_attempt(&format!("{A}\n"), "q/a", "9", "9").is_err());
+        assert!(without_attempt(&format!("{A}\n{A}\n"), "q/a", "1", "2").is_err());
+    }
+
+    #[test]
+    fn keeps_lines_it_cannot_read() {
+        let log = format!("not json\n{A}\n");
+        assert_eq!(without_attempt(&log, "q/a", "1", "2").unwrap().0, "not json\n");
+    }
 }

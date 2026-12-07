@@ -1,7 +1,7 @@
 // Application state: quizzes, the attempt log, calibration, settings, theme.
 import { folders, listSeries, listThemes, readAsset, readAttempts, readBanner, readLibrary, writeLibrary, type Folders, type ThemeFile } from "./backend";
 import type { Attempt } from "./attempt";
-import { appendAttempt } from "./backend";
+import { appendAttempt, deleteAttempt } from "./backend";
 import { DEFAULT_CPS, gradeOf, setInstantSeconds, typingSpeed } from "./grade";
 import { belongsTo, isCalibration, parseLog, type AnyAttempt } from "./log";
 import { assembleSeries, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
@@ -272,6 +272,14 @@ export function recordAttempt(attempt: Attempt): void {
   app.attempts.push(attempt);
   if (attempt.kind === "calibration") app.cps = typingSpeed(app.attempts) ?? DEFAULT_CPS;
   appendAttempt(attempt).catch((e) => console.error("could not log attempt", e));
+}
+
+// Take an attempt out of the history. Scheduling, proficiency, unlocks,
+// needs work and the stats are all replayed from the log, so reloading it
+// is all they need.
+export async function removeAttempt(attempt: AnyAttempt): Promise<void> {
+  await deleteAttempt(attempt);
+  await reloadHistory();
 }
 
 // Images inside a quiz folder.

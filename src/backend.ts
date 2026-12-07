@@ -106,6 +106,12 @@ export function openUrl(url: string): Promise<void> {
   return invoke("open_url", { url });
 }
 
+// Takes one attempt out of attempts.jsonl, found by its quiz path and
+// timestamps; synced data commits the removal.
+export function deleteAttempt(a: { quiz: string; startedAt: string; endedAt: string }): Promise<void> {
+  return invoke("delete_attempt", { quiz: a.quiz, startedAt: a.startedAt, endedAt: a.endedAt });
+}
+
 // Moves attempts.jsonl to a dated backup; returns the backup's path
 // ("" if there was no log).
 export function clearAttempts(): Promise<string> {
