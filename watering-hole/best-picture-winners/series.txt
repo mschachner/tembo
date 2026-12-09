@@ -1,0 +1,36 @@
+title: Best Picture winners
+tags: film, oscars
+levels: standard, no clues
+chunks: 2000s, 2010s
+---
+2000 => 73rd Academy Awards
+2001 => 74th Academy Awards
+2002 => 75th Academy Awards
+2003 => 76th Academy Awards
+2004 => 77th Academy Awards
+2005 => 78th Academy Awards
+2006 => 79th Academy Awards
+2007 => 80th Academy Awards
+2008 => 81st Academy Awards
+2009 => 82nd Academy Awards
+2010 => 83rd Academy Awards
+2011 => 84th Academy Awards
+2012 => 85th Academy Awards
+2013 => 86th Academy Awards
+2014 => 87th Academy Awards
+2015 => 88th Academy Awards
+2016 => 89th Academy Awards
+2017 => 90th Academy Awards
+2018 => 91st Academy Awards
+2019 => 92nd Academy Awards
+Gladiator => Gladiator (2000 film)
+Chicago => Chicago (2002 film)
+Crash => Crash (2004 film)
+The Artist => The Artist (film)
+Argo => Argo (2012 film)
+12 Years a Slave => 12 Years a Slave (film)
+Birdman => Birdman (film)
+Spotlight => Spotlight (film)
+Moonlight => Moonlight (2016 film)
+Green Book => Green Book (film)
+Parasite => Parasite (2019 film)

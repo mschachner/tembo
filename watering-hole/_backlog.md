@@ -143,7 +143,7 @@ chat.
 - [x] Flags of Europe (prompt, images) — added 2026-12-04 as flags-of-europe
 - [x] Capitals of Asia, set 1 (prompt) — starts capitals-of-asia — added 2026-12-05 as capitals-of-asia
 - [x] Composer of the musical (prompt) — added 2026-12-06 as composer-of-the-musical
-- [ ] Orfg Cvpgher jvaaref, 2000f naq 2010f (cebzcg: lrne → svyz)
+- [x] Best Picture winners, 2000s and 2010s (prompt: year → film) — added 2026-12-09 as best-picture-winners
 - [ ] Obarf bs gur obql (yvfg)
 - [ ] Frira fhzzvgf (cebzcg: pbagvarag → zbhagnva)
 - [ ] Qverpgbe bs gur svyz (cebzcg)

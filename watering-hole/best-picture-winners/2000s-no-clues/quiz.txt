@@ -1,0 +1,19 @@
+chunk: 2000s
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Film year
+answer-label: Best Picture
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+2000 :: Gladiator
+2001 :: A Beautiful Mind | Beautiful Mind
+2002 :: Chicago
+2003 :: The Lord of the Rings: The Return of the King | The Return of the King | Return of the King | Lord of the Rings: The Return of the King | LOTR: The Return of the King | LOTR Return of the King
+2004 :: Million Dollar Baby
+2005 :: Crash
+2006 :: The Departed | Departed
+2007 :: No Country for Old Men
+2008 :: Slumdog Millionaire
+2009 :: The Hurt Locker | Hurt Locker

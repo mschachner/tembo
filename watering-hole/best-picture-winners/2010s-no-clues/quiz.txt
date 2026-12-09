@@ -1,0 +1,19 @@
+chunk: 2010s
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Film year
+answer-label: Best Picture
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+2010 :: The King's Speech | King's Speech
+2011 :: The Artist | Artist
+2012 :: Argo
+2013 :: 12 Years a Slave | Twelve Years a Slave
+2014 :: Birdman | Birdman or (The Unexpected Virtue of Ignorance)
+2015 :: Spotlight
+2016 :: Moonlight
+2017 :: The Shape of Water | Shape of Water
+2018 :: Green Book
+2019 :: Parasite | Gisaengchung

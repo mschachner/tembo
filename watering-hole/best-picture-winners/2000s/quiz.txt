@@ -1,0 +1,19 @@
+chunk: 2000s
+mode: prompt
+pass: 100
+columns: Ceremony, Director
+prompt-label: Film year
+answer-label: Best Picture
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+2000 :: Gladiator ;; 73rd (2001) ;; Ridley Scott
+2001 :: A Beautiful Mind | Beautiful Mind ;; 74th (2002) ;; Ron Howard
+2002 :: Chicago ;; 75th (2003) ;; Rob Marshall
+2003 :: The Lord of the Rings: The Return of the King | The Return of the King | Return of the King | Lord of the Rings: The Return of the King | LOTR: The Return of the King | LOTR Return of the King ;; 76th (2004) ;; Peter Jackson
+2004 :: Million Dollar Baby ;; 77th (2005) ;; Clint Eastwood
+2005 :: Crash ;; 78th (2006) ;; Paul Haggis
+2006 :: The Departed | Departed ;; 79th (2007) ;; Martin Scorsese
+2007 :: No Country for Old Men ;; 80th (2008) ;; Joel and Ethan Coen
+2008 :: Slumdog Millionaire ;; 81st (2009) ;; Danny Boyle
+2009 :: The Hurt Locker | Hurt Locker ;; 82nd (2010) ;; Kathryn Bigelow
