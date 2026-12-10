@@ -1,0 +1,25 @@
+chunk: Skull
+mode: prompt
+pass: 100
+prompt-label: Where
+answer-label: Bone
+wiki-answer: {answer}
+---
+Forehead :: Frontal bone | Frontal
+Top and upper sides of the cranium :: Parietal bone | Parietal
+Sides and base of the skull, housing the ears :: Temporal bone | Temporal
+Back and base of the skull, around the foramen magnum :: Occipital bone | Occipital
+Butterfly-shaped bone at the base of the skull, behind the eyes :: Sphenoid bone | Sphenoid
+Between the eye sockets, forming the roof of the nasal cavity :: Ethmoid bone | Ethmoid
+Bridge of the nose :: Nasal bone | Nasal
+Smallest facial bone, in the inner wall of the eye socket :: Lacrimal bone | Lacrimal
+Cheekbone :: Zygomatic bone | Zygomatic | Zygoma | Malar bone | Malar
+Upper jaw :: Maxilla | Maxillae | Maxillary bone
+Lower jaw :: Mandible | Mandibula | Jawbone
+Rear part of the hard palate :: Palatine bone | Palatine
+Lower rear part of the nasal septum :: Vomer
+Scroll-shaped bone on the side wall of the nasal cavity :: Inferior nasal concha | Inferior turbinate | Inferior concha | Inferior nasal turbinate
+Hammer of the middle ear :: Malleus
+Anvil of the middle ear :: Incus
+Stirrup of the middle ear :: Stapes
+U-shaped bone in the neck that anchors the tongue :: Hyoid bone | Hyoid

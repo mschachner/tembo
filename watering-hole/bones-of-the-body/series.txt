@@ -1,0 +1,26 @@
+title: Bones of the human body
+tags: science, anatomy
+levels: standard, list
+chunks: Skull, Trunk and limbs, Wrist and ankle
+---
+Atlas => Atlas (anatomy)
+Axis => Axis (anatomy)
+Radius => Radius (bone)
+Ilium => Ilium (bone)
+Metacarpals => Metacarpal bones
+Metatarsals => Metatarsal bones
+Phalanges => Phalanx bone
+Scaphoid => Scaphoid bone
+Lunate => Lunate bone
+Triquetrum => Triquetral bone
+Pisiform => Pisiform bone
+Trapezium => Trapezium (bone)
+Trapezoid => Trapezoid bone
+Capitate => Capitate bone
+Hamate => Hamate bone
+Talus => Talus bone
+Navicular => Navicular bone
+Cuboid => Cuboid bone
+Medial cuneiform => Cuneiform bones
+Intermediate cuneiform => Cuneiform bones
+Lateral cuneiform => Cuneiform bones

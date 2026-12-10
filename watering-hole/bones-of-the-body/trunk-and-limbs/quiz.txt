@@ -1,0 +1,27 @@
+chunk: Trunk and limbs
+mode: prompt
+pass: 100
+prompt-label: Where
+answer-label: Bone
+wiki-answer: {answer}
+---
+Collarbone :: Clavicle
+Shoulder blade :: Scapula
+Breastbone :: Sternum
+First neck vertebra, which carries the skull :: Atlas | C1
+Second neck vertebra, on which the head turns :: Axis | C2
+Upper arm bone :: Humerus
+Forearm bone on the thumb side :: Radius
+Forearm bone on the little-finger side :: Ulna
+Bones of the palm :: Metacarpals | Metacarpal bones | Metacarpal
+Bones of the fingers and toes :: Phalanges | Phalanx
+Triangular bone at the base of the spine, between the hip bones :: Sacrum
+Tailbone :: Coccyx
+Upper, wing-shaped part of the hip bone :: Ilium
+Lower rear part of the hip bone, sat upon :: Ischium
+Front part of the hip bone :: Pubis | Pubic bone | Os pubis
+Thigh bone :: Femur
+Kneecap :: Patella
+Shinbone :: Tibia
+Thin outer bone of the lower leg :: Fibula
+Long bones of the foot, between the ankle and the toes :: Metatarsals | Metatarsal bones | Metatarsal

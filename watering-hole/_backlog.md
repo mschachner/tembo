@@ -144,7 +144,7 @@ chat.
 - [x] Capitals of Asia, set 1 (prompt) — starts capitals-of-asia — added 2026-12-05 as capitals-of-asia
 - [x] Composer of the musical (prompt) — added 2026-12-06 as composer-of-the-musical
 - [x] Best Picture winners, 2000s and 2010s (prompt: year → film) — added 2026-12-09 as best-picture-winners
-- [ ] Obarf bs gur obql (yvfg)
+- [x] Bones of the body (list) — added 2026-12-10 as bones-of-the-body
 - [ ] Frira fhzzvgf (cebzcg: pbagvarag → zbhagnva)
 - [ ] Qverpgbe bs gur svyz (cebzcg)
 - [ ] Pheerapvrf bs gur jbeyq, frg 1 (cebzcg)

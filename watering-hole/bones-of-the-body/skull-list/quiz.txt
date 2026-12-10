@@ -1,0 +1,24 @@
+chunk: Skull
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Frontal bone | Frontal
+Parietal bone | Parietal
+Temporal bone | Temporal
+Occipital bone | Occipital
+Sphenoid bone | Sphenoid
+Ethmoid bone | Ethmoid
+Nasal bone | Nasal
+Lacrimal bone | Lacrimal
+Zygomatic bone | Zygomatic | Zygoma | Malar bone | Malar
+Maxilla | Maxillae | Maxillary bone
+Mandible | Mandibula | Jawbone
+Palatine bone | Palatine
+Vomer
+Inferior nasal concha | Inferior turbinate | Inferior concha | Inferior nasal turbinate
+Malleus
+Incus
+Stapes
+Hyoid bone | Hyoid

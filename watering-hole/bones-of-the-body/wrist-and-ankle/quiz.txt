@@ -1,0 +1,22 @@
+chunk: Wrist and ankle
+mode: prompt
+pass: 100
+prompt-label: Where
+answer-label: Bone
+wiki-answer: {answer}
+---
+Boat-shaped wrist bone below the thumb, the one most often broken :: Scaphoid | Scaphoid bone | Navicular of the hand
+Moon-shaped wrist bone :: Lunate | Lunate bone | Semilunar
+Three-cornered wrist bone :: Triquetrum | Triquetral | Triquetral bone | Cuneiform of the hand
+Pea-shaped wrist bone :: Pisiform | Pisiform bone
+Wrist bone at the base of the thumb :: Trapezium | Greater multangular
+Wrist bone at the base of the index finger :: Trapezoid | Trapezoid bone | Lesser multangular
+Largest wrist bone, at the base of the middle finger :: Capitate | Capitate bone | Os magnum
+Wrist bone with a hook, on the little-finger side :: Hamate | Hamate bone | Unciform
+Ankle bone that meets the tibia and fibula :: Talus | Astragalus | Talus bone
+Heel bone :: Calcaneus | Calcaneum | Os calcis
+Boat-shaped bone in front of the talus :: Navicular | Navicular bone | Scaphoid of the foot
+Cube-shaped bone on the outer side of the foot :: Cuboid | Cuboid bone
+Wedge-shaped bone behind the big toe :: Medial cuneiform | First cuneiform | Internal cuneiform
+Wedge-shaped bone behind the second toe :: Intermediate cuneiform | Middle cuneiform | Second cuneiform
+Wedge-shaped bone behind the third toe :: Lateral cuneiform | Third cuneiform | External cuneiform

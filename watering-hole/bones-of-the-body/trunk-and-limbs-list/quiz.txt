@@ -1,0 +1,26 @@
+chunk: Trunk and limbs
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Clavicle
+Scapula
+Sternum
+Atlas | C1
+Axis | C2
+Humerus
+Radius
+Ulna
+Metacarpals | Metacarpal bones | Metacarpal
+Phalanges | Phalanx
+Sacrum
+Coccyx
+Ilium
+Ischium
+Pubis | Pubic bone | Os pubis
+Femur
+Patella
+Tibia
+Fibula
+Metatarsals | Metatarsal bones | Metatarsal

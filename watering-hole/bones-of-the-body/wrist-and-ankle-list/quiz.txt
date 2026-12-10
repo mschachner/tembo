@@ -1,0 +1,21 @@
+chunk: Wrist and ankle
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Scaphoid | Scaphoid bone | Navicular of the hand
+Lunate | Lunate bone | Semilunar
+Triquetrum | Triquetral | Triquetral bone | Cuneiform of the hand
+Pisiform | Pisiform bone
+Trapezium | Greater multangular
+Trapezoid | Trapezoid bone | Lesser multangular
+Capitate | Capitate bone | Os magnum
+Hamate | Hamate bone | Unciform
+Talus | Astragalus | Talus bone
+Calcaneus | Calcaneum | Os calcis
+Navicular | Navicular bone | Scaphoid of the foot
+Cuboid | Cuboid bone
+Medial cuneiform | First cuneiform | Internal cuneiform
+Intermediate cuneiform | Middle cuneiform | Second cuneiform
+Lateral cuneiform | Third cuneiform | External cuneiform
