@@ -4,5 +4,3 @@ levels: standard, flipped
 ---
 Mount Vinson => Vinson Massif
 Australia => Australia (continent)
-Australia (Bass list) => Australia (continent)
-Australia (Messner list) => Australia (continent)

@@ -12,5 +12,4 @@ North America :: Denali | Mount McKinley | McKinley | Mt McKinley | Mount Denali
 Africa :: Mount Kilimanjaro | Kilimanjaro | Mt Kilimanjaro | Kibo | Uhuru Peak
 Europe :: Mount Elbrus | Elbrus | Mt Elbrus
 Antarctica :: Mount Vinson | Vinson Massif | Vinson | Mt Vinson
-Australia (Messner list) :: Puncak Jaya | Carstensz Pyramid | Carstensz | Mount Carstensz | Puncak Jaya Kesuma
-Australia (Bass list) :: Mount Kosciuszko | Kosciuszko | Kosciusko | Mount Kosciusko | Mt Kosciuszko | Mt Kosciusko
+Australia :: Puncak Jaya | Carstensz Pyramid | Carstensz | Mount Carstensz | Puncak Jaya Kesuma
