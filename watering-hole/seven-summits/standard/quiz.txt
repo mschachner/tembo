@@ -1,0 +1,15 @@
+mode: prompt
+pass: 100
+prompt-label: Mountain
+answer-label: Continent
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Mount Everest :: Asia
+Aconcagua :: South America
+Denali :: North America
+Mount Kilimanjaro :: Africa
+Mount Elbrus :: Europe
+Mount Vinson :: Antarctica
+Puncak Jaya :: Australia | Oceania | Australasia | Australia-Oceania | Sahul
+Mount Kosciuszko :: Australia | Oceania | Australasia | Australia-Oceania | Sahul

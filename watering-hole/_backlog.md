@@ -145,7 +145,7 @@ chat.
 - [x] Composer of the musical (prompt) — added 2026-12-06 as composer-of-the-musical
 - [x] Best Picture winners, 2000s and 2010s (prompt: year → film) — added 2026-12-09 as best-picture-winners
 - [x] Bones of the body (list) — added 2026-12-10 as bones-of-the-body
-- [ ] Frira fhzzvgf (cebzcg: pbagvarag → zbhagnva)
+- [x] Seven summits (prompt: continent → mountain) — added 2026-12-11 as seven-summits
 - [ ] Qverpgbe bs gur svyz (cebzcg)
 - [ ] Pheerapvrf bs gur jbeyq, frg 1 (cebzcg)
 - [ ] Ivpr cerfvqragf (cebzcg: cerfvqrag → IC)
