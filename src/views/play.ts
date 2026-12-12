@@ -158,11 +158,21 @@ function canGiveUp(quiz: Quiz): boolean {
   return quiz.kind !== "calibration";
 }
 
+// Which attempt this is, shown under the title until the quiz is first
+// cleared ("attempt 23"). Only normal quizzes have clears to chase.
+function attemptLine(quiz: Quiz): HTMLElement | null {
+  if (quiz.kind !== "normal") return null;
+  const prior = attemptsOf(quiz);
+  if (prior.some((a) => a.cleared)) return null;
+  return h("p", { class: "play-attempt muted" }, `attempt ${prior.length + 1}`);
+}
+
 function playHeader(session: Session, toggle: Node | null = null): HTMLElement {
   return h(
     "header",
     { class: "play-header" },
     h("h1", {}, session.quiz.title),
+    attemptLine(session.quiz),
     session.quiz.note ? h("p", { class: "play-note muted" }, session.quiz.note) : null,
     h("div", { class: "status" }, session.clock, session.score, toggle, session.cancelButton, canGiveUp(session.quiz) ? session.giveUp : null),
   );
