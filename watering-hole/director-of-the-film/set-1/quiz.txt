@@ -1,0 +1,39 @@
+chunk: set 1
+mode: prompt
+pass: 100
+columns: Released
+prompt-label: Film
+answer-label: Director
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Metropolis :: Fritz Lang | Lang ;; 1927
+Citizen Kane :: Orson Welles | Welles ;; 1941
+Casablanca :: Michael Curtiz | Curtiz ;; 1942
+Bicycle Thieves :: Vittorio De Sica | De Sica ;; 1948
+Rashomon :: Akira Kurosawa | Kurosawa ;; 1950
+Tokyo Story :: Yasujirō Ozu | Ozu ;; 1953
+The Seventh Seal :: Ingmar Bergman | Bergman ;; 1957
+Vertigo :: Alfred Hitchcock | Hitchcock ;; 1958
+Some Like It Hot :: Billy Wilder | Wilder ;; 1959
+The 400 Blows :: François Truffaut | Truffaut ;; 1959
+La Dolce Vita :: Federico Fellini | Fellini ;; 1960
+Breathless (1960) :: Jean-Luc Godard | Godard ;; 1960
+Lawrence of Arabia :: David Lean | Lean ;; 1962
+Dr. Strangelove :: Stanley Kubrick | Kubrick ;; 1964
+The Good, the Bad and the Ugly :: Sergio Leone | Leone ;; 1966
+The Godfather :: Francis Ford Coppola | Coppola | Francis Coppola ;; 1972
+Chinatown :: Roman Polanski | Polanski ;; 1974
+Jaws :: Steven Spielberg | Spielberg ;; 1975
+Taxi Driver :: Martin Scorsese | Scorsese ;; 1976
+Annie Hall :: Woody Allen | Allen ;; 1977
+Star Wars :: George Lucas | Lucas ;; 1977
+Alien :: Ridley Scott | Scott ;; 1979
+The Terminator :: James Cameron | Cameron ;; 1984
+Do the Right Thing :: Spike Lee | Lee ;; 1989
+Pulp Fiction :: Quentin Tarantino | Tarantino ;; 1994
+Spirited Away :: Hayao Miyazaki | Miyazaki ;; 2001
+The Lord of the Rings: The Fellowship of the Ring :: Peter Jackson | Jackson ;; 2001
+Pan's Labyrinth :: Guillermo del Toro | del Toro ;; 2006
+The Dark Knight :: Christopher Nolan | Nolan ;; 2008
+Parasite :: Bong Joon-ho | Bong ;; 2019

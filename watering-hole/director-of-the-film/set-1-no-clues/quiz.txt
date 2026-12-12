@@ -1,0 +1,39 @@
+chunk: set 1
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Film
+answer-label: Director
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Metropolis :: Fritz Lang | Lang
+Citizen Kane :: Orson Welles | Welles
+Casablanca :: Michael Curtiz | Curtiz
+Bicycle Thieves :: Vittorio De Sica | De Sica
+Rashomon :: Akira Kurosawa | Kurosawa
+Tokyo Story :: Yasujirō Ozu | Ozu
+The Seventh Seal :: Ingmar Bergman | Bergman
+Vertigo :: Alfred Hitchcock | Hitchcock
+Some Like It Hot :: Billy Wilder | Wilder
+The 400 Blows :: François Truffaut | Truffaut
+La Dolce Vita :: Federico Fellini | Fellini
+Breathless (1960) :: Jean-Luc Godard | Godard
+Lawrence of Arabia :: David Lean | Lean
+Dr. Strangelove :: Stanley Kubrick | Kubrick
+The Good, the Bad and the Ugly :: Sergio Leone | Leone
+The Godfather :: Francis Ford Coppola | Coppola | Francis Coppola
+Chinatown :: Roman Polanski | Polanski
+Jaws :: Steven Spielberg | Spielberg
+Taxi Driver :: Martin Scorsese | Scorsese
+Annie Hall :: Woody Allen | Allen
+Star Wars :: George Lucas | Lucas
+Alien :: Ridley Scott | Scott
+The Terminator :: James Cameron | Cameron
+Do the Right Thing :: Spike Lee | Lee
+Pulp Fiction :: Quentin Tarantino | Tarantino
+Spirited Away :: Hayao Miyazaki | Miyazaki
+The Lord of the Rings: The Fellowship of the Ring :: Peter Jackson | Jackson
+Pan's Labyrinth :: Guillermo del Toro | del Toro
+The Dark Knight :: Christopher Nolan | Nolan
+Parasite :: Bong Joon-ho | Bong

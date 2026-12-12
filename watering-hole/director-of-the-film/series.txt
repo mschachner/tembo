@@ -1,0 +1,15 @@
+title: Director of the film
+tags: film, directors
+levels: standard, no clues
+chunks: set 1
+---
+Metropolis => Metropolis (1927 film)
+Casablanca => Casablanca (film)
+Vertigo => Vertigo (film)
+Breathless (1960) => Breathless (1960 film)
+Lawrence of Arabia => Lawrence of Arabia (film)
+Chinatown => Chinatown (1974 film)
+Jaws => Jaws (film)
+Star Wars => Star Wars (film)
+Alien => Alien (film)
+Parasite => Parasite (2019 film)

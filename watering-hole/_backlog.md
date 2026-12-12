@@ -146,7 +146,7 @@ chat.
 - [x] Best Picture winners, 2000s and 2010s (prompt: year → film) — added 2026-12-09 as best-picture-winners
 - [x] Bones of the body (list) — added 2026-12-10 as bones-of-the-body
 - [x] Seven summits (prompt: continent → mountain) — added 2026-12-11 as seven-summits
-- [ ] Qverpgbe bs gur svyz (cebzcg)
+- [x] Director of the film (prompt) — added 2026-12-12 as director-of-the-film
 - [ ] Pheerapvrf bs gur jbeyq, frg 1 (cebzcg)
 - [ ] Ivpr cerfvqragf (cebzcg: cerfvqrag → IC)
 - [ ] Nhgube bs gur abiry, frg 2 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
