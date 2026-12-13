@@ -1,0 +1,23 @@
+chunk: Americas and Oceania
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Currency
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Bolivia :: Boliviano
+Brazil :: Real | Reais
+Costa Rica :: Colón | Colones
+Guatemala :: Quetzal
+Haiti :: Gourde
+Honduras :: Lempira
+Nicaragua :: Córdoba
+Panama :: Balboa
+Papua New Guinea :: Kina
+Paraguay :: Guaraní
+Peru :: Sol | Nuevo sol | Soles
+Samoa :: Tālā
+Tonga :: Paʻanga | Pa'anga | Paanga
+Vanuatu :: Vatu
+Venezuela :: Bolívar | Bolívar digital | Bolívares

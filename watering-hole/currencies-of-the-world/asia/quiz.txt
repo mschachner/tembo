@@ -1,0 +1,25 @@
+chunk: Asia
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Currency
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Afghanistan :: Afghani
+Bangladesh :: Taka
+Bhutan :: Ngultrum
+Cambodia :: Riel
+China :: Yuan | Renminbi | RMB
+Indonesia :: Rupiah
+Israel :: Shekel | New shekel | New Israeli shekel | Sheqel
+Japan :: Yen
+Kazakhstan :: Tenge
+Laos :: Kip
+Malaysia :: Ringgit
+Maldives :: Rufiyaa | Rufiya
+Mongolia :: Tögrög | Tugrik | Tugrug
+Myanmar :: Kyat
+Tajikistan :: Somoni
+Thailand :: Baht
+Vietnam :: Đồng | Dong

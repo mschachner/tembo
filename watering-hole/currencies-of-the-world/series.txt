@@ -1,0 +1,65 @@
+title: Currencies of the world
+tags: geography, currencies
+levels: standard, flipped
+chunks: Europe, Asia, Africa, Americas and Oceania
+---
+Lek => Albanian lek
+Dram => Armenian dram
+Convertible mark => Bosnia and Herzegovina convertible mark
+Koruna => Czech koruna
+Lari => Georgian lari
+Forint => Hungarian forint
+Denar => Macedonian denar
+Złoty => Polish złoty
+Lira => Turkish lira
+Hryvnia => Ukrainian hryvnia
+Pound sterling => Sterling
+Afghani => Afghan afghani
+Taka => Bangladeshi taka
+Ngultrum => Bhutanese ngultrum
+Riel => Cambodian riel
+Yuan => Renminbi
+Rupiah => Indonesian rupiah
+Shekel => Israeli new shekel
+Yen => Japanese yen
+Tenge => Kazakhstani tenge
+Kip => Lao kip
+Ringgit => Malaysian ringgit
+Rufiyaa => Maldivian rufiyaa
+Tögrög => Mongolian tögrög
+Kyat => Burmese kyat
+Somoni => Tajikistani somoni
+Baht => Thai baht
+Đồng => Vietnamese đồng
+Kwanza => Angolan kwanza
+Pula => Botswana pula
+Escudo => Cape Verdean escudo
+Nakfa => Eritrean nakfa
+Lilangeni => Swazi lilangeni
+Birr => Ethiopian birr
+Dalasi => Gambian dalasi
+Cedi => Ghanaian cedi
+Loti => Lesotho loti
+Ariary => Malagasy ariary
+Ouguiya => Mauritanian ouguiya
+Metical => Mozambican metical
+Naira => Nigerian naira
+Dobra => São Tomé and Príncipe dobra
+Leone => Sierra Leonean leone
+Rand => South African rand
+Boliviano => Bolivian boliviano
+Real => Brazilian real
+Colón => Costa Rican colón
+Quetzal => Guatemalan quetzal
+Gourde => Haitian gourde
+Lempira => Honduran lempira
+Córdoba => Nicaraguan córdoba
+Balboa => Panamanian balboa
+Guaraní => Paraguayan guaraní
+Sol => Peruvian sol
+Bolívar => Venezuelan bolívar
+Kina => Papua New Guinean kina
+Tālā => Samoan tālā
+Paʻanga => Tongan paʻanga
+Vatu => Vanuatu vatu
+Georgia => Georgia (country)

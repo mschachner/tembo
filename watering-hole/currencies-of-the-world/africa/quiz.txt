@@ -1,0 +1,24 @@
+chunk: Africa
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Currency
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Angola :: Kwanza
+Botswana :: Pula
+Cape Verde :: Escudo
+Eritrea :: Nakfa
+Eswatini :: Lilangeni | Emalangeni
+Ethiopia :: Birr
+Gambia :: Dalasi
+Ghana :: Cedi
+Lesotho :: Loti | Maloti
+Madagascar :: Ariary
+Mauritania :: Ouguiya
+Mozambique :: Metical | Meticais
+Nigeria :: Naira
+Sierra Leone :: Leone
+South Africa :: Rand
+São Tomé and Príncipe :: Dobra

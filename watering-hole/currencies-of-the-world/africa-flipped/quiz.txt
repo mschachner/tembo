@@ -1,0 +1,25 @@
+chunk: Africa
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Currency
+answer-label: Country
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Ariary :: Madagascar
+Birr :: Ethiopia
+Cedi :: Ghana
+Dalasi :: Gambia | The Gambia
+Dobra :: São Tomé and Príncipe | Sao Tome | São Tomé
+Escudo :: Cape Verde | Cabo Verde
+Kwanza :: Angola
+Leone :: Sierra Leone
+Lilangeni :: Eswatini | Swaziland
+Loti :: Lesotho
+Metical :: Mozambique
+Naira :: Nigeria
+Nakfa :: Eritrea
+Ouguiya :: Mauritania
+Pula :: Botswana
+Rand :: South Africa

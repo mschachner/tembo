@@ -1,0 +1,19 @@
+chunk: Europe
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Currency
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Albania :: Lek
+Armenia :: Dram
+Bosnia and Herzegovina :: Convertible mark | Mark | Marka | KM
+Czech Republic :: Koruna | Czech crown | Crown
+Georgia :: Lari
+Hungary :: Forint
+North Macedonia :: Denar
+Poland :: Złoty | Zloty
+Turkey :: Lira
+Ukraine :: Hryvnia | Hryvnya | Grivna
+United Kingdom :: Pound sterling | Sterling | Pound | British pound | GBP

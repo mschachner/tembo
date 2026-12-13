@@ -1,0 +1,24 @@
+chunk: Americas and Oceania
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Currency
+answer-label: Country
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Balboa :: Panama
+Boliviano :: Bolivia
+Bolívar :: Venezuela
+Colón :: Costa Rica
+Córdoba :: Nicaragua
+Gourde :: Haiti
+Guaraní :: Paraguay
+Kina :: Papua New Guinea | PNG
+Lempira :: Honduras
+Paʻanga :: Tonga
+Quetzal :: Guatemala
+Real :: Brazil
+Sol :: Peru
+Tālā :: Samoa
+Vatu :: Vanuatu

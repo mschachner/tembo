@@ -1,0 +1,26 @@
+chunk: Asia
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Currency
+answer-label: Country
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Afghani :: Afghanistan
+Baht :: Thailand
+Kip :: Laos | Lao PDR
+Kyat :: Myanmar | Burma
+Ngultrum :: Bhutan
+Riel :: Cambodia
+Ringgit :: Malaysia
+Rufiyaa :: Maldives
+Rupiah :: Indonesia
+Shekel :: Israel
+Somoni :: Tajikistan
+Taka :: Bangladesh
+Tenge :: Kazakhstan
+Tögrög :: Mongolia
+Yen :: Japan
+Yuan :: China | People's Republic of China | PRC
+Đồng :: Vietnam | Viet Nam

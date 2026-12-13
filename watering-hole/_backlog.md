@@ -147,7 +147,7 @@ chat.
 - [x] Bones of the body (list) — added 2026-12-10 as bones-of-the-body
 - [x] Seven summits (prompt: continent → mountain) — added 2026-12-11 as seven-summits
 - [x] Director of the film (prompt) — added 2026-12-12 as director-of-the-film
-- [ ] Pheerapvrf bs gur jbeyq, frg 1 (cebzcg)
+- [x] Currencies of the world, set 1 (prompt) — added 2026-12-13 as currencies-of-the-world
 - [ ] Ivpr cerfvqragf (cebzcg: cerfvqrag → IC)
 - [ ] Nhgube bs gur abiry, frg 2 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
 - [ ] Ynaqybpxrq pbhagevrf (yvfg)
