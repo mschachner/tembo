@@ -1,0 +1,36 @@
+chunk: 1901–present
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Vice president
+answer-label: President
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+order: prompt
+---
+Theodore Roosevelt :: William McKinley | McKinley
+Charles W. Fairbanks :: Theodore Roosevelt | Teddy Roosevelt
+James S. Sherman :: William Howard Taft | William Taft | Taft
+Thomas R. Marshall :: Woodrow Wilson | Wilson
+Calvin Coolidge :: Warren G. Harding | Warren Harding | Harding
+Charles G. Dawes :: Calvin Coolidge | Coolidge
+Charles Curtis :: Herbert Hoover | Hoover
+John Nance Garner :: Franklin D. Roosevelt | Franklin Delano Roosevelt | Franklin Roosevelt | FDR
+Henry A. Wallace :: Franklin D. Roosevelt | Franklin Delano Roosevelt | Franklin Roosevelt | FDR
+Harry S. Truman :: Franklin D. Roosevelt | Franklin Delano Roosevelt | Franklin Roosevelt | FDR
+Alben W. Barkley :: Harry S. Truman | Harry Truman | Truman
+Richard Nixon :: Dwight D. Eisenhower | Dwight Eisenhower | Eisenhower | Ike
+Lyndon B. Johnson :: John F. Kennedy | John Kennedy | Kennedy | JFK
+Hubert Humphrey :: Lyndon B. Johnson | Lyndon Johnson | Johnson | LBJ
+Spiro Agnew :: Richard Nixon | Richard M. Nixon | Nixon
+Gerald Ford :: Richard Nixon | Richard M. Nixon | Nixon
+Nelson Rockefeller :: Gerald Ford | Gerald R. Ford | Ford
+Walter Mondale :: Jimmy Carter | Carter
+George H. W. Bush :: Ronald Reagan | Reagan
+Dan Quayle :: George H. W. Bush
+Al Gore :: Bill Clinton | William Jefferson Clinton | William Clinton | Clinton
+Dick Cheney :: George W. Bush
+Joe Biden :: Barack Obama | Obama
+Mike Pence :: Donald Trump | Donald J. Trump | Trump
+Kamala Harris :: Joe Biden | Joseph R. Biden | Joseph Biden | Biden
+JD Vance :: Donald Trump | Donald J. Trump | Trump

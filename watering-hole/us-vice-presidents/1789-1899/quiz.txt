@@ -1,0 +1,35 @@
+chunk: 1789–1899
+mode: prompt
+pass: 100
+columns: Years
+prompt-label: President
+answer-label: Vice president
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+George Washington :: John Adams | Adams ;; 1789–1797
+John Adams :: Thomas Jefferson | Jefferson ;; 1797–1801
+Thomas Jefferson (1st VP) :: Aaron Burr | Burr ;; 1801–1805
+Thomas Jefferson (2nd VP) :: George Clinton | Clinton ;; 1805–1809
+James Madison (1st VP) :: George Clinton | Clinton ;; 1809–1812
+James Madison (2nd VP) :: Elbridge Gerry | Gerry ;; 1813–1814
+James Monroe :: Daniel D. Tompkins | Daniel Tompkins | Tompkins ;; 1817–1825
+John Quincy Adams :: John C. Calhoun | John Calhoun | Calhoun ;; 1825–1829
+Andrew Jackson (1st VP) :: John C. Calhoun | John Calhoun | Calhoun ;; 1829–1832
+Andrew Jackson (2nd VP) :: Martin Van Buren | Van Buren ;; 1833–1837
+Martin Van Buren :: Richard Mentor Johnson | Richard M. Johnson | Richard Johnson ;; 1837–1841
+William Henry Harrison :: John Tyler | Tyler ;; 1841
+James K. Polk :: George M. Dallas | George Dallas | Dallas ;; 1845–1849
+Zachary Taylor :: Millard Fillmore | Fillmore ;; 1849–1850
+Franklin Pierce :: William R. King | William King | William Rufus King | King ;; 1853
+James Buchanan :: John C. Breckinridge | John Breckinridge | Breckinridge ;; 1857–1861
+Abraham Lincoln (1st VP) :: Hannibal Hamlin | Hamlin ;; 1861–1865
+Abraham Lincoln (2nd VP) :: Andrew Johnson ;; 1865
+Ulysses S. Grant (1st VP) :: Schuyler Colfax | Colfax ;; 1869–1873
+Ulysses S. Grant (2nd VP) :: Henry Wilson | Wilson ;; 1873–1875
+Rutherford B. Hayes :: William A. Wheeler | William Wheeler | Wheeler ;; 1877–1881
+James A. Garfield :: Chester A. Arthur | Chester Arthur | Arthur ;; 1881
+Grover Cleveland (1st VP) :: Thomas A. Hendricks | Thomas Hendricks | Hendricks ;; 1885
+Benjamin Harrison :: Levi P. Morton | Levi Morton | Morton ;; 1889–1893
+Grover Cleveland (2nd VP) :: Adlai Stevenson | Adlai Stevenson I | Adlai E. Stevenson | Stevenson ;; 1893–1897
+William McKinley (1st VP) :: Garret Hobart | Garret A. Hobart | Hobart ;; 1897–1899

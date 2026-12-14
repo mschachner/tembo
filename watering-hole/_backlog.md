@@ -148,7 +148,7 @@ chat.
 - [x] Seven summits (prompt: continent → mountain) — added 2026-12-11 as seven-summits
 - [x] Director of the film (prompt) — added 2026-12-12 as director-of-the-film
 - [x] Currencies of the world, set 1 (prompt) — added 2026-12-13 as currencies-of-the-world
-- [ ] Ivpr cerfvqragf (cebzcg: cerfvqrag → IC)
+- [x] Vice presidents (prompt: president → VP) — added 2026-12-14 as us-vice-presidents
 - [ ] Nhgube bs gur abiry, frg 2 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
 - [ ] Ynaqybpxrq pbhagevrf (yvfg)
 - [ ] Cnvagre bs gur cnvagvat (cebzcg, vzntrf)

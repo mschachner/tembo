@@ -1,0 +1,36 @@
+chunk: 1789–1899
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Vice president
+answer-label: President
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+order: prompt
+---
+John Adams :: George Washington | Washington
+Thomas Jefferson :: John Adams
+Aaron Burr :: Thomas Jefferson | Jefferson
+George Clinton (1805–1809) :: Thomas Jefferson | Jefferson
+George Clinton (1809–1812) :: James Madison | Madison
+Elbridge Gerry :: James Madison | Madison
+Daniel D. Tompkins :: James Monroe | Monroe
+John C. Calhoun (1825–1829) :: John Quincy Adams | John Q. Adams | J. Q. Adams
+John C. Calhoun (1829–1832) :: Andrew Jackson | Jackson
+Martin Van Buren :: Andrew Jackson | Jackson
+Richard Mentor Johnson :: Martin Van Buren | Van Buren
+John Tyler :: William Henry Harrison | William Harrison | W. H. Harrison
+George M. Dallas :: James K. Polk | James Polk | Polk
+Millard Fillmore :: Zachary Taylor | Taylor
+William R. King :: Franklin Pierce | Pierce
+John C. Breckinridge :: James Buchanan | Buchanan
+Hannibal Hamlin :: Abraham Lincoln | Lincoln
+Andrew Johnson :: Abraham Lincoln | Lincoln
+Schuyler Colfax :: Ulysses S. Grant | Ulysses Grant | Grant
+Henry Wilson :: Ulysses S. Grant | Ulysses Grant | Grant
+William A. Wheeler :: Rutherford B. Hayes | Rutherford Hayes | Hayes
+Chester A. Arthur :: James A. Garfield | James Garfield | Garfield
+Thomas A. Hendricks :: Grover Cleveland | Cleveland
+Levi P. Morton :: Benjamin Harrison
+Adlai Stevenson :: Grover Cleveland | Cleveland
+Garret Hobart :: William McKinley | McKinley

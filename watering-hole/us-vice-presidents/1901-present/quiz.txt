@@ -1,0 +1,35 @@
+chunk: 1901–present
+mode: prompt
+pass: 100
+columns: Years
+prompt-label: President
+answer-label: Vice president
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+William McKinley (2nd VP) :: Theodore Roosevelt | Teddy Roosevelt ;; 1901
+Theodore Roosevelt :: Charles W. Fairbanks | Charles Fairbanks | Fairbanks ;; 1905–1909
+William Howard Taft :: James S. Sherman | James Sherman | Sherman ;; 1909–1912
+Woodrow Wilson :: Thomas R. Marshall | Thomas Marshall | Marshall ;; 1913–1921
+Warren G. Harding :: Calvin Coolidge | Coolidge ;; 1921–1923
+Calvin Coolidge :: Charles G. Dawes | Charles Dawes | Dawes ;; 1925–1929
+Herbert Hoover :: Charles Curtis | Curtis ;; 1929–1933
+Franklin D. Roosevelt (1st VP) :: John Nance Garner | John Garner | Garner ;; 1933–1941
+Franklin D. Roosevelt (2nd VP) :: Henry A. Wallace | Henry Wallace | Wallace ;; 1941–1945
+Franklin D. Roosevelt (3rd VP) :: Harry S. Truman | Harry Truman | Truman ;; 1945
+Harry S. Truman :: Alben W. Barkley | Alben Barkley | Barkley ;; 1949–1953
+Dwight D. Eisenhower :: Richard Nixon | Richard M. Nixon | Nixon ;; 1953–1961
+John F. Kennedy :: Lyndon B. Johnson | Lyndon Johnson | Johnson | LBJ ;; 1961–1963
+Lyndon B. Johnson :: Hubert Humphrey | Hubert H. Humphrey | Humphrey ;; 1965–1969
+Richard Nixon (1st VP) :: Spiro Agnew | Spiro T. Agnew | Agnew ;; 1969–1973
+Richard Nixon (2nd VP) :: Gerald Ford | Gerald R. Ford | Ford ;; 1973–1974
+Gerald Ford :: Nelson Rockefeller | Nelson A. Rockefeller | Rockefeller ;; 1974–1977
+Jimmy Carter :: Walter Mondale | Walter F. Mondale | Fritz Mondale | Mondale ;; 1977–1981
+Ronald Reagan :: George H. W. Bush ;; 1981–1989
+George H. W. Bush :: Dan Quayle | J. Danforth Quayle | Quayle ;; 1989–1993
+Bill Clinton :: Al Gore | Albert Gore Jr. | Albert Gore | Gore ;; 1993–2001
+George W. Bush :: Dick Cheney | Richard Cheney | Cheney ;; 2001–2009
+Barack Obama :: Joe Biden | Joseph R. Biden | Joseph Biden | Biden ;; 2009–2017
+Donald Trump (1st VP) :: Mike Pence | Michael Pence | Pence ;; 2017–2021
+Joe Biden :: Kamala Harris | Harris ;; 2021–2025
+Donald Trump (2nd VP) :: JD Vance | James David Vance | Vance ;; 2025–
