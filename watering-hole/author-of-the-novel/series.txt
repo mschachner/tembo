@@ -1,6 +1,9 @@
 title: Author of the novel
 tags: literature, novels
 levels: standard, no clues
-chunks: set 1
+chunks: set 1, set 2
 ---
 Ulysses => Ulysses (novel)
+Vanity Fair => Vanity Fair (novel)
+Rebecca => Rebecca (novel)
+Beloved => Beloved (novel)

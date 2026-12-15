@@ -1,0 +1,34 @@
+chunk: set 2
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Novel
+answer-label: Author
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+The Count of Monte Cristo :: Alexandre Dumas | Dumas | Alexandre Dumas père
+Vanity Fair :: William Makepeace Thackeray | Thackeray | William Thackeray
+The Scarlet Letter :: Nathaniel Hawthorne | Hawthorne
+Madame Bovary :: Gustave Flaubert | Flaubert
+Les Misérables :: Victor Hugo | Hugo
+Alice's Adventures in Wonderland :: Lewis Carroll | Carroll | Charles Dodgson | Charles Lutwidge Dodgson
+Little Women :: Louisa May Alcott | Alcott
+Twenty Thousand Leagues Under the Seas :: Jules Verne | Verne
+Treasure Island :: Robert Louis Stevenson | Stevenson | R. L. Stevenson
+The Picture of Dorian Gray :: Oscar Wilde | Wilde
+Tess of the d'Urbervilles :: Thomas Hardy | Hardy
+The War of the Worlds :: H. G. Wells | Wells | Herbert George Wells
+The Call of the Wild :: Jack London | London
+Mrs Dalloway :: Virginia Woolf | Woolf
+The Trial :: Franz Kafka | Kafka
+A Farewell to Arms :: Ernest Hemingway | Hemingway
+The Hobbit :: J. R. R. Tolkien | Tolkien | John Ronald Reuel Tolkien
+Rebecca :: Daphne du Maurier | du Maurier
+The Grapes of Wrath :: John Steinbeck | Steinbeck
+Lolita :: Vladimir Nabokov | Nabokov
+Things Fall Apart :: Chinua Achebe | Achebe
+Catch-22 :: Joseph Heller | Heller
+Slaughterhouse-Five :: Kurt Vonnegut | Vonnegut | Kurt Vonnegut Jr.
+The Handmaid's Tale :: Margaret Atwood | Atwood
+Beloved :: Toni Morrison | Morrison
