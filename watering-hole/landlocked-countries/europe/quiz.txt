@@ -1,0 +1,22 @@
+chunk: Europe
+mode: prompt
+pass: 100
+prompt-label: Borders
+answer-label: Country
+order: prompt
+wiki-answer: {answer}
+---
+France, Spain :: Andorra
+Czech Republic, Germany, Hungary, Italy, Liechtenstein, Slovakia, Slovenia, Switzerland :: Austria
+Latvia, Lithuania, Poland, Russia, Ukraine :: Belarus | Byelorussia | Belorussia
+Austria, Germany, Poland, Slovakia :: Czech Republic | Czechia
+Austria, Croatia, Romania, Serbia, Slovakia, Slovenia, Ukraine :: Hungary
+Austria, Switzerland :: Liechtenstein
+Belgium, France, Germany :: Luxembourg
+Romania, Ukraine :: Moldova | Republic of Moldova
+Albania, Bulgaria, Greece, Kosovo, Serbia :: North Macedonia | Macedonia
+Italy (enclave on Monte Titano) :: San Marino
+Bosnia and Herzegovina, Bulgaria, Croatia, Hungary, Kosovo, Montenegro, North Macedonia, Romania :: Serbia
+Austria, Czech Republic, Hungary, Poland, Ukraine :: Slovakia | Slovak Republic
+Austria, France, Germany, Italy, Liechtenstein :: Switzerland
+Italy (enclave within Rome) :: Vatican City | Vatican | Holy See | Vatican City State

@@ -1,0 +1,22 @@
+chunk: Africa
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Botswana
+Burkina Faso | Burkina
+Burundi
+Central African Republic | CAR
+Chad
+Eswatini | Swaziland
+Ethiopia
+Lesotho
+Malawi
+Mali
+Niger
+Rwanda
+South Sudan
+Uganda
+Zambia
+Zimbabwe

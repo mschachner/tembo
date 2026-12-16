@@ -150,7 +150,7 @@ chat.
 - [x] Currencies of the world, set 1 (prompt) — added 2026-12-13 as currencies-of-the-world
 - [x] Vice presidents (prompt: president → VP) — added 2026-12-14 as us-vice-presidents
 - [x] Author of the novel, set 2 (prompt) — new chunk of author-of-the-novel — added 2026-12-15 as author-of-the-novel/set-2
-- [ ] Ynaqybpxrq pbhagevrf (yvfg)
+- [x] Landlocked countries (list) — added 2026-12-16 as landlocked-countries
 - [ ] Cnvagre bs gur cnvagvat (cebzcg, vzntrf)
 - [ ] Ryrzrag flzobyf, 61–86 (cebzcg) — arj puhax bs ryrzrag-flzobyf
 - [ ] AON grnzf ol pvgl (cebzcg)

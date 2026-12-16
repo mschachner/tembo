@@ -1,0 +1,20 @@
+chunk: Europe
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Andorra
+Austria
+Belarus | Byelorussia | Belorussia
+Czech Republic | Czechia
+Hungary
+Liechtenstein
+Luxembourg
+Moldova | Republic of Moldova
+North Macedonia | Macedonia
+San Marino
+Serbia
+Slovakia | Slovak Republic
+Switzerland
+Vatican City | Vatican | Holy See | Vatican City State

@@ -1,0 +1,22 @@
+chunk: Asia and South America
+mode: prompt
+pass: 100
+prompt-label: Borders
+answer-label: Country
+order: prompt
+wiki-answer: {answer}
+---
+China, Iran, Pakistan, Tajikistan, Turkmenistan, Uzbekistan :: Afghanistan
+Azerbaijan, Georgia, Iran, Turkey :: Armenia
+Armenia, Georgia, Iran, Russia, Turkey :: Azerbaijan
+China, India (eastern Himalayas) :: Bhutan
+Argentina, Brazil, Chile, Paraguay, Peru :: Bolivia
+China, Kyrgyzstan, Russia, Turkmenistan, Uzbekistan :: Kazakhstan
+China, Kazakhstan, Tajikistan, Uzbekistan :: Kyrgyzstan | Kyrgyz Republic | Kirghizia | Kirgizia
+Cambodia, China, Myanmar, Thailand, Vietnam :: Laos | Lao PDR | Lao People's Democratic Republic
+China, Russia :: Mongolia
+China, India (central Himalayas) :: Nepal
+Argentina, Bolivia, Brazil :: Paraguay
+Afghanistan, China, Kyrgyzstan, Uzbekistan :: Tajikistan
+Afghanistan, Iran, Kazakhstan, Uzbekistan :: Turkmenistan
+Afghanistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan :: Uzbekistan

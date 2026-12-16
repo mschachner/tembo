@@ -1,0 +1,20 @@
+chunk: Asia and South America
+level: list
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Afghanistan
+Armenia
+Azerbaijan
+Bhutan
+Bolivia
+Kazakhstan
+Kyrgyzstan | Kyrgyz Republic | Kirghizia | Kirgizia
+Laos | Lao PDR | Lao People's Democratic Republic
+Mongolia
+Nepal
+Paraguay
+Tajikistan
+Turkmenistan
+Uzbekistan

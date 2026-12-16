@@ -1,0 +1,24 @@
+chunk: Africa
+mode: prompt
+pass: 100
+prompt-label: Borders
+answer-label: Country
+order: prompt
+wiki-answer: {answer}
+---
+Namibia, South Africa, Zambia, Zimbabwe :: Botswana
+Benin, Ghana, Ivory Coast, Mali, Niger, Togo :: Burkina Faso | Burkina
+DR Congo, Rwanda, Tanzania :: Burundi
+Cameroon, Chad, DR Congo, Republic of the Congo, South Sudan, Sudan :: Central African Republic | CAR
+Cameroon, Central African Republic, Libya, Niger, Nigeria, Sudan :: Chad
+Mozambique, South Africa :: Eswatini | Swaziland
+Djibouti, Eritrea, Kenya, Somalia, South Sudan, Sudan :: Ethiopia
+South Africa :: Lesotho
+Mozambique, Tanzania, Zambia :: Malawi
+Algeria, Burkina Faso, Guinea, Ivory Coast, Mauritania, Niger, Senegal :: Mali
+Algeria, Benin, Burkina Faso, Chad, Libya, Mali, Nigeria :: Niger
+Burundi, DR Congo, Tanzania, Uganda :: Rwanda
+Central African Republic, DR Congo, Ethiopia, Kenya, Sudan, Uganda :: South Sudan
+DR Congo, Kenya, Rwanda, South Sudan, Tanzania :: Uganda
+Angola, Botswana, DR Congo, Malawi, Mozambique, Namibia, Tanzania, Zimbabwe :: Zambia
+Botswana, Mozambique, South Africa, Zambia :: Zimbabwe
