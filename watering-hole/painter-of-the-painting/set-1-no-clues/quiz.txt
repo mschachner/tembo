@@ -1,0 +1,33 @@
+chunk: set 1
+level: no clues
+mode: prompt
+pass: 100
+image-height: 200
+prompt-label: Painting
+answer-label: Painter
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+![Arnolfini Portrait](paintings/arnolfini-portrait.jpg) :: Jan van Eyck | Van Eyck
+![The Birth of Venus](paintings/birth-of-venus.jpg) :: Sandro Botticelli | Botticelli
+![The Garden of Earthly Delights](paintings/garden-of-earthly-delights.jpg) :: Hieronymus Bosch | Bosch | Jheronimus Bosch
+![Mona Lisa](paintings/mona-lisa.jpg) :: Leonardo da Vinci | Leonardo | Da Vinci
+![The Creation of Adam](paintings/creation-of-adam.jpg) :: Michelangelo | Michelangelo Buonarroti | Buonarroti
+![The School of Athens](paintings/school-of-athens.jpg) :: Raphael | Raffaello Sanzio | Raffaello | Raphael Sanzio | Sanzio
+![The Hunters in the Snow](paintings/hunters-in-the-snow.jpg) :: Pieter Bruegel the Elder | Bruegel | Pieter Bruegel | Brueghel | Pieter Brueghel | Pieter Brueghel the Elder | Breughel | Bruegel the Elder
+![The Night Watch](paintings/night-watch.jpg) :: Rembrandt | Rembrandt van Rijn
+![Las Meninas](paintings/las-meninas.jpg) :: Diego Velázquez | Velázquez | Velasquez | Diego Velasquez
+![Girl with a Pearl Earring](paintings/girl-with-a-pearl-earring.jpg) :: Johannes Vermeer | Vermeer | Jan Vermeer
+![The Third of May 1808](paintings/third-of-may-1808.jpg) :: Francisco Goya | Goya | Francisco de Goya
+![Wanderer above the Sea of Fog](paintings/wanderer-above-the-sea-of-fog.jpg) :: Caspar David Friedrich | Friedrich
+![The Hay Wain](paintings/hay-wain.jpg) :: John Constable | Constable
+![Liberty Leading the People](paintings/liberty-leading-the-people.jpg) :: Eugène Delacroix | Delacroix
+![The Fighting Temeraire](paintings/fighting-temeraire.jpg) :: J. M. W. Turner | Turner | Joseph Mallord William Turner | William Turner
+![Olympia](paintings/olympia.jpg) :: Édouard Manet | Manet
+![Impression, Sunrise](paintings/impression-sunrise.jpg) :: Claude Monet | Monet
+![Bal du moulin de la Galette](paintings/bal-du-moulin-de-la-galette.jpg) :: Pierre-Auguste Renoir | Renoir | Auguste Renoir
+![A Sunday Afternoon on the Island of La Grande Jatte](paintings/la-grande-jatte.jpg) :: Georges Seurat | Seurat
+![The Starry Night](paintings/starry-night.jpg) :: Vincent van Gogh | Van Gogh
+![The Scream](paintings/scream.jpg) :: Edvard Munch | Munch
+![The Kiss](paintings/kiss.jpg) :: Gustav Klimt | Klimt
+![American Gothic](paintings/american-gothic.jpg) :: Grant Wood | Wood

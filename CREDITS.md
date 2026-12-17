@@ -23,3 +23,7 @@ SIL Open Font License 1.1 (`src/fonts/CarterOne-OFL.txt`).
 Flag images in `watering-hole/` are from [country-flags](https://github.com/hampusborgos/country-flags)
 by Hampus Borgos and contributors, drawn from Wikimedia Commons. Flags are
 in the public domain; these keep each flag's official proportions.
+
+Painting images in `watering-hole/painter-of-the-painting/` are reproductions of
+public-domain paintings from [Wikimedia Commons](https://commons.wikimedia.org),
+downsized to 500 px wide.

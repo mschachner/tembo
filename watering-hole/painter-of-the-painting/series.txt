@@ -1,0 +1,8 @@
+title: Painter of the painting
+tags: art, painting
+levels: standard, no clues
+chunks: set 1
+---
+Olympia => Olympia (Manet)
+The Kiss => The Kiss (Klimt)
+Wanderer above the Sea of Fog => Wanderer Above the Sea of Fog
