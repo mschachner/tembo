@@ -1,4 +1,6 @@
 title: Element symbols
 tags: science, chemistry
 levels: standard, flipped
-chunks: 1–20, 21–40, 41–60
+chunks: 1–20, 21–40, 41–60, 61–86
+---
+Mercury => Mercury (element)

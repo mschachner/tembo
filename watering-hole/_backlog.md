@@ -152,7 +152,7 @@ chat.
 - [x] Author of the novel, set 2 (prompt) — new chunk of author-of-the-novel — added 2026-12-15 as author-of-the-novel/set-2
 - [x] Landlocked countries (list) — added 2026-12-16 as landlocked-countries
 - [x] Painter of the painting (prompt, images) — added 2026-12-17 as painter-of-the-painting
-- [ ] Ryrzrag flzobyf, 61–86 (cebzcg) — arj puhax bs ryrzrag-flzobyf
+- [x] Element symbols, 61–86 (prompt) — new chunk of element-symbols — added 2026-12-18 as element-symbols/61-86
 - [ ] AON grnzf ol pvgl (cebzcg)
 - [ ] Syntf bs Nsevpn (cebzcg, vzntrf)
 - [ ] Pncvgnyf bs Abegu Nzrevpn naq gur Pnevoorna (cebzcg)

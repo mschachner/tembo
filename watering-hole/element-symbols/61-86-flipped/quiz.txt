@@ -1,0 +1,34 @@
+chunk: 61–86
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Element
+answer-label: Symbol
+wiki-prompt: {prompt}
+---
+Promethium :: Pm
+Samarium :: Sm
+Europium :: Eu
+Gadolinium :: Gd
+Terbium :: Tb
+Dysprosium :: Dy
+Holmium :: Ho
+Erbium :: Er
+Thulium :: Tm
+Ytterbium :: Yb
+Lutetium :: Lu
+Hafnium :: Hf
+Tantalum :: Ta
+Tungsten :: W
+Rhenium :: Re
+Osmium :: Os
+Iridium :: Ir
+Platinum :: Pt
+Gold :: Au
+Mercury :: Hg
+Thallium :: Tl
+Lead :: Pb
+Bismuth :: Bi
+Polonium :: Po
+Astatine :: At
+Radon :: Rn

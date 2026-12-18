@@ -1,0 +1,34 @@
+chunk: 61–86
+mode: prompt
+pass: 100
+columns: Atomic number
+prompt-label: Symbol
+answer-label: Element
+wiki-answer: {answer}
+---
+Pm :: Promethium ;; 61
+Sm :: Samarium ;; 62
+Eu :: Europium ;; 63
+Gd :: Gadolinium ;; 64
+Tb :: Terbium ;; 65
+Dy :: Dysprosium ;; 66
+Ho :: Holmium ;; 67
+Er :: Erbium ;; 68
+Tm :: Thulium ;; 69
+Yb :: Ytterbium ;; 70
+Lu :: Lutetium ;; 71
+Hf :: Hafnium ;; 72
+Ta :: Tantalum ;; 73
+W :: Tungsten | Wolfram ;; 74
+Re :: Rhenium ;; 75
+Os :: Osmium ;; 76
+Ir :: Iridium ;; 77
+Pt :: Platinum ;; 78
+Au :: Gold ;; 79
+Hg :: Mercury ;; 80
+Tl :: Thallium ;; 81
+Pb :: Lead ;; 82
+Bi :: Bismuth ;; 83
+Po :: Polonium ;; 84
+At :: Astatine ;; 85
+Rn :: Radon ;; 86
