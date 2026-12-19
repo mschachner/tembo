@@ -1,0 +1,7 @@
+title: NBA teams and their cities
+tags: sport, basketball
+levels: standard, flipped
+chunks: East, West
+---
+Lakers => Los Angeles Lakers
+Clippers => Los Angeles Clippers

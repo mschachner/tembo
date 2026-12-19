@@ -1,0 +1,24 @@
+chunk: West
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: City
+answer-label: Team
+wiki-answer: {prompt} {answer}
+order: prompt
+---
+Denver :: Nuggets
+Minnesota :: Timberwolves | Wolves | T-Wolves
+Oklahoma City :: Thunder
+Portland :: Trail Blazers | Blazers
+Utah :: Jazz
+Golden State :: Warriors
+Los Angeles (since 1984) :: Clippers
+Los Angeles (since 1960) :: Lakers
+Phoenix :: Suns
+Sacramento :: Kings
+Dallas :: Mavericks | Mavs
+Houston :: Rockets
+Memphis :: Grizzlies
+New Orleans :: Pelicans
+San Antonio :: Spurs

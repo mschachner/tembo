@@ -1,0 +1,23 @@
+chunk: West
+mode: prompt
+pass: 100
+prompt-label: Team
+answer-label: City
+wiki-prompt: {answer} {prompt}
+order: prompt
+---
+Nuggets :: Denver
+Timberwolves :: Minnesota | Minneapolis
+Thunder :: Oklahoma City | OKC
+Trail Blazers :: Portland
+Jazz :: Utah | Salt Lake City
+Warriors :: Golden State | San Francisco
+Clippers :: Los Angeles | LA
+Lakers :: Los Angeles | LA
+Suns :: Phoenix
+Kings :: Sacramento
+Mavericks :: Dallas
+Rockets :: Houston
+Grizzlies :: Memphis
+Pelicans :: New Orleans
+Spurs :: San Antonio

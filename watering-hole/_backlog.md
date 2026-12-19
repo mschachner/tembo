@@ -153,7 +153,7 @@ chat.
 - [x] Landlocked countries (list) — added 2026-12-16 as landlocked-countries
 - [x] Painter of the painting (prompt, images) — added 2026-12-17 as painter-of-the-painting
 - [x] Element symbols, 61–86 (prompt) — new chunk of element-symbols — added 2026-12-18 as element-symbols/61-86
-- [ ] AON grnzf ol pvgl (cebzcg)
+- [x] NBA teams by city (prompt) — added 2026-12-19 as nba-teams-by-city
 - [ ] Syntf bs Nsevpn (cebzcg, vzntrf)
 - [ ] Pncvgnyf bs Abegu Nzrevpn naq gur Pnevoorna (cebzcg)
 - [ ] Pncvgnyf bs Bprnavn (cebzcg)

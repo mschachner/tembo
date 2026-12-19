@@ -1,0 +1,23 @@
+chunk: East
+mode: prompt
+pass: 100
+prompt-label: Team
+answer-label: City
+wiki-prompt: {answer} {prompt}
+order: prompt
+---
+Celtics :: Boston
+Nets :: Brooklyn
+Knicks :: New York | New York City | NYC
+76ers :: Philadelphia | Philly
+Raptors :: Toronto
+Bulls :: Chicago
+Cavaliers :: Cleveland
+Pistons :: Detroit
+Pacers :: Indiana | Indianapolis
+Bucks :: Milwaukee
+Hawks :: Atlanta
+Hornets :: Charlotte
+Heat :: Miami
+Magic :: Orlando
+Wizards :: Washington | Washington DC | DC

@@ -1,0 +1,24 @@
+chunk: East
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: City
+answer-label: Team
+wiki-answer: {prompt} {answer}
+order: prompt
+---
+Boston :: Celtics
+Brooklyn :: Nets
+New York :: Knicks
+Philadelphia :: 76ers | Sixers
+Toronto :: Raptors
+Chicago :: Bulls
+Cleveland :: Cavaliers | Cavs
+Detroit :: Pistons
+Indiana :: Pacers
+Milwaukee :: Bucks
+Atlanta :: Hawks
+Charlotte :: Hornets
+Miami :: Heat
+Orlando :: Magic
+Washington :: Wizards
