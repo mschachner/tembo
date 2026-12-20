@@ -154,6 +154,6 @@ chat.
 - [x] Painter of the painting (prompt, images) — added 2026-12-17 as painter-of-the-painting
 - [x] Element symbols, 61–86 (prompt) — new chunk of element-symbols — added 2026-12-18 as element-symbols/61-86
 - [x] NBA teams by city (prompt) — added 2026-12-19 as nba-teams-by-city
-- [ ] Syntf bs Nsevpn (cebzcg, vzntrf)
+- [x] Flags of Africa (prompt, images) — added 2026-12-20 as flags-of-africa
 - [ ] Pncvgnyf bs Abegu Nzrevpn naq gur Pnevoorna (cebzcg)
 - [ ] Pncvgnyf bs Bprnavn (cebzcg)

@@ -1,0 +1,4 @@
+title: Flags of Africa
+tags: geography, flags
+levels: standard, list
+chunks: A–L, M–Z

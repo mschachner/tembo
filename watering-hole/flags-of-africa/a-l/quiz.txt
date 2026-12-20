@@ -1,0 +1,37 @@
+chunk: A–L
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+order: scrambled
+---
+![Algeria](flags/dz.svg) :: Algeria
+![Angola](flags/ao.svg) :: Angola
+![Benin](flags/bj.svg) :: Benin
+![Botswana](flags/bw.svg) :: Botswana
+![Burkina Faso](flags/bf.svg) :: Burkina Faso
+![Burundi](flags/bi.svg) :: Burundi
+![Cameroon](flags/cm.svg) :: Cameroon
+![Cape Verde](flags/cv.svg) :: Cape Verde | Cabo Verde
+![Central African Republic](flags/cf.svg) :: Central African Republic | CAR
+![Chad](flags/td.svg) :: Chad
+![Comoros](flags/km.svg) :: Comoros | The Comoros | Union of the Comoros
+![Democratic Republic of the Congo](flags/cd.svg) :: Democratic Republic of the Congo | DR Congo | DRC | Congo-Kinshasa | Zaire
+![Djibouti](flags/dj.svg) :: Djibouti
+![Egypt](flags/eg.svg) :: Egypt
+![Equatorial Guinea](flags/gq.svg) :: Equatorial Guinea
+![Eritrea](flags/er.svg) :: Eritrea
+![Eswatini](flags/sz.svg) :: Eswatini | Swaziland
+![Ethiopia](flags/et.svg) :: Ethiopia
+![Gabon](flags/ga.svg) :: Gabon
+![Gambia](flags/gm.svg) :: Gambia | The Gambia
+![Ghana](flags/gh.svg) :: Ghana
+![Guinea](flags/gn.svg) :: Guinea | Guinea-Conakry
+![Guinea-Bissau](flags/gw.svg) :: Guinea-Bissau
+![Ivory Coast](flags/ci.svg) :: Ivory Coast | Côte d'Ivoire
+![Kenya](flags/ke.svg) :: Kenya
+![Lesotho](flags/ls.svg) :: Lesotho
+![Liberia](flags/lr.svg) :: Liberia
+![Libya](flags/ly.svg) :: Libya

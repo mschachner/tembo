@@ -1,0 +1,35 @@
+chunk: M–Z
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+order: scrambled
+---
+![Madagascar](flags/mg.svg) :: Madagascar
+![Malawi](flags/mw.svg) :: Malawi
+![Mali](flags/ml.svg) :: Mali
+![Mauritania](flags/mr.svg) :: Mauritania
+![Mauritius](flags/mu.svg) :: Mauritius
+![Morocco](flags/ma.svg) :: Morocco
+![Mozambique](flags/mz.svg) :: Mozambique
+![Namibia](flags/na.svg) :: Namibia
+![Niger](flags/ne.svg) :: Niger
+![Nigeria](flags/ng.svg) :: Nigeria
+![Republic of the Congo](flags/cg.svg) :: Republic of the Congo | Congo-Brazzaville | Congo
+![Rwanda](flags/rw.svg) :: Rwanda
+![São Tomé and Príncipe](flags/st.svg) :: São Tomé and Príncipe | São Tomé
+![Senegal](flags/sn.svg) :: Senegal
+![Seychelles](flags/sc.svg) :: Seychelles
+![Sierra Leone](flags/sl.svg) :: Sierra Leone
+![Somalia](flags/so.svg) :: Somalia
+![South Africa](flags/za.svg) :: South Africa | RSA
+![South Sudan](flags/ss.svg) :: South Sudan
+![Sudan](flags/sd.svg) :: Sudan
+![Tanzania](flags/tz.svg) :: Tanzania
+![Togo](flags/tg.svg) :: Togo
+![Tunisia](flags/tn.svg) :: Tunisia
+![Uganda](flags/ug.svg) :: Uganda
+![Zambia](flags/zm.svg) :: Zambia
+![Zimbabwe](flags/zw.svg) :: Zimbabwe

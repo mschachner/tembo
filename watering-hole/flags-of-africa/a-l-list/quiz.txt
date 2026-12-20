@@ -1,0 +1,35 @@
+chunk: A–L
+level: list
+title: Countries of Africa, A–L
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Algeria
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cameroon
+Cape Verde | Cabo Verde
+Central African Republic | CAR
+Chad
+Comoros | The Comoros | Union of the Comoros
+Democratic Republic of the Congo | DR Congo | DRC | Congo-Kinshasa | Zaire
+Djibouti
+Egypt
+Equatorial Guinea
+Eritrea
+Eswatini | Swaziland
+Ethiopia
+Gabon
+Gambia | The Gambia
+Ghana
+Guinea | Guinea-Conakry
+Guinea-Bissau
+Ivory Coast | Côte d'Ivoire
+Kenya
+Lesotho
+Liberia
+Libya

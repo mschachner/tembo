@@ -1,0 +1,33 @@
+chunk: M–Z
+level: list
+title: Countries of Africa, M–Z
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger
+Nigeria
+Republic of the Congo | Congo-Brazzaville | Congo
+Rwanda
+São Tomé and Príncipe | São Tomé
+Senegal
+Seychelles
+Sierra Leone
+Somalia
+South Africa | RSA
+South Sudan
+Sudan
+Tanzania
+Togo
+Tunisia
+Uganda
+Zambia
+Zimbabwe
