@@ -1,0 +1,29 @@
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Capital
+wiki-answer: {answer}
+---
+Antigua and Barbuda :: St. John's | Saint John's
+Bahamas :: Nassau
+Barbados :: Bridgetown
+Belize :: Belmopan
+Canada :: Ottawa
+Costa Rica :: San José
+Cuba :: Havana | La Habana | Habana
+Dominica :: Roseau
+Dominican Republic :: Santo Domingo
+El Salvador :: San Salvador
+Grenada :: St. George's | Saint George's
+Guatemala :: Guatemala City | Ciudad de Guatemala | Guatemala
+Haiti :: Port-au-Prince
+Honduras :: Tegucigalpa | Comayagüela | Tegucigalpa and Comayagüela
+Jamaica :: Kingston
+Mexico :: Mexico City | Ciudad de México | CDMX
+Nicaragua :: Managua
+Panama :: Panama City | Ciudad de Panamá | Panama
+Saint Kitts and Nevis :: Basseterre
+Saint Lucia :: Castries
+Saint Vincent and the Grenadines :: Kingstown
+Trinidad and Tobago :: Port of Spain
+United States :: Washington, D.C. | Washington | DC | District of Columbia

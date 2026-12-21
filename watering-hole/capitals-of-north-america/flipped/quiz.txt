@@ -1,0 +1,30 @@
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: Country
+wiki-prompt: {prompt}
+---
+Basseterre :: Saint Kitts and Nevis | St. Kitts and Nevis | Saint Kitts | St. Kitts | Saint Christopher and Nevis | St Kitts & Nevis | Saint Kitts & Nevis
+Belmopan :: Belize
+Bridgetown :: Barbados
+Castries :: Saint Lucia | St. Lucia
+Guatemala City :: Guatemala
+Havana :: Cuba
+Kingston :: Jamaica
+Kingstown :: Saint Vincent and the Grenadines | St. Vincent and the Grenadines | Saint Vincent | St. Vincent | St Vincent & the Grenadines | Saint Vincent & the Grenadines
+Managua :: Nicaragua
+Mexico City :: Mexico | México | United Mexican States
+Nassau :: Bahamas | The Bahamas
+Ottawa :: Canada
+Panama City :: Panama | Panamá
+Port of Spain :: Trinidad and Tobago | Trinidad & Tobago | Trinidad
+Port-au-Prince :: Haiti
+Roseau :: Dominica | Commonwealth of Dominica
+San José :: Costa Rica
+San Salvador :: El Salvador
+Santo Domingo :: Dominican Republic | DR | Dominican Rep.
+St. George's :: Grenada
+St. John's :: Antigua and Barbuda | Antigua & Barbuda | Antigua
+Tegucigalpa :: Honduras
+Washington, D.C. :: United States | United States of America | USA | US | America

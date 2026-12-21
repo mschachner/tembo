@@ -1,0 +1,10 @@
+title: Capitals of North America and the Caribbean
+tags: geography, capitals
+levels: standard, flipped
+---
+St. John's => St. John's, Antigua and Barbuda
+Nassau => Nassau, Bahamas
+San José => San José, Costa Rica
+St. George's => St. George's, Grenada
+Kingston => Kingston, Jamaica
+Kingstown => Kingstown, Saint Vincent and the Grenadines
