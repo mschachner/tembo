@@ -156,4 +156,4 @@ chat.
 - [x] NBA teams by city (prompt) — added 2026-12-19 as nba-teams-by-city
 - [x] Flags of Africa (prompt, images) — added 2026-12-20 as flags-of-africa
 - [x] Capitals of North America and the Caribbean (prompt) — added 2026-12-21 as capitals-of-north-america
-- [ ] Pncvgnyf bs Bprnavn (cebzcg)
+- [x] Capitals of Oceania (prompt) — added 2026-12-22 as capitals-of-oceania

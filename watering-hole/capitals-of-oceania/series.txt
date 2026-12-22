@@ -1,0 +1,3 @@
+title: Capitals of Oceania
+tags: geography, capitals
+levels: standard, flipped

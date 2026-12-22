@@ -1,0 +1,20 @@
+mode: prompt
+pass: 100
+prompt-label: Country
+answer-label: Capital
+wiki-answer: {answer}
+---
+Australia :: Canberra
+Federated States of Micronesia :: Palikir
+Fiji :: Suva
+Kiribati :: South Tarawa | Tarawa | Bairiki
+Marshall Islands :: Majuro | Delap-Uliga-Djarrit
+Nauru :: Yaren
+New Zealand :: Wellington | Te Whanganui-a-Tara
+Palau :: Ngerulmud | Melekeok
+Papua New Guinea :: Port Moresby
+Samoa :: Apia
+Solomon Islands :: Honiara
+Tonga :: Nukuʻalofa
+Tuvalu :: Funafuti | Vaiaku
+Vanuatu :: Port Vila | Vila

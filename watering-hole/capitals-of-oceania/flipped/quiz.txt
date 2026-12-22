@@ -1,0 +1,21 @@
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: Country
+wiki-prompt: {prompt}
+---
+Apia :: Samoa | Independent State of Samoa
+Canberra :: Australia
+Funafuti :: Tuvalu
+Honiara :: Solomon Islands | Solomons
+Majuro :: Marshall Islands | Republic of the Marshall Islands | Marshalls
+Ngerulmud :: Palau | Belau
+Nukuʻalofa :: Tonga
+Palikir :: Federated States of Micronesia | Micronesia | FSM
+Port Moresby :: Papua New Guinea | PNG
+Port Vila :: Vanuatu
+South Tarawa :: Kiribati
+Suva :: Fiji
+Wellington :: New Zealand | NZ | Aotearoa
+Yaren :: Nauru
