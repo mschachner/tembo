@@ -23,6 +23,10 @@ SIL Open Font License 1.1 (`src/fonts/CarterOne-OFL.txt`).
 Flag images in `watering-hole/` are from [country-flags](https://github.com/hampusborgos/country-flags)
 by Hampus Borgos and contributors, drawn from Wikimedia Commons. Flags are
 in the public domain; these keep each flag's official proportions.
+Two flags in `flags-of-asia` come from Wikimedia Commons files instead, because
+country-flags still has the designs they replaced: Afghanistan
+(`Flag of the Taliban.svg`, in use since 2021) and Kyrgyzstan
+(`Flag of Kyrgyzstan.svg`, the straight-rayed sun adopted in December 2023).
 
 Painting images in `watering-hole/painter-of-the-painting/` are reproductions of
 public-domain paintings from [Wikimedia Commons](https://commons.wikimedia.org),
