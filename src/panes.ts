@@ -112,7 +112,9 @@ function setFocus(pane: Pane, reveal = false): void {
   focused.set(ctl!.scope, pane.id);
   if (reveal) {
     const r = pane.el.getBoundingClientRect();
-    pane.el.scrollIntoView({ block: r.top < 0 || r.height > window.innerHeight ? "start" : "nearest" });
+    // The status bar covers the bottom of the window.
+    const room = window.innerHeight - (document.querySelector<HTMLElement>(".status-line")?.offsetHeight ?? 0);
+    pane.el.scrollIntoView({ block: r.top < 0 || r.height > room ? "start" : "nearest" });
     // The pane may have been scrolled with the mouse since its cursor last moved.
     const cur = cursorRow(pane);
     if (cur) revealInPane(pane, cur);
