@@ -1,0 +1,31 @@
+chunk: M–Z
+level: list
+title: Countries of Asia, M–Z
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Malaysia
+Maldives | The Maldives
+Mongolia
+Myanmar | Burma
+Nepal
+North Korea | DPRK
+Oman
+Pakistan
+Philippines | The Philippines
+Qatar
+Saudi Arabia | KSA
+Singapore
+South Korea | Republic of Korea | ROK
+Sri Lanka | Ceylon
+Syria | Syrian Arab Republic
+Tajikistan
+Thailand | Siam
+Timor-Leste | East Timor
+Turkey | Türkiye
+Turkmenistan
+United Arab Emirates | UAE | Emirates
+Uzbekistan
+Vietnam | Viet Nam
+Yemen

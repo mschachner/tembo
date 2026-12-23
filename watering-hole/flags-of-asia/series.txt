@@ -1,0 +1,7 @@
+title: Flags of Asia
+tags: geography, flags
+levels: standard, list
+chunks: A–L, M–Z
+---
+Georgia => Georgia (country)
+Flag of Georgia => Flag of Georgia (country)

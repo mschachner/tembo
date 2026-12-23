@@ -1,0 +1,30 @@
+chunk: A–L
+level: list
+title: Countries of Asia, A–L
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Afghanistan
+Armenia
+Azerbaijan
+Bahrain | Kingdom of Bahrain
+Bangladesh
+Bhutan
+Brunei | Brunei Darussalam
+Cambodia | Kampuchea
+China | People's Republic of China | PRC
+Cyprus
+Georgia | Sakartvelo
+India | Bharat
+Indonesia
+Iran | Persia
+Iraq
+Israel
+Japan | Nippon
+Jordan
+Kazakhstan
+Kuwait
+Kyrgyzstan | Kyrgyz Republic | Kirghizia
+Laos | Lao PDR
+Lebanon

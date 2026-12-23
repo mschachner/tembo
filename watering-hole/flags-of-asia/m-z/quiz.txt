@@ -1,0 +1,33 @@
+chunk: M–Z
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+order: scrambled
+---
+![Malaysia](flags/my.svg) :: Malaysia
+![Maldives](flags/mv.svg) :: Maldives | The Maldives
+![Mongolia](flags/mn.svg) :: Mongolia
+![Myanmar](flags/mm.svg) :: Myanmar | Burma
+![Nepal](flags/np.svg) :: Nepal
+![North Korea](flags/kp.svg) :: North Korea | DPRK
+![Oman](flags/om.svg) :: Oman
+![Pakistan](flags/pk.svg) :: Pakistan
+![Philippines](flags/ph.svg) :: Philippines | The Philippines
+![Qatar](flags/qa.svg) :: Qatar
+![Saudi Arabia](flags/sa.svg) :: Saudi Arabia | KSA
+![Singapore](flags/sg.svg) :: Singapore
+![South Korea](flags/kr.svg) :: South Korea | Republic of Korea | ROK
+![Sri Lanka](flags/lk.svg) :: Sri Lanka | Ceylon
+![Syria](flags/sy.svg) :: Syria | Syrian Arab Republic
+![Tajikistan](flags/tj.svg) :: Tajikistan
+![Thailand](flags/th.svg) :: Thailand | Siam
+![Timor-Leste](flags/tl.svg) :: Timor-Leste | East Timor
+![Turkey](flags/tr.svg) :: Turkey | Türkiye
+![Turkmenistan](flags/tm.svg) :: Turkmenistan
+![United Arab Emirates](flags/ae.svg) :: United Arab Emirates | UAE | Emirates
+![Uzbekistan](flags/uz.svg) :: Uzbekistan
+![Vietnam](flags/vn.svg) :: Vietnam | Viet Nam
+![Yemen](flags/ye.svg) :: Yemen

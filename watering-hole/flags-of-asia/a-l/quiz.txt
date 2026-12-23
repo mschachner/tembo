@@ -1,0 +1,32 @@
+chunk: A–L
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: Country
+wiki-prompt: Flag of {answer}
+wiki-answer: {answer}
+order: scrambled
+---
+![Afghanistan](flags/af.svg) :: Afghanistan
+![Armenia](flags/am.svg) :: Armenia
+![Azerbaijan](flags/az.svg) :: Azerbaijan
+![Bahrain](flags/bh.svg) :: Bahrain | Kingdom of Bahrain
+![Bangladesh](flags/bd.svg) :: Bangladesh
+![Bhutan](flags/bt.svg) :: Bhutan
+![Brunei](flags/bn.svg) :: Brunei | Brunei Darussalam
+![Cambodia](flags/kh.svg) :: Cambodia | Kampuchea
+![China](flags/cn.svg) :: China | People's Republic of China | PRC
+![Cyprus](flags/cy.svg) :: Cyprus
+![Flag of Georgia](flags/ge.svg) :: Georgia | Sakartvelo
+![India](flags/in.svg) :: India | Bharat
+![Indonesia](flags/id.svg) :: Indonesia
+![Iran](flags/ir.svg) :: Iran | Persia
+![Iraq](flags/iq.svg) :: Iraq
+![Israel](flags/il.svg) :: Israel
+![Japan](flags/jp.svg) :: Japan | Nippon
+![Jordan](flags/jo.svg) :: Jordan
+![Kazakhstan](flags/kz.svg) :: Kazakhstan
+![Kuwait](flags/kw.svg) :: Kuwait
+![Kyrgyzstan](flags/kg.svg) :: Kyrgyzstan | Kyrgyz Republic | Kirghizia
+![Laos](flags/la.svg) :: Laos | Lao PDR
+![Lebanon](flags/lb.svg) :: Lebanon
