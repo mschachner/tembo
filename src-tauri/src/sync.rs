@@ -12,8 +12,8 @@
 //! Failures are recorded for the settings page and never interrupt play.
 
 use serde::Serialize;
+use crate::platform::command;
 use std::path::PathBuf;
-use std::process::Command;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter};
 
@@ -40,16 +40,16 @@ pub fn now() -> u64 {
 }
 
 fn git(root: &PathBuf, args: &[&str]) -> Result<String, String> {
-    let out = Command::new("git")
-        .args(args)
-        .current_dir(root)
-        .env("GIT_TERMINAL_PROMPT", "0")
-        // An app opened from the Dock gets a minimal PATH; add Homebrew's so
-        // credential helpers installed there (e.g. gh) are found.
-        .env("PATH", format!(
-            "{}:/opt/homebrew/bin:/usr/local/bin",
-            std::env::var("PATH").unwrap_or_else(|_| "/usr/bin:/bin:/usr/sbin:/sbin".into())
-        ))
+    let mut cmd = command("git");
+    cmd.args(args).current_dir(root).env("GIT_TERMINAL_PROMPT", "0");
+    // An app opened from the Dock gets a minimal PATH; add Homebrew's so
+    // credential helpers installed there (e.g. gh) are found.
+    #[cfg(not(windows))]
+    cmd.env("PATH", format!(
+        "{}:/opt/homebrew/bin:/usr/local/bin",
+        std::env::var("PATH").unwrap_or_else(|_| "/usr/bin:/bin:/usr/sbin:/sbin".into())
+    ));
+    let out = cmd
         .output()
         .map_err(|e| format!("git: {e}"))?;
     if out.status.success() {

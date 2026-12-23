@@ -57,6 +57,16 @@ otherwise. `npm run check` reads `library.txt` from the data folder too.
 `TEMBO_HOME` replaces the whole `Application Support` folder above (data and
 downloaded Watering Hole); `npm run fresh` points it at a new empty folder.
 
+Windows: the app runs on Windows 10 and 11 too. The installer can't be built
+on a Mac; GitHub does it (`.github/workflows/windows.yml`). Publishing a
+release adds `Tembo_<version>_x64-setup.exe` to it a few minutes later, and
+between releases Actions → Windows → Run workflow builds one to download from
+the run's page. The installer isn't signed, so Windows warns on its first run:
+More info → Run anyway. There, `~/Library/Application Support` above is
+`%APPDATA%`, and ⌘ shortcuts use Ctrl. What differs between the two is in
+`src-tauri/src/platform.rs` and `src/platform.ts`. `npm run app`, `release`
+and `fresh` are for the Mac.
+
 App icon: one icon, the same under every preset. Its masters are in
 `art/icons/` (cream is installed). To switch, run
 `npm run tauri icon art/icons/<name>.png -- -o src-tauri/icons` and delete

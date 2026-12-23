@@ -1,0 +1,62 @@
+# Tembo for Windows: runs the tests on Windows and builds the installer.
+#
+# - On a pull request that touches the app, on a push of such a change to
+#   main, or by hand (Actions → Windows → Run workflow): the installer is an
+#   artifact of the run.
+# - When a release is published: the installer is added to the release, beside
+#   the Mac zip from `npm run release`.
+name: Windows
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths-ignore: ["watering-hole/**", "art/**", "*.md"]
+  pull_request:
+    paths-ignore: ["watering-hole/**", "art/**", "*.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            src-tauri/target
+          key: windows-${{ hashFiles('src-tauri/Cargo.lock') }}
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npx tauri build
+      - run: cargo test --release --lib
+        working-directory: src-tauri
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tembo-windows
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Tembo-windows
+      - run: gh release upload "$TAG" *-setup.exe --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
