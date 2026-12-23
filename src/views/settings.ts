@@ -6,6 +6,7 @@ import { refreshBanner } from "../shell";
 import { publish } from "../bus";
 import { sounds } from "../sound";
 import { THEME_VARS, type VarSpec } from "../theme";
+import { pathParts } from "../platform";
 
 function rerender(): void {
   nav.home("settings");
@@ -334,7 +335,7 @@ function appSections(): Node[] {
       await reloadHistory();
       void publish({ kind: "history" });
       clearButton.classList.remove("armed"); clearButton.textContent = "Clear all history";
-      clearStatus.textContent = backup ? `Cleared. Backup: ${backup.split("/").pop()}` : "Cleared (there was no history).";
+      clearStatus.textContent = backup ? `Cleared. Backup: ${pathParts(backup).pop()}` : "Cleared (there was no history).";
     } catch (e) {
       clearStatus.textContent = String(e);
     }

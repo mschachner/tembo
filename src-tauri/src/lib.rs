@@ -1,5 +1,6 @@
 mod hole;
 mod paths;
+mod platform;
 mod sync;
 
 use base64::Engine;
@@ -118,7 +119,7 @@ fn write_library(app: tauri::AppHandle, ids: Vec<String>, message: String) -> Re
     Ok(())
 }
 
-/// Open one of Tembo's folders in Finder: "data", "themes" (saved presets,
+/// Open one of Tembo's folders in Finder or File Explorer: "data", "themes" (saved presets,
 /// inside the data folder) or "watering-hole".
 #[tauri::command]
 fn open_folder(which: String) -> Result<(), String> {
@@ -132,8 +133,7 @@ fn open_folder(which: String) -> Result<(), String> {
     if which != "watering-hole" {
         fs::create_dir_all(&target).map_err(|e| format!("{}: {e}", target.display()))?;
     }
-    std::process::Command::new("open").arg(&target).spawn().map_err(|e| e.to_string())?;
-    Ok(())
+    platform::open(target.as_os_str())
 }
 
 /// Open a Wikipedia article in the default browser. Only English Wikipedia
@@ -145,8 +145,7 @@ fn open_url(url: String) -> Result<(), String> {
     if !ok {
         return Err(format!("{url}: not a Wikipedia article"));
     }
-    std::process::Command::new("open").arg(&url).spawn().map_err(|e| e.to_string())?;
-    Ok(())
+    platform::open(url.as_ref())
 }
 
 /// Read an image from inside a quiz directory and return it as a data URL.
@@ -196,7 +195,7 @@ struct Folders {
 /// Where the data folder and the Watering Hole are, for display.
 #[tauri::command]
 fn folders() -> Folders {
-    let shown = |p: PathBuf| fs::canonicalize(&p).unwrap_or(p).to_string_lossy().into_owned();
+    let shown = |p: PathBuf| platform::shown(&fs::canonicalize(&p).unwrap_or(p));
     Folders { data: shown(data()), hole: shown(dirs().hole()) }
 }
 

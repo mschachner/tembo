@@ -14,6 +14,7 @@ import { answerNode, dueLabel, promptNode } from "./common";
 import { rich } from "../rich";
 import { diagramDisplay, nearestInDirection, nodeData, nodeLabel } from "./diagram";
 import { plainKey, setKeys, typing } from "../keys";
+import { commandKey, shortcut } from "../platform";
 
 interface Session {
   quiz: Quiz;
@@ -182,7 +183,7 @@ function playHeader(session: Session, toggle: Node | null = null): HTMLElement {
 // clears a box); here: Shift+Escape cancels the attempt without recording
 // it; Escape in an empty box, pressed twice, gives up (except on the
 // calibration quiz);
-// ⌘L switches between list and cards; and typing while no box has focus
+// ⌘L (Ctrl+L on Windows) switches between list and cards; and typing while no box has focus
 // goes to the first open box.
 function playKeys(session: Session, focusFirst: () => void, toggleView?: () => void): void {
   let armed = 0;
@@ -204,7 +205,7 @@ function playKeys(session: Session, focusFirst: () => void, toggleView?: () => v
       return true;
     }
     if (armed && !["Shift", "Meta", "Alt", "Control"].includes(e.key)) disarm();
-    if (toggleView && e.metaKey && !e.altKey && !e.ctrlKey && e.key.toLowerCase() === "l") { toggleView(); return true; }
+    if (toggleView && commandKey(e) && e.key.toLowerCase() === "l") { toggleView(); return true; }
     if (!typing(e) && plainKey(e) && (e.key.length === 1 || e.key === "Enter")) {
       focusFirst();
       return e.key === "Enter";
@@ -235,7 +236,7 @@ function viewToggle(quiz: Quiz, onChange: (v: View) => void): HTMLElement {
       },
     }, v === "list" ? "List" : "Cards"),
   );
-  return h("div", { class: "view-toggle", "data-tip": "⌘L" }, ...buttons);
+  return h("div", { class: "view-toggle", "data-tip": shortcut("L") }, ...buttons);
 }
 
 // Switch a toggle to its other view, as a click would.

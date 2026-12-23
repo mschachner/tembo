@@ -1,6 +1,7 @@
 // Messages between the main window and the settings window. Tauri events
 // in the app; a BroadcastChannel in the browser preview.
 import type { Settings } from "./settings";
+import type { WindowOptions } from "@tauri-apps/api/window";
 
 export type Message =
   | { kind: "settings"; settings: Settings }   // live settings from the settings window
@@ -91,6 +92,7 @@ export async function openSettingsWindow(fallback: () => void): Promise<void> {
     minWidth: 480,
     titleBarStyle: "overlay",
     hiddenTitle: true,
+    scrollBarStyle: "fluentOverlay" as WindowOptions["scrollBarStyle"],   // Windows; the same as the main window's (tauri.conf.json)
     visible: false,   // shown by the window itself once it has drawn (no white flash)
     // Paint the window in the theme's background from the start, so any frame
     // drawn before the page loads isn't the webview's default white.

@@ -6,16 +6,17 @@
 //! `watering-hole/` beside the current one and swaps the two. A download that
 //! fails or holds no series leaves the current one as it is.
 //!
-//! It runs the system's curl and tar, which every Mac has. (git is not used
+//! It runs the system's curl and tar, which every Mac has, and Windows since
+//! 2018. (git is not used
 //! here: on a Mac without the developer tools, running it asks to install
 //! them.) It runs on a background thread, one refresh at a time; failures are
 //! recorded for the settings page and never interrupt play.
 
 use crate::paths::dirs;
+use crate::platform::{command, rename_dir};
 use crate::sync::{now, Status};
 use std::fs;
 use std::path::Path;
-use std::process::Command;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter};
 
@@ -26,7 +27,7 @@ static BUSY: Mutex<()> = Mutex::new(());
 static STATUS: Mutex<Status> = Mutex::new(Status { source: None, last_ok: None, error: None });
 
 fn run(program: &str, args: &[&str]) -> Result<Vec<u8>, String> {
-    let out = Command::new(program).args(args).output().map_err(|e| format!("{program}: {e}"))?;
+    let out = command(program).args(args).output().map_err(|e| format!("{program}: {e}"))?;
     if out.status.success() {
         Ok(out.stdout)
     } else {
@@ -86,11 +87,11 @@ fn install(archive: &Path, commit: &str, cache: &Path, work: &Path) -> Result<()
     let old = work.join("old");
     let had = current.exists();
     if had {
-        fs::rename(&current, &old).map_err(|e| format!("{}: {e}", current.display()))?;
+        rename_dir(&current, &old).map_err(|e| format!("{}: {e}", current.display()))?;
     }
-    if let Err(e) = fs::rename(&new, &current) {
+    if let Err(e) = rename_dir(&new, &current) {
         if had {
-            let _ = fs::rename(&old, &current);
+            let _ = rename_dir(&old, &current);
         }
         return Err(format!("{}: {e}", current.display()));
     }

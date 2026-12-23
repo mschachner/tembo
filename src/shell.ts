@@ -10,6 +10,7 @@ import { scheduleContrast } from "./contrast";
 import { indexForStagger } from "./motion";
 import { localDate } from "./schedule";
 import { setKeys } from "./keys";
+import { isMac } from "./platform";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "today", label: "Today" },
@@ -208,8 +209,9 @@ function statusLine(): HTMLElement {
 
 // A home page needs about this much window below the banner to show whole.
 const HOME_ROOM = 600;
-// Where the title sits in a shorter window: just under the traffic lights.
-const TITLE_TOP = 36;
+// Where the title sits in a shorter window: just under the traffic lights,
+// or near the top where the title bar is outside the page.
+const TITLE_TOP = isMac ? 36 : 12;
 
 // In a window too short to show a home page whole, the page is one window
 // taller than the distance from its top to the title, and opens scrolled

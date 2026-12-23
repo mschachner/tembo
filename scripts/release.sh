@@ -4,6 +4,9 @@
 #
 #   npm run release
 #
+# The Windows installer is not built here: publishing the release starts
+# .github/workflows/windows.yml, which builds it and adds it to the release.
+#
 # The zip is src-tauri/target/Tembo-<version>.zip, with the version from
 # src-tauri/tauri.conf.json. The app is signed ad hoc (bundle.macOS in
 # tauri.conf.json), not with an Apple Developer ID, so the first time it is

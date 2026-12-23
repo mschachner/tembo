@@ -26,6 +26,7 @@ import {
   activityByDay, byTopic, dayOf, forecast, formatDuration, histogram, instantBin, itemHistory, lastDays, latenciesOf,
   libraryKnowledge, longestStreak, pct, quizSummary, streak, troubleItems, bucketsOf, emptyBuckets,
 } from "../insights";
+import { shortcut } from "../platform";
 
 const TAB_KEYS: [string, Tab][] = [["1", "today"], ["2", "library"], ["3", "watering-hole"], ["4", "stats"]];
 
@@ -781,7 +782,7 @@ function globalActions(tab: Tab): KeyAction[] {
     // [ and ] step through the tabs.
     { keys: ["["], hint: "[", label: "", run: () => stepTab(tab, -1) },
     { keys: ["]"], hint: "]", label: "", run: () => stepTab(tab, 1) },
-    { keys: [","], hint: "⌘,", label: "Settings", run: () => void openSettingsWindow(() => nav.home("settings")) },
+    { keys: [","], hint: shortcut(","), label: "Settings", run: () => void openSettingsWindow(() => nav.home("settings")) },
   ];
 }
 

@@ -111,6 +111,8 @@
 // pixels per grid unit at full size. The layout works with either mode:
 // in prompt mode each blank node is its own answer box, in list mode
 // answers are typed in one box and land in their nodes.
+import { pathParts } from "../platform";
+
 
 export type Mode = "list" | "prompt";
 export type Kind = "normal" | "calibration";
@@ -199,7 +201,7 @@ function parseHeader(lines: string[]): { header: Record<string, string>; body: n
 }
 
 const list = (value: string | undefined) => (value ?? "").split(",").map((s) => s.trim()).filter((s) => s !== "");
-const folderName = (dir: string, path: string) => dir.split("/").filter(Boolean).pop() ?? path;
+const folderName = (dir: string, path: string) => pathParts(dir).pop() ?? path;
 
 // What series.txt says: the series and the shape of its grid. `chunks` is
 // null when the file leaves them to the quizzes.

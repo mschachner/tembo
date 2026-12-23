@@ -23,7 +23,7 @@
   --plate: 85%; --plate-blur: 10px;
   --fixed-fg: var(--fg);   /* text on elements with their own surface; never auto-flipped */
   --u: calc(8px * var(--space));          /* spacing unit */
-  --titlebar: 28px;                        /* macOS overlay title bar */
+  --titlebar: 28px;                        /* macOS overlay title bar; 0 on Windows, below */
 }
 
 * { box-sizing: border-box; }
@@ -42,6 +42,7 @@ body {
 .cleared { color: var(--instant); }
 
 /* ---- shell ---- */
+html[data-os="other"] { --titlebar: 0px; }
 .drag-strip { height: var(--titlebar); flex: none; }
 .banner { height: var(--banner-height); flex: none; }
 .backdrop { position: absolute; top: 0; left: 0; right: 0; z-index: 0; pointer-events: none; }

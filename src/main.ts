@@ -10,8 +10,10 @@ import { showPlay } from "./views/play";
 import { settingsView } from "./views/settings";
 import { setKeys, typing } from "./keys";
 import { installTips } from "./tip";
+import { markPlatform } from "./platform";
 
 const isSettingsWindow = location.hash === "#settings";
+markPlatform();
 installTips();
 
 function fail(e: unknown): void {
