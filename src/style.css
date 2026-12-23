@@ -117,6 +117,12 @@ body {
 .page > div > *:first-child { margin-top: 0; }
 .page.wide { max-width: var(--wide-width); }
 
+/* Always at the bottom of the window: the page scrolls under it, and at the
+   very end it sits below the content, so it never hides the last of it.
+   (#app > for the specificity to win over the position set above.) */
+#app > .status-line { position: sticky; bottom: 0; z-index: 2; }
+/* Rows and panes brought into view stop above it. */
+html { scroll-padding-bottom: calc(var(--font-size) * 0.8 * var(--line-height) + var(--u) * 2.5); }
 .status-line {
   flex: none; display: flex; gap: calc(var(--u) * 3); padding: calc(var(--u) * 0.75) calc(var(--u) * 5);
   border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.8em; color: var(--fg-3);
