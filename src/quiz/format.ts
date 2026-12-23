@@ -113,7 +113,6 @@
 // answers are typed in one box and land in their nodes.
 import { pathParts } from "../platform";
 
-
 export type Mode = "list" | "prompt";
 export type Kind = "normal" | "calibration";
 export type Order = "file" | "prompt" | "scrambled";

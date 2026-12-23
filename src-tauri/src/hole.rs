@@ -7,9 +7,8 @@
 //! fails or holds no series leaves the current one as it is.
 //!
 //! It runs the system's curl and tar, which every Mac has, and Windows since
-//! 2018. (git is not used
-//! here: on a Mac without the developer tools, running it asks to install
-//! them.) It runs on a background thread, one refresh at a time; failures are
+//! 2018. (git is not used here: on a Mac without the developer tools, running
+//! it asks to install them.) It runs on a background thread, one refresh at a time; failures are
 //! recorded for the settings page and never interrupt play.
 
 use crate::paths::dirs;

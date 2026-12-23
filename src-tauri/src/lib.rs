@@ -119,8 +119,8 @@ fn write_library(app: tauri::AppHandle, ids: Vec<String>, message: String) -> Re
     Ok(())
 }
 
-/// Open one of Tembo's folders in Finder or File Explorer: "data", "themes" (saved presets,
-/// inside the data folder) or "watering-hole".
+/// Open one of Tembo's folders in Finder or File Explorer: "data", "themes"
+/// (saved presets, inside the data folder) or "watering-hole".
 #[tauri::command]
 fn open_folder(which: String) -> Result<(), String> {
     let target = match which.as_str() {
