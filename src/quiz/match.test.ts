@@ -14,6 +14,12 @@ describe("normalize", () => {
     expect(normalize("St. Kitts & Nevis")).toBe("stkittsnevis");
     expect(normalize("Hawai‘i")).toBe("hawaii");
   });
+  it("treats the ʻokina like an apostrophe", () => {
+    for (const mark of ["'", "\u2018", "\u2019", "`", "\u02bc", ""]) {
+      expect(normalize(`Nuku${mark}alofa`)).toBe(normalize("Nuku\u02bbalofa"));
+    }
+    expect(normalize("Hawai\u02bbi")).toBe("hawaii");
+  });
   it("folds math letters and subscripts", () => {
     expect(normalize("add(𝒩)")).toBe(normalize("add N"));
     expect(normalize("cov(ℳ)")).toBe("covm");

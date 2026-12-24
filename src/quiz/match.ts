@@ -9,7 +9,9 @@ import type { Item } from "./format";
 // "F sharp" all become "fsharp". (A flat written as the letter b, as in
 // "Bb", can't be told apart from a b, so it needs its own alias.) Greek
 // letters become their names, so "κ → (ω₁)" and "kappa -> (omega_1)" agree,
-// and † becomes "dagger".
+// and † becomes "dagger". The ʻokina and its look-alikes count as letters in
+// Unicode, so they are dropped by name: "Nukuʻalofa", "Nuku'alofa" and
+// "Nukualofa" all agree.
 export function normalize(s: string): string {
   return s
     .replace(/[#♯]/g, "sharp")
@@ -19,6 +21,7 @@ export function normalize(s: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[α-ω]/g, (c) => GREEK[c] ?? c)
+    .replace(/[\u02b9-\u02bf\ua78b\ua78c]/g, "")
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
