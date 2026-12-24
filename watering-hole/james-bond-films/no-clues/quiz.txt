@@ -1,0 +1,32 @@
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Order
+answer-label: Film
+wiki-answer: {answer}
+---
+1st :: Dr. No | Doctor No
+2nd :: From Russia with Love
+3rd :: Goldfinger
+4th :: Thunderball
+5th :: You Only Live Twice
+6th :: On Her Majesty's Secret Service | OHMSS
+7th :: Diamonds Are Forever
+8th :: Live and Let Die
+9th :: The Man with the Golden Gun | Man with the Golden Gun
+10th :: The Spy Who Loved Me | Spy Who Loved Me
+11th :: Moonraker
+12th :: For Your Eyes Only
+13th :: Octopussy
+14th :: A View to a Kill | View to a Kill
+15th :: The Living Daylights | Living Daylights
+16th :: Licence to Kill | License to Kill
+17th :: GoldenEye
+18th :: Tomorrow Never Dies
+19th :: The World Is Not Enough | World Is Not Enough
+20th :: Die Another Day
+21st :: Casino Royale
+22nd :: Quantum of Solace
+23rd :: Skyfall
+24th :: Spectre | Specter
+25th :: No Time to Die
