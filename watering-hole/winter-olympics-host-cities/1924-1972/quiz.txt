@@ -1,0 +1,20 @@
+chunk: 1924–1972
+mode: prompt
+pass: 100
+columns: Country
+prompt-label: Year
+answer-label: Host city
+wiki-prompt: {prompt} Winter Olympics
+wiki-answer: {answer}
+---
+1924 :: Chamonix | Chamonix-Mont-Blanc ;; France
+1928 :: St. Moritz | Saint Moritz ;; Switzerland
+1932 :: Lake Placid ;; United States
+1936 :: Garmisch-Partenkirchen | Garmisch ;; Germany
+1948 :: St. Moritz | Saint Moritz ;; Switzerland
+1952 :: Oslo ;; Norway
+1956 :: Cortina d'Ampezzo | Cortina ;; Italy
+1960 :: Squaw Valley | Olympic Valley | Palisades Tahoe ;; United States
+1964 :: Innsbruck ;; Austria
+1968 :: Grenoble ;; France
+1972 :: Sapporo ;; Japan

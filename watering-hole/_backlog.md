@@ -159,3 +159,4 @@ chat.
 - [x] Capitals of Oceania (prompt) — added 2026-12-22 as capitals-of-oceania
 - [x] Flags of Asia (prompt, images) — added 2026-12-23 as flags-of-asia
 - [x] James Bond films in order (prompt) — added 2026-12-24 as james-bond-films
+- [x] Winter Olympics host cities (prompt: year → city) — added 2026-12-25 as winter-olympics-host-cities

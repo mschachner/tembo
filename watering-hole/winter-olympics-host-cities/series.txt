@@ -1,0 +1,10 @@
+title: Winter Olympics host cities
+tags: sport, olympics
+levels: standard, no clues
+chunks: 1924–1972, 1976–2026
+---
+Lake Placid => Lake Placid, New York
+Squaw Valley => Palisades Tahoe
+Pyeongchang => Pyeongchang County
+Milan and Cortina d'Ampezzo => Milan
+Nagano => Nagano (city)

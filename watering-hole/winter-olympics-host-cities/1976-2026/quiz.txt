@@ -1,0 +1,23 @@
+chunk: 1976–2026
+mode: prompt
+pass: 100
+columns: Country
+prompt-label: Year
+answer-label: Host city
+wiki-prompt: {prompt} Winter Olympics
+wiki-answer: {answer}
+---
+1976 :: Innsbruck ;; Austria
+1980 :: Lake Placid ;; United States
+1984 :: Sarajevo ;; Yugoslavia
+1988 :: Calgary ;; Canada
+1992 :: Albertville ;; France
+1994 :: Lillehammer ;; Norway
+1998 :: Nagano ;; Japan
+2002 :: Salt Lake City | Salt Lake ;; United States
+2006 :: Turin | Torino ;; Italy
+2010 :: Vancouver ;; Canada
+2014 :: Sochi ;; Russia
+2018 :: Pyeongchang | Pyongchang ;; South Korea
+2022 :: Beijing | Peking ;; China
+2026 :: Milan and Cortina d'Ampezzo | Milan Cortina | Milano Cortina | Milan-Cortina d'Ampezzo | Milano Cortina d'Ampezzo ;; Italy
