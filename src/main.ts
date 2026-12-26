@@ -67,9 +67,13 @@ if (isSettingsWindow) {
       });
       return subscribe(async (msg) => {
         if (msg.kind === "settings") {
+          const limit = app.settings.schedule.dailyLimit;
           adoptSettings(msg.settings);
           refreshBanner();
           refreshStatus();
+          // The daily limit moves quizzes between days: redraw the lists.
+          const tab = onHome();
+          if (tab && app.settings.schedule.dailyLimit !== limit) nav.home(tab);
         } else if (msg.kind === "themes") {
           await loadThemes();
           applyActiveTheme();

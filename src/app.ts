@@ -5,7 +5,7 @@ import { appendAttempt, deleteAttempt } from "./backend";
 import { DEFAULT_CPS, gradeOf, setInstantSeconds, typingSpeed } from "./grade";
 import { belongsTo, isCalibration, parseLog, type AnyAttempt } from "./log";
 import { assembleSeries, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
-import { isDue, localDate, NEW_STATE, replay, type QuizState } from "./schedule";
+import { isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { configureSound } from "./sound";
 import { applyTheme, FALLBACK_THEME, parseTheme, type Theme } from "./theme";
@@ -135,9 +135,36 @@ export function attemptsOf(quiz: Quiz): AnyAttempt[] {
   return app.attempts.filter((a) => belongsTo(a, quiz));
 }
 
-export function stateOf(quiz: Quiz): QuizState {
+// Where the quiz's own history puts it, before the daily limit.
+function ownState(quiz: Quiz): QuizState {
   const own = attemptsOf(quiz);
   return own.length ? replay(own, (a) => gradeOf(a, app.cps)) : NEW_STATE;
+}
+
+// The quiz's state, due on the day the daily limit gives it.
+export function stateOf(quiz: Quiz): QuizState {
+  const today = localDate(new Date());
+  return withPlan(ownState(quiz), dailyPlan(today).get(quiz.id), today);
+}
+
+// The day each quiz in rotation gets under the daily limit (see planDays).
+// Quizzes reviewed today have used up places; a new quiz's first day hasn't.
+// Kept until something it depends on changes: attempts are only ever pushed
+// onto the array or reloaded into a new one.
+let planCache: { deps: unknown[]; plan: Map<string, string> } | null = null;
+function dailyPlan(today: string): Map<string, string> {
+  const limit = Math.max(0, Math.round(app.settings.schedule.dailyLimit));
+  if (!limit) return new Map();
+  const deps = [today, limit, app.attempts, app.attempts.length, app.quizzes, app.library, app.cps, app.settings.grading.instantSeconds];
+  if (planCache && deps.every((d, i) => d === planCache!.deps[i])) return planCache.plan;
+  const quizzes = app.quizzes.filter((q) => q.kind === "normal" && !q.retired && inLibrary(q));
+  const reviewedToday = quizzes.filter((q) => {
+    const days = attemptsOf(q).map((a) => localDate(new Date(a.endedAt)));
+    return days.includes(today) && days.some((d) => d < today);
+  }).length;
+  const plan = planDays(quizzes.map((q) => ({ id: q.id, state: ownState(q) })), today, limit, reviewedToday);
+  planCache = { deps, plan };
+  return plan;
 }
 
 export function seriesOf(quiz: Quiz): Series | undefined {
@@ -172,7 +199,7 @@ function waitingOnChunk(quiz: Quiz): boolean {
 export function locked(quiz: Quiz): boolean {
   if (waitingOnChunk(quiz)) return true;
   const prev = previousOf(quiz);
-  return !!prev && stateOf(prev).status !== "proficient";
+  return !!prev && ownState(prev).status !== "proficient";
 }
 
 // Why a quiz is locked, for display.

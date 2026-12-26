@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, isDue, multiplier, NEW_STATE, replay, step } from "./schedule";
+import { addDays, daysBetween, isDue, multiplier, NEW_STATE, planDays, replay, step, withPlan, type QuizState } from "./schedule";
 import type { AttemptV1 } from "./log";
 
 function attempt(endedAt: string, cleared: boolean): AttemptV1 {
@@ -64,5 +64,63 @@ describe("step / replay", () => {
     expect(isDue(NEW_STATE, "2026-10-07")).toBe(true);
     expect(isDue(replay(as, () => 1), "2026-10-10")).toBe(false);
     expect(isDue(replay(as, () => 1), "2026-10-11")).toBe(true);
+  });
+});
+
+describe("daily limit", () => {
+  const today = "2026-10-10";
+  const due = (dueDate: string, intervalDays = 1): QuizState => ({ ...NEW_STATE, status: "learning", dueDate, intervalDays });
+  const items = (...states: QuizState[]) => states.map((state, i) => ({ id: `q${i}`, state }));
+
+  it("fills each day up to the limit and moves the rest later", () => {
+    const plan = planDays(items(due(today), due(today), due(today), due("2026-10-11"), due("2026-10-20")), today, 2);
+    expect([...plan].sort()).toEqual([["q0", today], ["q1", today], ["q2", "2026-10-11"], ["q3", "2026-10-11"], ["q4", "2026-10-20"]]);
+  });
+
+  it("counts what was already reviewed today", () => {
+    const plan = planDays(items(due(today), due(today)), today, 2, 1);
+    expect([...plan.values()]).toEqual([today, "2026-10-11"]);
+    expect([...planDays(items(due(today)), today, 2, 5).values()]).toEqual(["2026-10-11"]);
+  });
+
+  it("puts a short interval ahead of a long one, unless the long one has waited", () => {
+    expect(planDays(items(due(today, 60), due(today, 1)), today, 1).get("q1")).toBe(today);
+    expect(planDays(items(due("2026-10-01", 60), due(today, 1)), today, 1).get("q0")).toBe(today);
+  });
+
+  it("has no limit at 0, and leaves new quizzes out", () => {
+    const plan = planDays(items(due("2026-10-01"), due(today), NEW_STATE), today, 0);
+    expect([...plan]).toEqual([["q0", today], ["q1", today]]);
+  });
+
+  it("moves a due date later only, keeping the interval", () => {
+    const s = due("2026-10-08", 6);
+    expect(withPlan(s, today, today)).toBe(s);
+    expect(withPlan(s, undefined, today)).toBe(s);
+    expect(withPlan(s, "2026-10-12", today)).toEqual({ ...s, dueDate: "2026-10-12", held: true });
+  });
+
+  // Far more work than the limit allows: quizzes that always fail come due
+  // again every day. The ones on long intervals must still get their turn.
+  it("never leaves a due quiz waiting for good", () => {
+    const states = new Map<string, QuizState>();
+    for (let i = 0; i < 12; i++) states.set(`fails${i}`, due(today, 1));
+    states.set("long", due(today, 90));
+    let day = today, longPlayed = "";
+    const last = new Map<string, string>();
+    for (let n = 0; n < 60; n++, day = addDays(day, 1)) {
+      const plan = planDays([...states].map(([id, state]) => ({ id, state })), day, 2);
+      const now = [...plan].filter(([, d]) => d === day).map(([id]) => id);
+      expect(now.length).toBeLessThanOrEqual(2);
+      for (const id of now) {
+        if (id === "long") { longPlayed ||= day; states.set(id, due(addDays(day, 90), 90)); continue; }
+        expect(daysBetween(last.get(id) ?? today, day)).toBeLessThanOrEqual(8);
+        last.set(id, day);
+        states.set(id, due(addDays(day, 1), 1));
+      }
+    }
+    expect(last.size).toBe(12);
+    expect(longPlayed).not.toBe("");
+    expect(daysBetween(today, longPlayed)).toBeLessThanOrEqual(14);
   });
 });

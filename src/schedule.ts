@@ -16,6 +16,7 @@ export interface QuizState {
   lastAttemptAt: string | null;
   attempts: number;
   lastGrade: number | null;
+  held?: boolean;            // dueDate was moved later by the daily limit
 }
 
 export const NEW_STATE: QuizState = {
@@ -76,4 +77,45 @@ export function replay(attempts: AnyAttempt[], gradeOf: (a: AnyAttempt) => numbe
 
 export function isDue(state: QuizState, today: string): boolean {
   return state.dueDate === null || state.dueDate <= today;
+}
+
+// The daily limit. Each day takes at most `limit` of the quizzes that have
+// come due, and the rest wait for a later day. The order is by deadline: the
+// due date plus a little slack that grows with the interval (a tenth of it,
+// a week at most), since a day's delay costs a quiz on a long interval less
+// than one on a short interval. Every attempt sets a due date after the day
+// it is made, so once a waiting quiz reaches its deadline no other quiz can
+// newly get ahead of it: the ones already ahead run out and its turn comes.
+const SLACK = 0.1;
+const MAX_SLACK_DAYS = 7;
+
+export function deadline(state: QuizState): string {
+  return addDays(state.dueDate!, Math.min(MAX_SLACK_DAYS, Math.floor(state.intervalDays * SLACK)));
+}
+
+// The day each quiz gets, by id, looking ahead from today as though every
+// day's quizzes are played. `usedToday` is how many of today's places have
+// been taken already. New quizzes have no due date and are left out. A limit
+// of 0 is no limit: every quiz keeps its due date (today, if overdue).
+export function planDays(items: { id: string; state: QuizState }[], today: string, limit: number, usedToday = 0): Map<string, string> {
+  const plan = new Map<string, string>();
+  const waiting = items.filter((x) => x.state.dueDate !== null)
+    .map((x) => ({ id: x.id, due: x.state.dueDate! < today ? today : x.state.dueDate!, deadline: deadline(x.state), interval: x.state.intervalDays }))
+    .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.interval - b.interval || a.id.localeCompare(b.id));
+  if (limit <= 0) return new Map(waiting.map((x) => [x.id, x.due]));
+  let left = waiting;
+  for (let day = today, room = Math.max(0, limit - usedToday); left.length; day = addDays(day, 1), room = limit) {
+    const later: typeof left = [];
+    for (const x of left) {
+      if (room > 0 && x.due <= day) { plan.set(x.id, day); room--; } else later.push(x);
+    }
+    left = later;
+  }
+  return plan;
+}
+
+// The state with its due date moved to the planned day, if that is later.
+export function withPlan(state: QuizState, planned: string | undefined, today: string): QuizState {
+  if (!planned || state.dueDate === null || planned <= today || planned <= state.dueDate) return state;
+  return { ...state, dueDate: planned, held: true };
 }
