@@ -1,0 +1,20 @@
+level: by date
+mode: prompt
+pass: 100
+prompt-label: Dates
+answer-label: Sign
+wiki-answer: {answer} (astrology)
+order: prompt
+---
+Mar 21 – Apr 19 :: Aries
+Apr 20 – May 20 :: Taurus
+May 21 – Jun 20 :: Gemini
+Jun 21 – Jul 22 :: Cancer
+Jul 23 – Aug 22 :: Leo
+Aug 23 – Sep 22 :: Virgo
+Sep 23 – Oct 22 :: Libra
+Oct 23 – Nov 21 :: Scorpio | Scorpius
+Nov 22 – Dec 21 :: Sagittarius
+Dec 22 – Jan 19 :: Capricorn | Capricornus
+Jan 20 – Feb 18 :: Aquarius
+Feb 19 – Mar 20 :: Pisces

@@ -160,4 +160,4 @@ chat.
 - [x] Flags of Asia (prompt, images) — added 2026-12-23 as flags-of-asia
 - [x] James Bond films in order (prompt) — added 2026-12-24 as james-bond-films
 - [x] Winter Olympics host cities (prompt: year → city) — added 2026-12-25 as winter-olympics-host-cities
-- [x] Signs of the zodiac in order (prompt: "1st" → Aries; by symbol) — added 2026-12-26 as zodiac-signs
+- [x] Signs of the zodiac in order (prompt: "1st" → Aries; by date) — added 2026-12-26 as zodiac-signs
