@@ -8,9 +8,10 @@
 # the release is tagged on GitHub and the Windows installer is built from there.
 #
 # The Windows installer is not built here: publishing the release starts
-# .github/workflows/windows.yml, which builds it and adds it to the release.
+# .github/workflows/windows.yml, which builds it, adds it to the
+# release, and puts which file is for which computer in the release's notes.
 #
-# The zip is src-tauri/target/Tembo-<version>.zip, with the version from
+# The zip is src-tauri/target/Tembo-<version>-mac.zip, with the version from
 # src-tauri/tauri.conf.json. The app is signed ad hoc (bundle.macOS in
 # tauri.conf.json), not with an Apple Developer ID, so the first time it is
 # opened on another Mac its user has to allow it under System Settings →
@@ -70,7 +71,7 @@ npm install --no-audit --no-fund
 npx tauri build --bundles app --target universal-apple-darwin
 
 app=src-tauri/target/universal-apple-darwin/release/bundle/macos/Tembo.app
-zip=src-tauri/target/Tembo-$version.zip
+zip=src-tauri/target/Tembo-$version-mac.zip
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 

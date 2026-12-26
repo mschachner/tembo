@@ -4,7 +4,8 @@
 #   main, or by hand (Actions → Windows → Run workflow): the installer is an
 #   artifact of the run.
 # - When a release is published: the installer is added to the release, beside
-#   the Mac zip from `npm run release`.
+#   the Mac zip from `npm run release`, and the release's notes get a section
+#   at the top saying which file is for which computer.
 name: Windows
 
 on:
@@ -67,7 +68,30 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Tembo-windows
-      - run: gh release upload "$TAG" *-setup.exe --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Add the installer and the download notes
+        run: |
+          version=${TAG#v}
+          mac=Tembo-$version-mac.zip
+          windows=Tembo-$version-windows-setup.exe
+          mv ./*-setup.exe "$windows"
+          gh release upload "$TAG" "$windows" --clobber
+
+          # Whatever notes the release has stay, below the download section.
+          gh release view "$TAG" --json body --jq .body > notes.md
+          if grep -q '^## Download' notes.md; then exit 0; fi
+          files=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG
+          {
+            echo "## Download"
+            echo
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qxF "$mac"; then
+              echo "- **Mac:** [$mac]($files/$mac). Unzip it and drag Tembo into Applications. If macOS blocks it the first time, go to System Settings → Privacy & Security → Open Anyway."
+            fi
+            echo "- **Windows:** [$windows]($files/$windows). Open it to install. If Windows warns about it, choose More info → Run anyway."
+            echo
+            cat notes.md
+          } > with-downloads.md
+          gh release edit "$TAG" --notes-file with-downloads.md
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}

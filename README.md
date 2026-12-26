@@ -64,7 +64,8 @@ Windows: the app runs on Windows 10 and 11 too. The installer can't be built
 on a Mac; GitHub does it (`.github/workflows/windows.yml`). `npm run release`
 commits and pushes the new version number, which that build uses; the build
 stops if the release's tag is a different version. Publishing a
-release adds `Tembo_<version>_x64-setup.exe` to it a few minutes later, and
+release adds `Tembo-<version>-windows-setup.exe` to it a few minutes later, with
+a note at the top saying which file is for Mac and which for Windows, and
 between releases Actions → Windows → Run workflow builds one to download from
 the run's page. The installer isn't signed, so Windows warns on its first run:
 More info → Run anyway. There, `~/Library/Application Support` above is
