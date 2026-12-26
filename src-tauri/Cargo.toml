@@ -1,6 +1,6 @@
 [package]
 name = "tembo"
-version = "0.1.0"
+version = "0.1.3"
 edition = "2021"
 
 # The executable is "Tembo" so the Dock shows a capitalized name in dev too.
