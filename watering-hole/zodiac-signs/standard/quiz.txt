@@ -1,19 +1,19 @@
 mode: prompt
 pass: 100
-columns: Symbol
+columns: Dates
 prompt-label: Order
 answer-label: Sign
 wiki-answer: {answer} (astrology)
 ---
-1st :: Aries ;; Ram
-2nd :: Taurus ;; Bull
-3rd :: Gemini ;; Twins
-4th :: Cancer ;; Crab
-5th :: Leo ;; Lion
-6th :: Virgo ;; Maiden
-7th :: Libra ;; Scales
-8th :: Scorpio | Scorpius ;; Scorpion
-9th :: Sagittarius ;; Archer
-10th :: Capricorn | Capricornus ;; Goat
-11th :: Aquarius ;; Water-bearer
-12th :: Pisces ;; Fish
+1st :: Aries ;; Mar 21 – Apr 19
+2nd :: Taurus ;; Apr 20 – May 20
+3rd :: Gemini ;; May 21 – Jun 20
+4th :: Cancer ;; Jun 21 – Jul 22
+5th :: Leo ;; Jul 23 – Aug 22
+6th :: Virgo ;; Aug 23 – Sep 22
+7th :: Libra ;; Sep 23 – Oct 22
+8th :: Scorpio | Scorpius ;; Oct 23 – Nov 21
+9th :: Sagittarius ;; Nov 22 – Dec 21
+10th :: Capricorn | Capricornus ;; Dec 22 – Jan 19
+11th :: Aquarius ;; Jan 20 – Feb 18
+12th :: Pisces ;; Feb 19 – Mar 20
