@@ -4,6 +4,9 @@
 #
 #   npm run release
 #
+# The new version number is committed and pushed to main before building, because
+# the release is tagged on GitHub and the Windows installer is built from there.
+#
 # The Windows installer is not built here: publishing the release starts
 # .github/workflows/windows.yml, which builds it and adds it to the release.
 #
@@ -15,8 +18,20 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-# Ask for the new version and write it to tauri.conf.json, package.json
-# (and package-lock.json) and Cargo.toml. Pressing Enter keeps the current one.
+# The release is main as it is on GitHub, so start from exactly that.
+if [ "$(git branch --show-current)" != main ]; then
+  echo "Switch to main first: git switch main" >&2
+  exit 1
+fi
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "These files have changes that aren't committed; commit or undo them first:" >&2
+  git status --short --untracked-files=no >&2
+  exit 1
+fi
+git pull --quiet --ff-only --tags origin main
+
+# Ask for the new version and write it to tauri.conf.json, package.json and
+# Cargo.toml, and to the two lock files. Pressing Enter keeps the current one.
 current=$(node -p "JSON.parse(require('fs').readFileSync('src-tauri/tauri.conf.json', 'utf8')).version")
 echo "Current version: $current"
 printf "New version (Enter to keep %s): " "$current"
@@ -32,13 +47,23 @@ if [ "$version" != "$current" ]; then
     exit 1
   fi
   node -e "
-    const fs = require('fs'), f = 'src-tauri/tauri.conf.json';
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/\"version\": \"[^\"]*\"/, '\"version\": \"$version\"'));
+    const fs = require('fs');
+    const set = (file, pattern) => {
+      const text = fs.readFileSync(file, 'utf8');
+      if (!pattern.test(text)) throw new Error('no version found in ' + file);
+      fs.writeFileSync(file, text.replace(pattern, (_, before, after) => before + '$version' + after));
+    };
+    set('src-tauri/tauri.conf.json', /(\"version\": \")[^\"]*(\")/);
+    set('src-tauri/Cargo.toml', /(^version = \")[^\"]*(\")/m);
+    set('src-tauri/Cargo.lock', /(name = \"tembo\"\nversion = \")[^\"]*(\")/);
   "
   npm version "$version" --no-git-tag-version --allow-same-version >/dev/null
-  sed -i '' "1,/^version = /s/^version = \".*\"/version = \"$version\"/" src-tauri/Cargo.toml
+  git commit --quiet -m "Version $version" -- package.json package-lock.json \
+    src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock
   echo "Set version to $version"
 fi
+git push --quiet origin main
+commit=$(git rev-parse HEAD)
 
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm install --no-audit --no-fund
@@ -51,4 +76,4 @@ ditto -c -k --keepParent "$app" "$zip"
 
 echo
 echo "Built $zip"
-echo "To publish it:  gh release create v$version $zip --title \"Tembo $version\""
+echo "To publish it:  gh release create v$version $zip --target $commit --title \"Tembo $version\""
