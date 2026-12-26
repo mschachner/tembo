@@ -1,0 +1,19 @@
+mode: prompt
+pass: 100
+columns: Symbol
+prompt-label: Order
+answer-label: Sign
+wiki-answer: {answer} (astrology)
+---
+1st :: Aries ;; Ram
+2nd :: Taurus ;; Bull
+3rd :: Gemini ;; Twins
+4th :: Cancer ;; Crab
+5th :: Leo ;; Lion
+6th :: Virgo ;; Maiden
+7th :: Libra ;; Scales
+8th :: Scorpio | Scorpius ;; Scorpion
+9th :: Sagittarius ;; Archer
+10th :: Capricorn | Capricornus ;; Goat
+11th :: Aquarius ;; Water-bearer
+12th :: Pisces ;; Fish

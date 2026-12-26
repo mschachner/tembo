@@ -1,0 +1,19 @@
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Order
+answer-label: Sign
+wiki-answer: {answer} (astrology)
+---
+1st :: Aries
+2nd :: Taurus
+3rd :: Gemini
+4th :: Cancer
+5th :: Leo
+6th :: Virgo
+7th :: Libra
+8th :: Scorpio | Scorpius
+9th :: Sagittarius
+10th :: Capricorn | Capricornus
+11th :: Aquarius
+12th :: Pisces
