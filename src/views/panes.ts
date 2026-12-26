@@ -340,6 +340,7 @@ export function detailPanes(q: Quiz, back: () => void, today: string, full = fal
   const facts = [
     isLocked ? "locked" : mine ? (q.kind === "calibration" ? "calibration" : q.retired ? "retired" : st.status) : "not in library",
     isLocked ? lockReason(q) : mine ? dueLabel(st, today) : null,
+    !isLocked && mine && st.held ? "moved by daily limit" : null,
     `${q.items.length} ${q.diagram ? "blanks" : q.mode === "prompt" ? "prompts" : "answers"}`,
     q.tags.length ? q.tags.join(", ") : null,
     q.columns.length ? q.columns.join(", ").toLowerCase() : null,

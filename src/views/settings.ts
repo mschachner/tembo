@@ -351,6 +351,16 @@ function appSections(): Node[] {
     persistSettings();
   });
 
+  // The most quizzes due per day (0: no limit).
+  const limitLabel = (n: number) => (n === 0 ? "no limit" : n === 1 ? "1 quiz" : `${n} quizzes`);
+  const limit = h("input", { type: "range", min: 0, max: 20, step: 1, value: String(app.settings.schedule.dailyLimit) });
+  const limitReadout = h("span", { class: "mono small" }, limitLabel(app.settings.schedule.dailyLimit));
+  limit.addEventListener("input", () => {
+    app.settings.schedule.dailyLimit = Number(limit.value);
+    limitReadout.textContent = limitLabel(app.settings.schedule.dailyLimit);
+    persistSettings();
+  });
+
   // Motion
   const m = app.settings.motion;
   const animToggle = h("input", { type: "checkbox" });
@@ -378,6 +388,9 @@ function appSections(): Node[] {
         h("button", { class: "quiet tiny", onclick: sounds.accept }, "accept"),
         h("button", { class: "quiet tiny", onclick: sounds.reject }, "reject"),
         h("button", { class: "quiet tiny", onclick: sounds.complete }, "complete"))),
+    group("Schedule",
+      h("div", { class: "control" }, h("label", {}, "Most due per day"), limit, limitReadout),
+      h("p", { class: "muted small" }, "All the way left is no limit. Quizzes over the limit move to later days, and each one gets its turn. New quizzes don't count.")),
     group("Prompt quizzes",
       h("div", { class: "control" }, h("label", {}, "Lock item after"), lockout, lockoutReadout)),
     group("Grading",
