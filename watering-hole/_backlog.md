@@ -60,6 +60,8 @@ chat.
   code word begins with its letter) counts as a list too: as a prompt, that
   side only cues the answer, and asking for it in reverse tests nothing.
   Build such material in list mode with no flipped level.
+- `zodiac-signs` stays at one level (date range → sign); Mark wants no
+  harder level for it.
 - Which direction comes first: when one side of a pair is a name being
   learned (the Muses, phobias) and the other is a plain description, the
   first level shows the name and asks for the description (Clio → history),
@@ -160,4 +162,4 @@ chat.
 - [x] Flags of Asia (prompt, images) — added 2026-12-23 as flags-of-asia
 - [x] James Bond films in order (prompt) — added 2026-12-24 as james-bond-films
 - [x] Winter Olympics host cities (prompt: year → city) — added 2026-12-25 as winter-olympics-host-cities
-- [x] Signs of the zodiac in order (prompt: "1st" → Aries; by date) — added 2026-12-26 as zodiac-signs
+- [x] Signs of the zodiac (prompt: date range → sign) — added 2026-12-26 as zodiac-signs

@@ -1,3 +1,2 @@
-title: Signs of the zodiac in order
+title: Signs of the zodiac
 tags: culture, astrology
-levels: standard, no clues, by date
