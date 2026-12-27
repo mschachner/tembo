@@ -1,0 +1,8 @@
+title: US states in order of admission
+tags: history, us states
+levels: standard, no clues
+chunks: 1–25, 26–50
+---
+Georgia => Georgia (U.S. state)
+New York => New York (state)
+Washington => Washington (state)

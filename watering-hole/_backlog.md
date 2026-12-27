@@ -163,3 +163,4 @@ chat.
 - [x] James Bond films in order (prompt) — added 2026-12-24 as james-bond-films
 - [x] Winter Olympics host cities (prompt: year → city) — added 2026-12-25 as winter-olympics-host-cities
 - [x] Signs of the zodiac (prompt: date range → sign) — added 2026-12-26 as zodiac-signs
+- [x] US states in order of admission (prompt: "50th" → Hawaii) — added 2026-12-27 as us-states-admission

@@ -1,0 +1,32 @@
+chunk: 26–50
+mode: prompt
+pass: 100
+columns: Admitted
+answer-label: State
+wiki-answer: {answer}
+---
+26th :: Michigan ;; 1837
+27th :: Florida ;; 1845
+28th :: Texas ;; 1845
+29th :: Iowa ;; 1846
+30th :: Wisconsin ;; 1848
+31st :: California ;; 1850
+32nd :: Minnesota ;; 1858
+33rd :: Oregon ;; 1859
+34th :: Kansas ;; 1861
+35th :: West Virginia ;; 1863
+36th :: Nevada ;; 1864
+37th :: Nebraska ;; 1867
+38th :: Colorado ;; 1876
+39th :: North Dakota ;; 1889
+40th :: South Dakota ;; 1889
+41st :: Montana ;; 1889
+42nd :: Washington | Washington State ;; 1889
+43rd :: Idaho ;; 1890
+44th :: Wyoming ;; 1890
+45th :: Utah ;; 1896
+46th :: Oklahoma ;; 1907
+47th :: New Mexico ;; 1912
+48th :: Arizona ;; 1912
+49th :: Alaska ;; 1959
+50th :: Hawaii ;; 1959

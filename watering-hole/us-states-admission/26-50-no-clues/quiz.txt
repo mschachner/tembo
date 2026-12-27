@@ -1,0 +1,32 @@
+chunk: 26–50
+level: no clues
+mode: prompt
+pass: 100
+answer-label: State
+wiki-answer: {answer}
+---
+26th :: Michigan
+27th :: Florida
+28th :: Texas
+29th :: Iowa
+30th :: Wisconsin
+31st :: California
+32nd :: Minnesota
+33rd :: Oregon
+34th :: Kansas
+35th :: West Virginia
+36th :: Nevada
+37th :: Nebraska
+38th :: Colorado
+39th :: North Dakota
+40th :: South Dakota
+41st :: Montana
+42nd :: Washington | Washington State
+43rd :: Idaho
+44th :: Wyoming
+45th :: Utah
+46th :: Oklahoma
+47th :: New Mexico
+48th :: Arizona
+49th :: Alaska
+50th :: Hawaii

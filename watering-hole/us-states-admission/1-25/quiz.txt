@@ -1,0 +1,32 @@
+chunk: 1–25
+mode: prompt
+pass: 100
+columns: Admitted
+answer-label: State
+wiki-answer: {answer}
+---
+1st :: Delaware ;; 1787
+2nd :: Pennsylvania ;; 1787
+3rd :: New Jersey ;; 1787
+4th :: Georgia ;; 1788
+5th :: Connecticut ;; 1788
+6th :: Massachusetts ;; 1788
+7th :: Maryland ;; 1788
+8th :: South Carolina ;; 1788
+9th :: New Hampshire ;; 1788
+10th :: Virginia ;; 1788
+11th :: New York | New York State ;; 1788
+12th :: North Carolina ;; 1789
+13th :: Rhode Island ;; 1790
+14th :: Vermont ;; 1791
+15th :: Kentucky ;; 1792
+16th :: Tennessee ;; 1796
+17th :: Ohio ;; 1803
+18th :: Louisiana ;; 1812
+19th :: Indiana ;; 1816
+20th :: Mississippi ;; 1817
+21st :: Illinois ;; 1818
+22nd :: Alabama ;; 1819
+23rd :: Maine ;; 1820
+24th :: Missouri ;; 1821
+25th :: Arkansas ;; 1836

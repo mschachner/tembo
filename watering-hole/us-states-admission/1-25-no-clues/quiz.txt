@@ -1,0 +1,32 @@
+chunk: 1–25
+level: no clues
+mode: prompt
+pass: 100
+answer-label: State
+wiki-answer: {answer}
+---
+1st :: Delaware
+2nd :: Pennsylvania
+3rd :: New Jersey
+4th :: Georgia
+5th :: Connecticut
+6th :: Massachusetts
+7th :: Maryland
+8th :: South Carolina
+9th :: New Hampshire
+10th :: Virginia
+11th :: New York | New York State
+12th :: North Carolina
+13th :: Rhode Island
+14th :: Vermont
+15th :: Kentucky
+16th :: Tennessee
+17th :: Ohio
+18th :: Louisiana
+19th :: Indiana
+20th :: Mississippi
+21st :: Illinois
+22nd :: Alabama
+23rd :: Maine
+24th :: Missouri
+25th :: Arkansas
