@@ -1,0 +1,19 @@
+mode: prompt
+pass: 100
+prompt-label: Province or territory
+answer-label: Capital
+wiki-answer: {answer}
+---
+Ontario :: Toronto
+Quebec :: Quebec City | Quebec
+Nova Scotia :: Halifax
+New Brunswick :: Fredericton
+Manitoba :: Winnipeg
+Northwest Territories :: Yellowknife
+British Columbia :: Victoria
+Prince Edward Island :: Charlottetown
+Yukon :: Whitehorse
+Saskatchewan :: Regina
+Alberta :: Edmonton
+Newfoundland and Labrador :: St. John's | Saint John's
+Nunavut :: Iqaluit

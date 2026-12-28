@@ -1,0 +1,20 @@
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: Province or territory
+wiki-prompt: {prompt}
+---
+Toronto :: Ontario
+Quebec City :: Quebec
+Halifax :: Nova Scotia
+Fredericton :: New Brunswick
+Winnipeg :: Manitoba
+Yellowknife :: Northwest Territories | NWT
+Victoria :: British Columbia | BC
+Charlottetown :: Prince Edward Island | PEI
+Whitehorse :: Yukon | Yukon Territory
+Regina :: Saskatchewan
+Edmonton :: Alberta
+St. John's :: Newfoundland and Labrador | Newfoundland | NL
+Iqaluit :: Nunavut

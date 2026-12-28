@@ -164,3 +164,4 @@ chat.
 - [x] Winter Olympics host cities (prompt: year → city) — added 2026-12-25 as winter-olympics-host-cities
 - [x] Signs of the zodiac (prompt: date range → sign) — added 2026-12-26 as zodiac-signs
 - [x] US states in order of admission (prompt: "50th" → Hawaii) — added 2026-12-27 as us-states-admission
+- [x] Capitals of Canadian provinces and territories (prompt) — own pick, backlog empty — added 2026-12-28 as capitals-of-canadian-provinces

@@ -1,0 +1,8 @@
+title: Capitals of Canadian provinces and territories
+tags: geography, capitals
+levels: standard, flipped
+---
+Halifax => Halifax, Nova Scotia
+Victoria => Victoria, British Columbia
+Regina => Regina, Saskatchewan
+St. John's => St. John's, Newfoundland and Labrador
