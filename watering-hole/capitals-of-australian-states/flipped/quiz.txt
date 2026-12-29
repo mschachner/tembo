@@ -1,0 +1,15 @@
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Capital
+answer-label: State or territory
+wiki-prompt: {prompt}
+---
+Sydney :: New South Wales | NSW
+Hobart :: Tasmania | Tas
+Perth :: Western Australia | WA
+Adelaide :: South Australia | SA
+Melbourne :: Victoria | Vic
+Brisbane :: Queensland | Qld
+Darwin :: Northern Territory | NT
+Canberra :: Australian Capital Territory | ACT

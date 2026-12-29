@@ -1,0 +1,5 @@
+title: Capitals of Australian states and territories
+tags: geography, capitals
+levels: standard, flipped
+---
+Darwin => Darwin, Northern Territory

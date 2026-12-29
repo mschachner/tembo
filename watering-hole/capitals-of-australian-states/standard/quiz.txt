@@ -1,0 +1,14 @@
+mode: prompt
+pass: 100
+prompt-label: State or territory
+answer-label: Capital
+wiki-answer: {answer}
+---
+New South Wales :: Sydney
+Tasmania :: Hobart
+Western Australia :: Perth
+South Australia :: Adelaide
+Victoria :: Melbourne
+Queensland :: Brisbane
+Northern Territory :: Darwin
+Australian Capital Territory :: Canberra
