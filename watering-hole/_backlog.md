@@ -166,3 +166,4 @@ chat.
 - [x] US states in order of admission (prompt: "50th" → Hawaii) — added 2026-12-27 as us-states-admission
 - [x] Capitals of Canadian provinces and territories (prompt) — own pick, backlog empty — added 2026-12-28 as capitals-of-canadian-provinces
 - [x] Capitals of Australian states and territories (prompt) — own pick, backlog empty — added 2026-12-29 as capitals-of-australian-states
+- [x] Mohs scale of mineral hardness (prompt: "7" → Quartz) — own pick, backlog empty — added 2026-12-30 as mohs-scale

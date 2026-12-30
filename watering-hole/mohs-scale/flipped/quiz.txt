@@ -1,0 +1,18 @@
+level: flipped
+mode: prompt
+pass: 100
+prompt-label: Mineral
+answer-label: Hardness
+wiki-prompt: {prompt}
+order: prompt
+---
+Talc :: 1 | One
+Gypsum :: 2 | Two
+Calcite :: 3 | Three
+Fluorite :: 4 | Four
+Apatite :: 5 | Five
+Orthoclase :: 6 | Six
+Quartz :: 7 | Seven
+Topaz :: 8 | Eight
+Corundum :: 9 | Nine
+Diamond :: 10 | Ten

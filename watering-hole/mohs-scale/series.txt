@@ -1,0 +1,3 @@
+title: Mohs scale of mineral hardness
+tags: science, minerals
+levels: standard, flipped

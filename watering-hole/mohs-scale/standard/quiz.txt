@@ -1,0 +1,16 @@
+mode: prompt
+pass: 100
+prompt-label: Hardness
+answer-label: Mineral
+wiki-answer: {answer}
+---
+1 :: Talc
+2 :: Gypsum
+3 :: Calcite
+4 :: Fluorite | Fluorspar
+5 :: Apatite
+6 :: Orthoclase | Orthoclase feldspar | Feldspar | Potassium feldspar | K-feldspar
+7 :: Quartz
+8 :: Topaz
+9 :: Corundum
+10 :: Diamond
