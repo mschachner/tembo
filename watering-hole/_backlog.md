@@ -95,6 +95,105 @@ chat.
 
 ## Queue
 
+- [ ] Nhgube bs gur abiry, frg 3 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
+- [ ] Syntf bs gur HF fgngrf (cebzcg, vzntrf) — pheerag bssvpvny qrfvtaf, vapyhqvat gur 2020f punatrf
+- [ ] Ryrzrag flzobyf, 87–118 (cebzcg) — arj puhax bs ryrzrag-flzobyf
+- [ ] Jnyg Qvfarl Navzngvba Fghqvbf svyzf va beqre (cebzcg: "1fg" → Fabj Juvgr naq gur Frira Qjnesf) — nyy bs gurz, puhaxrq ol ren
+- [ ] Abefr tbqf naq gurve qbznvaf (cebzcg)
+- [ ] Navzny culyn (cebzcg: Cbevsren → fcbatrf)
+- [ ] Pbzcbfre bs gur onyyrg (cebzcg)
+- [ ] ASY grnzf naq gurve pvgvrf (cebzcg)
+- [ ] Ynetrfg pvgvrf va gur jbeyq (yvfg)
+- [ ] Vairagbe bs gur vairagvba (cebzcg)
+- [ ] Qverpgbe bs gur svyz, frg 2 (cebzcg) — arj puhax bs qverpgbe-bs-gur-svyz
+- [ ] Cnvagre bs gur cnvagvat, frg 2 (cebzcg, vzntrf) — arj puhax bs cnvagre-bs-gur-cnvagvat
+- [ ] Svryqf zrqnyvfgf ol lrne (cebzcg: lrne → zrqnyvfgf)
+- [ ] Cvkne svyzf va beqre (cebzcg: "1fg" → Gbl Fgbel) — nyy bs gurz
+- [ ] Evire bs gur pvgl (cebzcg: Cnevf → Frvar)
+- [ ] Ynetrfg pvgvrf va gur Havgrq Fgngrf (yvfg)
+- [ ] Pynffrf bs navznyf (cebzcg: Nirf → oveqf)
+- [ ] Vgnyvna grzcb znexvatf (cebzcg: Ynetb → irel fybj)
+- [ ] Ynathntrf jvgu gur zbfg fcrnxref (yvfg)
+- [ ] Jne bs gur onggyr (cebzcg: Trgglfohet → Nzrevpna Pvivy Jne)
+- [ ] Pbzcbfref bs snzbhf jbexf, frg 3 (cebzcg) — arj puhax bs pbzcbfref-bs-snzbhf-jbexf
+- [ ] Beqref bs znzznyf (cebzcg: Puvebcgren → ongf)
+- [ ] FV cersvkrf (cebzcg: "10^9" → tvtn)
+- [ ] Pbhagevrf ol cbchyngvba (cebzcg: "1fg" → Vaqvn) — gbc 50, puhaxrq
+- [ ] Syntf bs Abegu Nzrevpn naq gur Pnevoorna (cebzcg, vzntrf)
+- [ ] Nhgube bs gur puvyqera'f obbx (cebzcg)
+- [ ] Qverpgbe bs gur svyz, frg 3 (cebzcg) — arj puhax bs qverpgbe-bs-gur-svyz
+- [ ] Cnfgn funcrf naq gurve zrnavatf (cebzcg: Snesnyyr → ohggresyvrf)
+- [ ] HF fgngrf ol cbchyngvba (cebzcg: "1fg" → Pnyvsbeavn) — nyy 50, puhaxrq
+- [ ] HF pbafgvghgvbany nzraqzragf (cebzcg: "19gu" → jbzra'f fhssentr)
+- [ ] Beqref bs vafrpgf (cebzcg: Pbyrbcgren → orrgyrf)
+- [ ] Pbzcbfre bs gur svyz fpber (cebzcg)
+- [ ] Trbybtvpny crevbqf va beqre (cebzcg: "1fg" → Pnzoevna)
+- [ ] Cnvagre bs gur cnvagvat, frg 3 (cebzcg, vzntrf) — arj puhax bs cnvagre-bs-gur-cnvagvat
+- [ ] Negvfg bs gur nyohz (cebzcg)
+- [ ] Nhgube bs gur abasvpgvba obbx (cebzcg)
+- [ ] Cynag snzvyvrf (cebzcg: Ebfnprnr → ebfrf)
+- [ ] Sbezre anzrf bs pbhagevrf (cebzcg: Fvnz → Gunvynaq)
+- [ ] Pbzcbfre bs gur bcren, frg 2 (cebzcg) — arj puhax bs pbzcbfre-bs-gur-bcren
+- [ ] Nhgube jub perngrq gur punenpgre (cebzcg: Urephyr Cbvebg → Ntngun Puevfgvr)
+- [ ] Beqref bs oveqf (cebzcg: Fgevtvsbezrf → bjyf)
+- [ ] Sbezhyn Bar jbeyq punzcvbaf ol lrne (cebzcg: lrne → qevire)
+- [ ] Zngurzngvpvna bs gur gurberz (cebzcg: vapbzcyrgrarff gurberzf → Xheg Töqry)
+- [ ] Nhgube bs gur abiry, frg 4 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
+- [ ] Ynobhef bs Urenpyrf va beqre (cebzcg: "1fg" → Arzrna yvba)
+- [ ] Uroerj nycunorg (yvfg)
+- [ ] Orfg Cvpgher jvaaref, 1980f naq 1990f (cebzcg: lrne → svyz) — arj puhaxf bs orfg-cvpgher-jvaaref
+- [ ] Pbafgryyngvbaf naq gurve zrnavatf (cebzcg: Pltahf → fjna)
+- [ ] Cynljevtug bs gur cynl, frg 2 (cebzcg) — arj puhax bs cynljevtug-bs-gur-cynl
+- [ ] ZYO grnzf naq gurve pvgvrf (cebzcg)
+- [ ] Pbhagel bs gur ynaqznex (cebzcg: Natxbe Jng → Pnzobqvn)
+- [ ] Pbzzba purzvpny sbezhynf (cebzcg: AnPy → fbqvhz puybevqr)
+- [ ] Cynl bs gur Funxrfcrner dhbgngvba (cebzcg: "Gb or, be abg gb or" → Unzyrg)
+- [ ] Puvarfr qlanfgvrf va beqre (yvfg)
+- [ ] Fphycgbe bs gur fphycgher, frg 2 (cebzcg) — arj puhax bs fphycgbe-bs-gur-fphycgher
+- [ ] Yngva cuenfrf naq gurve zrnavatf (cebzcg: pnecr qvrz → frvmr gur qnl)
+- [ ] Syntf bs Bprnavn (cebzcg, vzntrf)
+- [ ] Penavny areirf va beqre (cebzcg: "1fg" → bysnpgbel)
+- [ ] Obbxf bs gur Arj Grfgnzrag (yvfg)
+- [ ] Fhcre Objy jvaaref ol lrne (cebzcg)
+- [ ] Fgngr bs gur angvbany cnex (cebzcg: Mvba → Hgnu)
+- [ ] Rtlcgvna tbqf naq gurve qbznvaf (cebzcg)
+- [ ] Cyngbavp naq Nepuvzrqrna fbyvqf (yvfg)
+- [ ] Abiry bs gur bcravat yvar (cebzcg: "Pnyy zr Vfuznry." → Zbol-Qvpx)
+- [ ] Pnanqvna cevzr zvavfgref va beqre (cebzcg: "1fg" → Wbua N. Znpqbanyq)
+- [ ] Nzvab npvqf naq gurve bar-yrggre pbqrf (cebzcg: J → gelcgbcuna)
+- [ ] Nepuvgrpg bs gur ohvyqvat, frg 2 (cebzcg) — arj puhax bs nepuvgrpg-bs-gur-ohvyqvat
+- [ ] Zbefr pbqr (cebzcg: "···" → F)
+- [ ] Uvturfg zbhagnvaf va gur jbeyq (yvfg)
+- [ ] Fhowrpg bs gur Fhcerzr Pbheg pnfr (cebzcg: Zvenaqn i. Nevmban → evtugf bs fhfcrpgf va phfgbql)
+- [ ] Pbzcbfre bs gur zhfvpny, frg 2 (cebzcg) — arj puhax bs pbzcbfre-bs-gur-zhfvpny
+- [ ] AUY grnzf naq gurve pvgvrf (cebzcg)
+- [ ] Cnegvpyrf bs gur Fgnaqneq Zbqry (yvfg)
+- [ ] Cbrg bs gur cbrz, frg 2 (cebzcg) — arj puhax bs cbrg-bs-gur-cbrz
+- [ ] Pbhagel bs gur purrfr (cebzcg: Tbhqn → Argureynaqf)
+- [ ] Oevtugrfg fgnef naq gurve pbafgryyngvbaf (cebzcg: Evtry → Bevba)
+- [ ] Fghqvb Tuvoyv svyzf va beqre (cebzcg)
+- [ ] Rkcyberef naq gurve iblntrf (cebzcg: svefg pvephzanivtngvba → Zntryyna naq Rypnab)
+- [ ] Ynetrfg vfynaqf va gur jbeyq (yvfg)
+- [ ] Ivgnzvaf naq gurve purzvpny anzrf (cebzcg: ivgnzva P → nfpbeovp npvq)
+- [ ] Syntf bs Pnanqvna cebivaprf naq greevgbevrf (cebzcg, vzntrf)
+- [ ] Svryqf bs fghql (cebzcg: beavgubybtl → oveqf)
+- [ ] Uvaqh qrvgvrf naq gurve qbznvaf (cebzcg: Tnarfun → erzbire bs bofgnpyrf)
+- [ ] Ovegufgbarf ol zbagu (cebzcg: Znl → rzrenyq)
+- [ ] Yrnqref bs gur Fbivrg Havba va beqre (yvfg)
+- [ ] Cuvybfbcure bs gur jbex (cebzcg: Pevgvdhr bs Cher Ernfba → Vzznahry Xnag)
+- [ ] FV qrevirq havgf (cebzcg: sbepr → arjgba)
+- [ ] Ynetrfg pbhagevrf ol nern (yvfg)
+- [ ] Funxrfcrner punenpgref, frg 2 (cebzcg) — arj puhax bs funxrfcrner-punenpgref
+- [ ] Zvyyraavhz Cevmr Ceboyrzf (yvfg)
+- [ ] Obbxf bs gur Byq Grfgnzrag va beqre (yvfg)
+- [ ] Pybhq glcrf (cebzcg: phzhybavzohf → gbjrevat fgbez pybhq)
+- [ ] Onaq bs gur yrnq fvatre (cebzcg: Serqqvr Zrephel → Dhrra)
+- [ ] Pvepyrf bs Qnagr'f Uryy va beqre (cebzcg: "1fg" → Yvzob)
+- [ ] Ynetrfg ynxrf va gur jbeyq (yvfg)
+- [ ] Qvfpbireref bs gur ryrzragf (cebzcg: cbybavhz → Znevr naq Cvreer Phevr)
+- [ ] Ybtvpny snyynpvrf (cebzcg: nq ubzvarz → nggnpxvat gur crefba)
+- [ ] Perjrq Ncbyyb zvffvbaf (cebzcg: Ncbyyb 11 → svefg Zbba ynaqvat)
+- [ ] Onfr fcvevg bs gur pbpxgnvy (cebzcg: Zbwvgb → ehz)
 - [x] US presidents in order, 1–24 (prompt: "16th" → Lincoln) — added 2026-10-08 as us-presidents-1-24
 - [x] US presidents in order, 25–47 (prompt) — added 2026-10-08 as us-presidents-25-47
 - [x] Element symbols, 1–20 (prompt: symbol → element) — added 2026-10-09 as element-symbols-1-20
