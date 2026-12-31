@@ -5,7 +5,7 @@
 // the quiz screen (detail.ts).
 import {
   app, attemptsOf, calibrationQuiz, entries, hasImports, HOLE_LOCK_REASON, holeLocked, importSeries, inLibrary, locked, lockedQuizzes,
-  lockReason, persistSettings, playable, removeSeries, seriesDue, seriesInLibrary, seriesStatus, stateOf, type SeriesStatus,
+  lockReason, persistSettings, playable, removeSeries, seriesDue, seriesInLibrary, seriesStatus, stateOf, unlocks, type SeriesStatus,
 } from "../app";
 import { tembo } from "../banner";
 import { formatClock, h } from "../dom";
@@ -27,8 +27,9 @@ import {
   libraryKnowledge, longestStreak, pct, quizSummary, streak, troubleItems, bucketsOf, emptyBuckets,
 } from "../insights";
 import { shortcut } from "../platform";
+import type { Unlock, UnlockStatus } from "../unlocks";
 
-const TAB_KEYS: [string, Tab][] = [["1", "today"], ["2", "library"], ["3", "watering-hole"], ["4", "stats"]];
+const TAB_KEYS: [string, Tab][] = [["1", "today"], ["2", "library"], ["3", "unlocks"], ["4", "watering-hole"], ["5", "stats"]];
 
 // ---------- the list ----------
 
@@ -468,7 +469,7 @@ function restOf(todays: AnyAttempt[]): Rest {
 function pointer(hint: string, label: string, run: () => void): HTMLElement {
   return h("button", { class: "key pointer", tabindex: "-1", onclick: run }, h("kbd", {}, hint), " ", label);
 }
-const toHole = () => pointer("3", "Watering hole", () => nav.home("watering-hole"));
+const toHole = () => pointer("4", "Watering hole", () => nav.home("watering-hole"));
 const toCalibration = () => { const q = calibrationQuiz(); return q ? pointer("enter", "Calibrate", () => nav.play(q)) : null; };
 
 // The elephant, what the state is, and where to go next.
@@ -612,6 +613,83 @@ function statsContent(root: HTMLElement): Pane[] {
   return [topicPane, ...(needs ? [needs] : []), recent, dayRows];
 }
 
+// ---------- unlocks ----------
+
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+
+function unlockRow(u: Unlock): ListRow {
+  const parts = u.quiz.parts!.length;
+  const where: Record<UnlockStatus, string> = {
+    ready: u.attempts ? plural(u.attempts, "attempt") : "new",
+    tomorrow: plural(u.attempts, "attempt"),
+    waiting: `${parts - u.waitingOn.length}/${parts} cleared`,
+    cracked: "cracked",
+  };
+  return { id: u.series.id, title: u.series.title, playable: u.status === "ready", locked: u.status === "waiting", proficient: false, meta: `${where[u.status]} · ${u.quiz.items.length}` };
+}
+
+// A cumulative quiz's details: what it takes, what it opens, and how the
+// chunks in it stand. Its items aren't listed.
+function unlockPanes(u: Unlock): { head: HTMLElement; panes: Pane[]; grid: HTMLElement } {
+  const parts = u.quiz.parts!;
+  const state: Record<UnlockStatus, string> = {
+    ready: "ready", tomorrow: "next attempt tomorrow", waiting: "opens when every chunk below has been cleared",
+    cracked: "cracked",
+  };
+  const goal = u.status === "cracked" ? "Every chunk is unlocked."
+    : u.next ? `Get every item right to unlock ${u.next.chunk}. One attempt a day.` : "Get every item right to crack it. One attempt a day.";
+  const head = h("section", { class: "pane detail-head" },
+    h("div", { class: "detail-title" }, u.quiz.title),
+    h("div", { class: "muted small" }, [state[u.status], plural(u.quiz.items.length, u.quiz.mode === "prompt" ? "prompt" : "answer"), plural(u.attempts, "attempt")].join(" · ")),
+    h("div", {}, goal));
+  const table = tablePane<Quiz>({
+    id: "chunks", title: "Chunks in it", entries: parts, key: (q) => q.id,
+    cols: "minmax(0, 1fr) minmax(11ch, 1fr) 6ch", head: ["chunk", "status", "items"],
+    rowClass: (q) => u.waitingOn.includes(q) ? "" : "instant",
+    cells: (q) => [q.chunk, u.waitingOn.includes(q) ? "not cleared" : "cleared", String(q.items.length)],
+    activate: (q) => () => nav.quiz(q),
+  });
+  return { head, panes: [table], grid: h("div", { class: "detail-grid rich" }, h("div", { class: "tables" }, table.el)) };
+}
+
+function unlocksView(today: string, legend: HTMLElement, root: HTMLElement): { el: HTMLElement; mount: () => void } {
+  const all = unlocks(today);
+  const rowsAt = (status: UnlockStatus) => all.filter((u) => u.status === status).map(unlockRow);
+  const detail = h("div", { class: "detail" });
+  const byId = (id: string | undefined) => all.find((u) => u.series.id === id);
+  let detailIds: string[] = [];
+  const show = (id: string) => {
+    const d = unlockPanes(byId(id)!);
+    detail.replaceChildren(d.head, d.grid);
+    setPanes(detailIds, d.panes);
+    detailIds = d.panes.map((p) => p.id);
+  };
+  const list = listPane("Series", [
+    { name: "Ready", rows: rowsAt("ready") },
+    { name: "Tomorrow", rows: rowsAt("tomorrow") },
+    { name: "Not yet", rows: rowsAt("waiting") },
+    { name: "Cracked", rows: rowsAt("cracked") },
+  ], show, (id) => { const u = byId(id)!; if (u.status === "ready") nav.play(u.quiz); else focusPane("chunks"); });
+  const panes: Pane[] = [];
+  if (all.length) {
+    panes.push(list);
+    root.append(list.el, detail);
+  } else {
+    root.classList.add("alone");
+    root.append(h("section", { class: "pane detail-empty rest" }, restMark("Nothing to unlock", h("div", { class: "muted small" }, "series with several chunks appear here"), toHole())));
+  }
+  const actions = (p: Pane | null, row: Row | null): KeyAction[] => {
+    const u = p?.id === "list" ? byId(row?.id) : undefined;
+    return [
+      ...(u ? [{ keys: ["Enter"], hint: "enter", label: u.status === "ready" ? "Play" : "Chunks", run: () => row!.activate!() }]
+        : row?.activate ? [{ keys: ["Enter"], hint: "enter", label: "Open", run: row.activate }] : []),
+      ...(u?.status === "ready" ? [{ keys: ["p"], hint: "p", label: "", run: () => nav.play(u.quiz) }] : []),
+      ...globalActions("unlocks"),
+    ];
+  };
+  return { el: h("div", { class: "panes-wrap" }, legend, root), mount: () => mountPanes({ scope: "unlocks", root, legend, panes, actions }) };
+}
+
 // ---------- the screen ----------
 
 function attemptQuiz(a: AnyAttempt): Quiz | undefined {
@@ -634,6 +712,8 @@ export function panesView(tab: Tab): { el: HTMLElement; mount: () => void } {
     const actions = (): KeyAction[] => [{ keys: ["Enter"], hint: "enter", label: "Calibrate", run: () => nav.play(q) }, ...globalActions(tab)];
     return { el: h("div", { class: "panes-wrap" }, legend, root), mount: () => mountPanes({ scope: tab, root, legend, panes: [], actions }) };
   }
+
+  if (tab === "unlocks") return unlocksView(today, legend, root);
 
   if (tab === "stats") {
     const panes = statsContent(root);
@@ -778,7 +858,7 @@ export function panesView(tab: Tab): { el: HTMLElement; mount: () => void } {
 
 function globalActions(tab: Tab): KeyAction[] {
   return [
-    { keys: [], hint: "1–4", label: "Tabs", run: () => {} },
+    { keys: [], hint: "1–5", label: "Tabs", run: () => {} },
     ...TAB_KEYS.map(([k, t]) => ({ keys: [k], hint: k, label: "", run: () => { if (t !== tab) nav.home(t); } })),
     // [ and ] step through the tabs.
     { keys: ["["], hint: "[", label: "", run: () => stepTab(tab, -1) },

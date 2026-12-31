@@ -1,6 +1,6 @@
 // Page skeleton: title-bar drag strip, banner (home only), tabs, content,
 // status line.
-import { activeTheme, app, banner, dueCount, HOLE_LOCK_REASON, holeLocked } from "./app";
+import { activeTheme, app, banner, dueCount, HOLE_LOCK_REASON, holeLocked, unlocks } from "./app";
 import { bannerImage, defaultBanner, tembo } from "./banner";
 import { clear, h } from "./dom";
 import { applyEdge } from "./edge";
@@ -15,6 +15,7 @@ import { isMac } from "./platform";
 const TABS: { id: Tab; label: string }[] = [
   { id: "today", label: "Today" },
   { id: "library", label: "Library" },
+  { id: "unlocks", label: "Unlocks" },
   { id: "watering-hole", label: "Watering hole" },
   { id: "stats", label: "Stats" },
 ];
@@ -118,6 +119,7 @@ export function lastTab(): Tab {
 }
 
 function tabsNode(tab: Tab): HTMLElement {
+  const ready = unlocks().filter((u) => u.status === "ready").length;
   return h(
     "nav",
     { class: "tabs" },
@@ -129,7 +131,7 @@ function tabsNode(tab: Tab): HTMLElement {
           (e.currentTarget as HTMLButtonElement).blur();
           nav.home(t.id);
         },
-      }, t.label),
+      }, t.label, t.id === "unlocks" && ready ? h("span", { class: "tab-dot", role: "img", "aria-label": `${ready} ready` }) : null),
     ),
   );
 }

@@ -11,7 +11,12 @@ export interface Settings {
   views: Record<string, "cards" | "list">;   // prompt quizzes: last view, by quiz id
   groupBy: "status" | "topic";             // Library and Watering Hole lists
   play: { lockoutGuesses: number };        // prompt quizzes: wrong guesses that lock an item (0: never)
-  schedule: { dailyLimit: number };        // most quizzes due per day, new ones aside (0: no limit)
+  schedule: {
+    dailyLimit: number;                    // most quizzes due per day, new ones aside (0: no limit)
+    // When this copy began opening chunks by cumulative quizzes. Chunks that
+    // had appeared by then stay. Set on the first run ("" until then).
+    unlocksSince: string;
+  };
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -23,7 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   views: {},
   groupBy: "status",
   play: { lockoutGuesses: 1 },
-  schedule: { dailyLimit: 0 },
+  schedule: { dailyLimit: 0, unlocksSince: "" },
 };
 
 export async function loadSettings(): Promise<Settings> {
@@ -47,7 +52,8 @@ export async function loadSettings(): Promise<Settings> {
     };
   } catch (e) {
     console.warn("bad settings.json, using defaults", e);
-    return structuredClone(DEFAULT_SETTINGS);
+    // With unlocksSince filled in, nothing is saved over the file on its own.
+    return { ...structuredClone(DEFAULT_SETTINGS), schedule: { ...DEFAULT_SETTINGS.schedule, unlocksSince: new Date().toISOString() } };
   }
 }
 

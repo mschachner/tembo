@@ -5,8 +5,9 @@
 // is a grid of quizzes along two dimensions: chunks (which part of the
 // material: A–M, N–W; 1–20, 21–40) and levels (how hard: standard, flipped,
 // no clues). Every chunk starts at the first level; a chunk after the first
-// appears once the previous chunk has been cleared, and the next level of a
-// chunk unlocks when the previous one is proficient. Level names are free
+// appears once the series' cumulative quiz has been cracked (see
+// cumulativeQuiz), and the next level of a chunk unlocks when the previous
+// one is proficient. Level names are free
 // text; by convention a flipped level swaps prompts and answers (capital →
 // country). Order is not a level: a prompt quiz is shuffled once proficient;
 // until then its `order:` header says how its prompts are laid out.
@@ -114,7 +115,7 @@
 import { pathParts } from "../platform";
 
 export type Mode = "list" | "prompt";
-export type Kind = "normal" | "calibration";
+export type Kind = "normal" | "calibration" | "unlock";   // unlock: a cumulative quiz, never written in a file
 export type Order = "file" | "prompt" | "scrambled";
 
 export interface Prompt {
@@ -173,6 +174,7 @@ export interface Quiz {
   order: Order;          // how prompts are laid out before the quiz is proficient
   items: Item[];
   diagram?: Diagram;     // set when `layout: diagram`
+  parts?: Quiz[];        // set on a cumulative quiz: the chunks' quizzes it is made of
 }
 
 export class QuizFormatError extends Error {
@@ -306,6 +308,63 @@ export function previousLevel(series: Series, quiz: Quiz): Quiz | null {
     if (q) return q;
   }
   return null;
+}
+
+// A series' chunks at the first level, in order, leaving out retired ones.
+export function firstLevel(series: Series): Quiz[] {
+  return series.chunks.map((c) => series.quizzes.find((q) => q.chunk === c && q.level === series.levels[0]))
+    .filter((q): q is Quiz => !!q && !q.retired);
+}
+
+// Can these quizzes be put together? Not diagrams, nor different modes.
+export function combinable(parts: Quiz[]): boolean {
+  return parts.length > 0 && parts.every((q) => !q.diagram && q.kind === "normal" && q.mode === parts[0].mode);
+}
+
+// Does the series open its chunks by cumulative quizzes? It needs several
+// chunks, and ones that can be put together.
+export function gated(series: Series): boolean {
+  const chunks = firstLevel(series);
+  return chunks.length > 1 && combinable(chunks);
+}
+
+// One quiz of everything in the given chunks' quizzes, however long. It is
+// made here, from their files; passing it takes every item. Its folder name
+// starts with `_`, which no quiz's can.
+export function cumulativeQuiz(series: Series, parts: Quiz[]): Quiz {
+  const first = parts[0];
+  const columns = [...new Set(parts.flatMap((q) => q.columns))];
+  const items: Item[] = [];
+  for (const q of parts) {
+    for (const it of q.items) {
+      // In list mode an answer in two chunks is asked for once.
+      const same = first.mode === "list" ? items.find((x) => x.canonical === it.canonical) : undefined;
+      if (same) {
+        same.aliases = [...new Set([...same.aliases, ...it.aliases])];
+        continue;
+      }
+      const item: Item = { ...it, aliases: [...it.aliases], data: columns.map((c) => it.data[q.columns.indexOf(c)] ?? "") };
+      // Images are looked up from the series' folder instead of the chunk's.
+      if (it.prompt?.image) {
+        item.prompt = { ...it.prompt, image: `${folderName(q.dir, q.path)}/${it.prompt.image}`, imageHeight: it.prompt.imageHeight ?? q.imageHeight };
+      }
+      items.push(item);
+    }
+  }
+  return {
+    ...first,
+    path: `${series.dir}/_unlock/quiz.txt`,
+    dir: series.dir,
+    id: `${series.id}/_unlock`,
+    chunk: "",
+    title: `${series.title}, cumulative`,
+    note: parts.every((q) => q.note === first.note) ? first.note : "",
+    kind: "unlock",
+    passPercent: 100,
+    columns,
+    items,
+    parts,
+  };
 }
 
 // The quiz a chunk waits on before it first appears: the first-level quiz

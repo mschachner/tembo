@@ -17,9 +17,13 @@ carries the title, the `tags:` (the first tag is the topic the Library and
 Watering Hole can group by, with `t`), the `levels:` in order and, when
 there are several, the `chunks:` in order; each `quiz.txt` names its
 `chunk:` and `level:`. Importing a series puts its first chunk into rotation at
-the first level; each later chunk appears once the chunk before it has been
-cleared, and the next level of a chunk unlocks when the previous one is
-proficient. Settings → Schedule caps how many quizzes are due per
+the first level; the next level of a chunk unlocks when the previous one is
+proficient. The next chunk appears by way of the Unlocks tab: once every chunk
+so far has been cleared at the first level, the tab offers a cumulative
+quiz of all of them (made from their files, never written by hand), with one
+attempt a day; getting every item right once opens the next chunk. Its
+attempts are in the log with `kind: "unlock"` and count in no statistics
+(`src/unlocks.ts`). Settings → Schedule caps how many quizzes are due per
 day; the ones over the cap move to later days, in an order that never leaves
 one waiting for good (`planDays` in `src/schedule.ts`). Folders starting with
 `_` are ignored; `_backlog.md` is the daily

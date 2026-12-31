@@ -31,6 +31,12 @@ export function isCalibration(a: AnyAttempt): boolean {
   return a.version === 2 && a.kind === "calibration";
 }
 
+// An attempt at a series' cumulative quiz (the Unlocks tab). These are kept
+// apart from the other attempts: they count toward no statistics.
+export function isUnlock(a: AnyAttempt): a is Attempt {
+  return a.version === 2 && a.kind === "unlock";
+}
+
 export function legacyId(path: string): string {
   const tail = path.split("quizzes/").pop() ?? path;
   return tail.replace(/\/quiz\.txt$/, "").replace(/\.txt$/, "");
