@@ -167,3 +167,4 @@ chat.
 - [x] Capitals of Canadian provinces and territories (prompt) — own pick, backlog empty — added 2026-12-28 as capitals-of-canadian-provinces
 - [x] Capitals of Australian states and territories (prompt) — own pick, backlog empty — added 2026-12-29 as capitals-of-australian-states
 - [x] Mohs scale of mineral hardness (prompt: "7" → Quartz) — own pick, backlog empty — added 2026-12-30 as mohs-scale
+- [x] Beatles UK studio albums in order (prompt: "7th" → Revolver) — own pick, backlog empty — added 2026-12-31 as beatles-studio-albums

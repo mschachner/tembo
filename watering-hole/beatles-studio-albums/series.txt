@@ -1,0 +1,9 @@
+title: Beatles UK studio albums in order
+tags: music, the beatles
+levels: standard, no clues
+---
+A Hard Day's Night => A Hard Day's Night (album)
+Revolver => Revolver (Beatles album)
+The Beatles => The Beatles (album)
+Yellow Submarine => Yellow Submarine (album)
+Let It Be => Let It Be (album)

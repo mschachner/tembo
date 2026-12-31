@@ -1,0 +1,19 @@
+level: no clues
+mode: prompt
+pass: 100
+prompt-label: Order
+answer-label: Album
+wiki-answer: {answer}
+---
+1st :: Please Please Me
+2nd :: With the Beatles
+3rd :: A Hard Day's Night | Hard Day's Night
+4th :: Beatles for Sale
+5th :: Help!
+6th :: Rubber Soul
+7th :: Revolver
+8th :: Sgt. Pepper's Lonely Hearts Club Band | Sgt. Pepper | Sgt. Pepper's | Sergeant Pepper's Lonely Hearts Club Band | Sergeant Pepper
+9th :: The Beatles | The White Album | White Album | Beatles
+10th :: Yellow Submarine
+11th :: Abbey Road
+12th :: Let It Be

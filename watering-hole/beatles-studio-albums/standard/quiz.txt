@@ -1,0 +1,19 @@
+mode: prompt
+pass: 100
+columns: Released
+prompt-label: Order
+answer-label: Album
+wiki-answer: {answer}
+---
+1st :: Please Please Me ;; 22 March 1963
+2nd :: With the Beatles ;; 22 November 1963
+3rd :: A Hard Day's Night | Hard Day's Night ;; 10 July 1964
+4th :: Beatles for Sale ;; 4 December 1964
+5th :: Help! ;; 6 August 1965
+6th :: Rubber Soul ;; 3 December 1965
+7th :: Revolver ;; 5 August 1966
+8th :: Sgt. Pepper's Lonely Hearts Club Band | Sgt. Pepper | Sgt. Pepper's | Sergeant Pepper's Lonely Hearts Club Band | Sergeant Pepper ;; 26 May 1967
+9th :: The Beatles | The White Album | White Album | Beatles ;; 22 November 1968
+10th :: Yellow Submarine ;; 17 January 1969
+11th :: Abbey Road ;; 26 September 1969
+12th :: Let It Be ;; 8 May 1970
