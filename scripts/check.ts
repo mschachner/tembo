@@ -40,7 +40,9 @@ function checkQuiz(where: string, quiz: Quiz, dir: string): void {
       const n = normalize(form);
       if (n === "") report(where, `item ${i + 1}: empty answer after normalization ("${form}")`);
       const prev = seen.get(n);
-      if (prev !== undefined && prev !== item.canonical) {
+      // Two chunks may take the same short form ("Johnson"); in their combined
+      // prompt quiz each still takes it on its own prompt.
+      if (prev !== undefined && prev !== item.canonical && !(quiz.parts && quiz.mode === "prompt")) {
         report(where, `item ${i + 1}: "${form}" collides with "${prev}"`);
       }
       seen.set(n, item.canonical);
@@ -145,6 +147,8 @@ for (const name of folders(root)) {
     report(name, (e as Error).message.replace(`${root}/`, ""));
     continue;
   }
+  // The combined quizzes Tembo makes: two chunks can clash though each is fine.
+  for (const q of series.quizzes) if (q.parts) checkQuiz(`${name}, ${q.chunk}, ${q.level}`, q, dir);
   // An article line whose text is no prompt or answer of the series links
   // nothing; most likely a misspelling.
   const texts = new Set(quizzes.flatMap((q) => q.items.flatMap((it) => [it.canonical, it.prompt?.text ?? ""])));

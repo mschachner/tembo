@@ -30,6 +30,9 @@ chat.
   the chunks out itself (a chunk appears once the chunk before it has been
   cleared), so the queue doesn't need to. Delete any later queue lines that
   are chunks of the series just built.
+- Never build a quiz of all the chunks together: Tembo makes one itself, at
+  each level where every chunk has a quiz, and brings it in once all the
+  chunks are proficient. Its id is `<series>/_all-<level>` in the attempt log.
 - Every series gets a `tags:` header in series.txt; the first tag is its
   topic and is used for grouping in the app. Reuse existing topics where one
   fits (geography, history, literature, science, mathematics, music, language,

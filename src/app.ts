@@ -5,7 +5,7 @@ import { appendAttempt, deleteAttempt } from "./backend";
 import { DEFAULT_CPS, gradeOf, setInstantSeconds, typingSpeed } from "./grade";
 import { belongsTo, isCalibration, parseLog, type AnyAttempt } from "./log";
 import { assembleSeries, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
-import { isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
+import { everProficient, isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { configureSound } from "./sound";
 import { applyTheme, FALLBACK_THEME, parseTheme, type Theme } from "./theme";
@@ -194,9 +194,18 @@ function waitingOnChunk(quiz: Quiz): boolean {
   return !attemptsOf(prev).some((a) => a.cleared);
 }
 
+// The chunks a combined quiz still waits on: the ones that have never been
+// proficient at its level. Once in, it stays in when a chunk is failed later;
+// a chunk added to the series takes it out until that one is proficient too.
+function waitingOnParts(quiz: Quiz): Quiz[] {
+  return (quiz.parts ?? []).filter((q) => !everProficient(attemptsOf(q), (a) => gradeOf(a, app.cps)));
+}
+
 // A quiz is locked while its chunk waits on the previous chunk, and beyond
-// the first level until the previous level of its chunk is proficient.
+// the first level until the previous level of its chunk is proficient. A
+// combined quiz is locked until every chunk has been proficient.
 export function locked(quiz: Quiz): boolean {
+  if (quiz.parts) return waitingOnParts(quiz).length > 0;
   if (waitingOnChunk(quiz)) return true;
   const prev = previousOf(quiz);
   return !!prev && ownState(prev).status !== "proficient";
@@ -204,6 +213,11 @@ export function locked(quiz: Quiz): boolean {
 
 // Why a quiz is locked, for display.
 export function lockReason(quiz: Quiz): string {
+  if (quiz.parts) {
+    const names = waitingOnParts(quiz).map((q) => q.chunk);
+    const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+    return `appears when ${listed} ${names.length > 1 ? "are" : "is"} proficient`;
+  }
   if (waitingOnChunk(quiz)) return `appears when ${previousChunkOf(quiz)?.title} is cleared`;
   return `unlocks when ${previousOf(quiz)?.title} is proficient`;
 }

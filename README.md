@@ -19,7 +19,10 @@ there are several, the `chunks:` in order; each `quiz.txt` names its
 `chunk:` and `level:`. Importing a series puts its first chunk into rotation at
 the first level; each later chunk appears once the chunk before it has been
 cleared, and the next level of a chunk unlocks when the previous one is
-proficient. Settings → Schedule caps how many quizzes are due per
+proficient. Once every chunk has been proficient at a level, a quiz of all
+the chunks together appears at that level; Tembo makes it from the chunks'
+files (`combineLevel` in `src/quiz/format.ts`), so it is never written by
+hand. Settings → Schedule caps how many quizzes are due per
 day; the ones over the cap move to later days, in an order that never leaves
 one waiting for good (`planDays` in `src/schedule.ts`). Folders starting with
 `_` are ignored; `_backlog.md` is the daily

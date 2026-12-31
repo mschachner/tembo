@@ -75,6 +75,12 @@ export function replay(attempts: AnyAttempt[], gradeOf: (a: AnyAttempt) => numbe
   return attempts.reduce((s, a) => step(s, a, gradeOf(a)), NEW_STATE);
 }
 
+// Was the quiz proficient after any of its attempts, even if not now?
+export function everProficient(attempts: AnyAttempt[], gradeOf: (a: AnyAttempt) => number): boolean {
+  let state = NEW_STATE;
+  return attempts.some((a) => (state = step(state, a, gradeOf(a))).status === "proficient");
+}
+
 export function isDue(state: QuizState, today: string): boolean {
   return state.dueDate === null || state.dueDate <= today;
 }

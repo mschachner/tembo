@@ -13,7 +13,7 @@ import { gradeOf } from "../grade";
 import { isCalibration, type AnyAttempt } from "../log";
 import { nav, type Tab } from "../nav";
 import { focusPane, mountPanes, paneEl, setPanes, tablePane, type KeyAction, type Pane, type Row } from "../panes";
-import { topicOf, type Item, type Quiz, type Series } from "../quiz/format";
+import { gridRows, topicOf, type Item, type Quiz, type Series } from "../quiz/format";
 import { localDate, type QuizState } from "../schedule";
 import { openSettingsWindow } from "../bus";
 import { itemStats, median, trouble, type ItemStats } from "../stats";
@@ -121,7 +121,8 @@ function byStatusGroups(series: Series[], today: string): ListGroup[] {
 const statusWord = (q: Quiz, today: string): string =>
   locked(q) ? "locked" : !inLibrary(q) ? "" : q.retired ? "retired" : stateOf(q).status === "new" ? "new" : stateOf(q).status === "proficient" ? "proficient" : dueLabel(stateOf(q), today) || "learning";
 
-// The chunk × level grid: one row per chunk, one column per level, each
+// The chunk × level grid: one row per chunk (and one for all of them
+// combined), one column per level, each
 // cell saying where that quiz stands. Chunk labels and the level header are
 // left out when there is only one.
 function seriesGrid(s: Series, today: string): HTMLElement {
@@ -137,7 +138,7 @@ function seriesGrid(s: Series, today: string): HTMLElement {
   const header = s.levels.length > 1
     ? h("div", { class: "grid-row head" }, labels ? h("span", { class: "grid-cell corner" }) : null, ...s.levels.map((l) => h("span", { class: "grid-cell" }, l)))
     : null;
-  const rows = s.chunks.map((c) => h("div", { class: "grid-row" },
+  const rows = gridRows(s).map((c) => h("div", { class: "grid-row" },
     labels ? h("span", { class: "grid-cell chunk" }, c) : null,
     ...s.levels.map((l) => {
       const q = s.quizzes.find((x) => x.chunk === c && x.level === l);
@@ -179,7 +180,7 @@ export function seriesPanes(s: Series, back: () => void, today: string): { head:
     tileRow);
 
   const chunkCol = s.chunks.length > 1, levelCol = s.levels.length > 1;
-  const quizzes = s.quizzes.slice().sort((a, b) => s.chunks.indexOf(a.chunk) - s.chunks.indexOf(b.chunk) || s.levels.indexOf(a.level) - s.levels.indexOf(b.level));
+  const quizzes = s.quizzes.slice().sort((a, b) => gridRows(s).indexOf(a.chunk) - gridRows(s).indexOf(b.chunk) || s.levels.indexOf(a.level) - s.levels.indexOf(b.level));
   const table = tablePane<Quiz>({
     id: "quizzes", title: "Quizzes", entries: quizzes, key: (q) => q.id,
     cols: [chunkCol ? "minmax(0, 1fr)" : null, levelCol ? "minmax(0, 1fr)" : null, "8ch", "11ch", "6ch", "8ch"].filter(Boolean).join(" "),
