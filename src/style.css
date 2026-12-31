@@ -80,6 +80,7 @@ html[data-os="other"] { --titlebar: 0px; }
 }
 .tab:hover { color: var(--fg); background: var(--bg-3); }
 .tab.active { color: var(--fixed-fg); background: var(--bg-3); }
+.tab-dot { display: inline-block; width: 0.45em; height: 0.45em; margin-left: 0.4em; border-radius: 50%; background: var(--accent); vertical-align: 0.35em; }
 
 
 /* pill: one plate around the group */

@@ -1,4 +1,4 @@
-import { app, attemptsOf, persistSettings, recordAttempt, stateOf } from "../app";
+import { app, attemptsOf, persistSettings, recordAttempt, stateOf, unlocks } from "../app";
 import { tembo } from "../banner";
 import { celebrate } from "../celebrate";
 import { makeAttempt, type Attempt, type ItemTiming } from "../attempt";
@@ -40,7 +40,7 @@ interface Session {
 // Prompt quizzes lock an item after the configured number of wrong
 // guesses. The calibration quiz never does: it measures typing.
 function lockoutOf(quiz: Quiz): number {
-  if (quiz.mode !== "prompt" || quiz.kind !== "normal") return 0;
+  if (quiz.mode !== "prompt" || quiz.kind === "calibration") return 0;
   return Math.max(0, Math.round(app.settings.play?.lockoutGuesses ?? 1));
 }
 
@@ -78,7 +78,7 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
 
   // Leave without recording anything: the attempt never happened.
   function cancel(): void {
-    if (session.finished) return;
+    if (session.finished || !canCancel(session)) return;
     session.finished = true;
     window.clearInterval(session.timer);
     nav.home();
@@ -88,8 +88,9 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
 
 // Records the find and says whether it was the first time ever for this item.
 function markFound(session: Session, idx: number, typed: string): boolean {
-  const first = !session.everFound.has(session.quiz.items[idx].canonical);
+  const first = session.quiz.kind !== "unlock" && !session.everFound.has(session.quiz.items[idx].canonical);
   session.foundOrder.push(idx);
+  session.cancelButton.hidden = !canCancel(session);
   session.timing[idx].acceptedMs = session.elapsedMs();
   session.timing[idx].typedChars = typed.length;
   session.score.textContent = `${session.foundOrder.length} / ${session.quiz.items.length}`;
@@ -124,6 +125,7 @@ function focusBox(el: HTMLElement | null | undefined): void {
 
 function reject(session: Session, input: AnswerBox, idx?: number): void {
   session.rejected++;
+  session.cancelButton.hidden = !canCancel(session);
   if (idx !== undefined) {
     session.timing[idx].wrong++;
     (session.timing[idx].guesses ??= []).push(input.value.trim());
@@ -159,9 +161,19 @@ function canGiveUp(quiz: Quiz): boolean {
   return quiz.kind !== "calibration";
 }
 
+// A cumulative quiz gets one attempt a day, so it can be cancelled only
+// until the first answer goes in, right or wrong.
+function canCancel(session: Session): boolean {
+  return session.quiz.kind !== "unlock" || session.foundOrder.length + session.rejected === 0;
+}
+
 // Which attempt this is, shown under the title until the quiz is first
 // cleared ("attempt 23"). Only normal quizzes have clears to chase.
 function attemptLine(quiz: Quiz): HTMLElement | null {
+  if (quiz.kind === "unlock") {
+    const u = unlocks().find((x) => x.quiz.id === quiz.id);
+    return u ? h("p", { class: "play-attempt muted" }, `attempt ${u.attempts + 1}`) : null;
+  }
   if (quiz.kind !== "normal") return null;
   const prior = attemptsOf(quiz);
   if (prior.some((a) => a.cleared)) return null;
@@ -536,11 +548,18 @@ function playPrompt(quiz: Quiz): void {
   focusBox(inputs.get(order[0]));
 }
 
+// The chunk a cracked cumulative quiz opened: the first one after its own.
+function openedBy(quiz: Quiz): Quiz | null {
+  const u = unlocks().find((x) => x.quiz.id === quiz.id);
+  const had = new Set(quiz.parts?.map((q) => q.id));
+  return u?.quiz.parts?.find((q) => !had.has(q.id)) ?? null;
+}
+
 export function showResults(quiz: Quiz, attempt: Attempt, order: number[]): void {
   // Earlier attempts of this quiz: for first-ever finds and a first clear.
   const prior = attemptsOf(quiz).filter((a) => a.endedAt < attempt.endedAt);
   const before = new Set(prior.flatMap((a) => a.found));
-  const firstFinds = new Set(attempt.found.filter((ans) => !before.has(ans)));
+  const firstFinds = new Set(quiz.kind === "unlock" ? [] : attempt.found.filter((ans) => !before.has(ans)));
   const firstClear = attempt.cleared && quiz.kind === "normal" && !prior.some((a) => a.cleared);
   const tag = (idx: number) => attempt.items[idx].found
     ? h("span", { class: "muted seconds mono" }, bucketOf(attempt, idx, app.cps), firstFinds.has(attempt.items[idx].answer) ? firstMark() : null)
@@ -599,21 +618,32 @@ export function showResults(quiz: Quiz, attempt: Attempt, order: number[]): void
     status.push(h("span", { class: "muted mono" }, `grade ${gradeOf(attempt, app.cps).toFixed(2)}`));
     status.push(h("span", { class: "muted" }, `next ${dueLabel(state)}`));
   }
+  // What a cumulative quiz just did: the chunk it opened, or when to try again.
+  const cracked = quiz.kind === "unlock" && attempt.cleared;
+  if (quiz.kind === "unlock") {
+    const opened = cracked ? openedBy(quiz) : null;
+    status.push(cracked
+      ? h("span", { class: "cleared stamp first-clear" }, tembo(18), "Cracked")
+      : h("span", { class: "muted" }, "not cracked"));
+    if (opened) status.push(h("span", { class: "cleared" }, `${opened.chunk} unlocked`));
+    if (!cracked) status.push(h("span", { class: "muted" }, "next attempt tomorrow"));
+  }
   if (toggle) status.push(toggle);
 
   const actions = [
     { keys: ["Enter", "Escape"], hint: "enter", label: "Home", run: () => nav.home() },
     ...(quiz.kind === "calibration" ? [{ keys: ["a"], hint: "a", label: "Again", run: () => showPlay(quiz) }] : []),
-    { keys: ["d"], hint: "d", label: "Details", run: () => nav.attempt(quiz, attempt, () => showResults(quiz, attempt, order)) },
-    { keys: ["q"], hint: "q", label: "Quiz", run: () => nav.quiz(quiz) },
+    // A cumulative quiz keeps no history, so it has no pages of its own.
+    ...(quiz.kind === "unlock" ? [] : [{ keys: ["d"], hint: "d", label: "Details", run: () => nav.attempt(quiz, attempt, () => showResults(quiz, attempt, order)) },
+    { keys: ["q"], hint: "q", label: "Quiz", run: () => nav.quiz(quiz) }]),
     ...(toggle ? [{ keys: ["v"], hint: "v", label: "", run: () => flip(toggle) }] : []),
   ];
 
-  if (firstClear) { sounds.firstClear(); celebrate(); }
+  if (firstClear || cracked) { sounds.firstClear(); celebrate(); }
   renderScreen(
     h(
       "div",
-      { class: firstClear ? "first-clear-page" : "" },
+      { class: firstClear || cracked ? "first-clear-page" : "" },
       h("header", {}, h("h1", {}, quiz.title), h("div", { class: "status" }, ...status)),
       current,
       h("div", { class: "actions keys" }, ...actions.filter((a) => a.label).map((a) =>

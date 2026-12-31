@@ -5,11 +5,9 @@
 // is a grid of quizzes along two dimensions: chunks (which part of the
 // material: A–M, N–W; 1–20, 21–40) and levels (how hard: standard, flipped,
 // no clues). Every chunk starts at the first level; a chunk after the first
-// appears once the previous chunk has been cleared, and the next level of a
-// chunk unlocks when the previous one is proficient. A series of several
-// chunks also gets one quiz per level over all of them, which Tembo makes
-// itself (see combineLevel) and which appears once every chunk has been
-// proficient at that level; it has no file. Level names are free
+// appears once the series' cumulative quiz has been cracked (see
+// cumulativeQuiz), and the next level of a chunk unlocks when the previous
+// one is proficient. Level names are free
 // text; by convention a flipped level swaps prompts and answers (capital →
 // country). Order is not a level: a prompt quiz is shuffled once proficient;
 // until then its `order:` header says how its prompts are laid out.
@@ -117,7 +115,7 @@
 import { pathParts } from "../platform";
 
 export type Mode = "list" | "prompt";
-export type Kind = "normal" | "calibration";
+export type Kind = "normal" | "calibration" | "unlock";   // unlock: a cumulative quiz, never written in a file
 export type Order = "file" | "prompt" | "scrambled";
 
 export interface Prompt {
@@ -176,11 +174,8 @@ export interface Quiz {
   order: Order;          // how prompts are laid out before the quiz is proficient
   items: Item[];
   diagram?: Diagram;     // set when `layout: diagram`
-  parts?: Quiz[];        // set on a combined quiz: the chunks' quizzes it is made of
+  parts?: Quiz[];        // set on a cumulative quiz: the chunks' quizzes it is made of
 }
-
-// The `chunk` of a combined quiz.
-export const ALL_CHUNKS = "all";
 
 export class QuizFormatError extends Error {
   constructor(public line: number, message: string) {
@@ -270,8 +265,7 @@ export function defaultTitle(series: Series, quiz: Pick<Quiz, "chunk" | "level">
 
 // Puts a series together from its file and its quizzes: settles the chunk
 // order, checks each quiz has a place in the grid and no two share one,
-// fills in missing titles, and adds the combined quizzes. The quizzes stay
-// in the order given, the combined ones after them.
+// and fills in missing titles. The quizzes stay in the order given.
 export function assembleSeries(meta: SeriesMeta, quizzes: Quiz[]): Series {
   let chunks: string[];
   if (meta.chunks) {
@@ -289,7 +283,7 @@ export function assembleSeries(meta: SeriesMeta, quizzes: Quiz[]): Series {
     }
     if (chunks.length === 0) chunks = [""];
   }
-  const series: Series = { ...meta, chunks, quizzes: [...quizzes] };
+  const series: Series = { ...meta, chunks, quizzes };
   const seen = new Map<string, Quiz>();
   for (const q of quizzes) {
     const key = `${q.chunk}\u0000${q.level}`;
@@ -303,31 +297,42 @@ export function assembleSeries(meta: SeriesMeta, quizzes: Quiz[]): Series {
       throw new Error(`${meta.path}: chunk "${chunk || "(the only one)"}" has no quiz at the first level (${series.levels[0]})`);
     }
   }
-  for (const level of series.levels) {
-    const all = combineLevel(series, level);
-    if (all) series.quizzes.push(all);
-  }
   return series;
 }
 
-// The rows of a series' grid: its chunks, then the combined quizzes if any.
-export function gridRows(series: Series): string[] {
-  return series.quizzes.some((q) => q.parts) ? [...series.chunks, ALL_CHUNKS] : series.chunks;
+// The quiz the given one builds on: the previous level of its chunk that
+// has a quiz, or null at the first level.
+export function previousLevel(series: Series, quiz: Quiz): Quiz | null {
+  for (let k = series.levels.indexOf(quiz.level) - 1; k >= 0; k--) {
+    const q = series.quizzes.find((x) => x.chunk === quiz.chunk && x.level === series.levels[k]);
+    if (q) return q;
+  }
+  return null;
 }
 
-// One quiz over all the chunks at a level, or null when there is nothing to
-// combine: fewer than two chunks, a chunk with no quiz at this level yet, or
-// quizzes that don't go together (diagrams, different modes). Retired chunks
-// are left out. Its folder name starts with `_`, which no quiz's can.
-export function combineLevel(series: Series, level: string): Quiz | null {
-  if (series.chunks.includes(ALL_CHUNKS)) return null;
-  const cells = series.chunks.map((c) => series.quizzes.find((q) => q.chunk === c && q.level === level && !q.parts));
-  if (cells.some((q) => !q)) return null;
-  const parts = (cells as Quiz[]).filter((q) => series.retired || !q.retired);
-  if (parts.length < 2) return null;
-  const first = parts[0];
-  if (parts.some((q) => q.diagram || q.kind !== "normal" || q.mode !== first.mode)) return null;
+// A series' chunks at the first level, in order, leaving out retired ones.
+export function firstLevel(series: Series): Quiz[] {
+  return series.chunks.map((c) => series.quizzes.find((q) => q.chunk === c && q.level === series.levels[0]))
+    .filter((q): q is Quiz => !!q && !q.retired);
+}
 
+// Can these quizzes be put together? Not diagrams, nor different modes.
+export function combinable(parts: Quiz[]): boolean {
+  return parts.length > 0 && parts.every((q) => !q.diagram && q.kind === "normal" && q.mode === parts[0].mode);
+}
+
+// Does the series open its chunks by cumulative quizzes? It needs several
+// chunks, and ones that can be put together.
+export function gated(series: Series): boolean {
+  const chunks = firstLevel(series);
+  return chunks.length > 1 && combinable(chunks);
+}
+
+// One quiz of everything in the given chunks' quizzes, however long. It is
+// made here, from their files; passing it takes every item. Its folder name
+// starts with `_`, which no quiz's can.
+export function cumulativeQuiz(series: Series, parts: Quiz[]): Quiz {
+  const first = parts[0];
   const columns = [...new Set(parts.flatMap((q) => q.columns))];
   const items: Item[] = [];
   for (const q of parts) {
@@ -346,36 +351,20 @@ export function combineLevel(series: Series, level: string): Quiz | null {
       items.push(item);
     }
   }
-  // Named as the chunks are, when their titles differ only by the chunk.
-  const titles = new Set(parts.map((q) => q.title.replace(q.chunk, ALL_CHUNKS)));
-  const dir = `_all-${level.replace(/\s+/g, "-")}`;
   return {
     ...first,
-    path: `${series.dir}/${dir}/quiz.txt`,
+    path: `${series.dir}/_unlock/quiz.txt`,
     dir: series.dir,
-    id: `${series.id}/${dir}`,
-    chunk: ALL_CHUNKS,
-    title: titles.size === 1 ? [...titles][0] : defaultTitle(series, { chunk: ALL_CHUNKS, level }),
+    id: `${series.id}/_unlock`,
+    chunk: "",
+    title: `${series.title}, cumulative`,
     note: parts.every((q) => q.note === first.note) ? first.note : "",
-    passPercent: Math.max(...parts.map((q) => q.passPercent)),
+    kind: "unlock",
+    passPercent: 100,
     columns,
-    // Chunks laid out in different ways are scrambled, which gives nothing away.
-    order: parts.every((q) => q.order === first.order) ? first.order : "scrambled",
     items,
     parts,
   };
-}
-
-// The quiz the given one builds on: the previous level of its chunk that
-// has a quiz, or null at the first level. A combined quiz builds on its
-// parts instead, so it has none.
-export function previousLevel(series: Series, quiz: Quiz): Quiz | null {
-  if (quiz.parts) return null;
-  for (let k = series.levels.indexOf(quiz.level) - 1; k >= 0; k--) {
-    const q = series.quizzes.find((x) => x.chunk === quiz.chunk && x.level === series.levels[k]);
-    if (q) return q;
-  }
-  return null;
 }
 
 // The quiz a chunk waits on before it first appears: the first-level quiz

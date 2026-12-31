@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_CHUNKS, assembleSeries, defaultTitle, gridRows, parseQuiz, parseSeries, previousChunk, previousLevel, QuizFormatError, topicOf, type Quiz } from "./format";
+import { assembleSeries, defaultTitle, parseQuiz, parseSeries, previousChunk, previousLevel, QuizFormatError, topicOf, type Quiz } from "./format";
 
 describe("Wikipedia links", () => {
   it("links each side through its header, filling in the item's text", () => {
@@ -294,53 +294,5 @@ describe("series", () => {
     const q = cell("flipped", "level: flipped\ntitle: Roman gods and their Greek names\nmode: prompt", m);
     expect(q.title).toBe("Roman gods and their Greek names");
     expect(q.retired).toBe(true);
-  });
-});
-
-describe("combined quizzes", () => {
-  const meta = parseSeries("title: Flags\nlevels: standard, list\nchunks: A–L, M–Z\n", "/h/flags/series.txt", "/h/flags");
-  const cell = (folder: string, header: string, body: string, m = meta): Quiz => parseQuiz(`${header}\n---\n${body}\n`, `/h/flags/${folder}/quiz.txt`, `/h/flags/${folder}`, m);
-  const al = (extra = "") => cell("a-l", `chunk: A–L\nmode: prompt\norder: scrambled\n${extra}`, "![France](fr.svg) :: France\n![Italy](img/it.svg){height=50} :: Italy | Italia");
-  const mz = (extra = "") => cell("m-z", `chunk: M–Z\nmode: prompt\norder: scrambled\nimage-height: 90\n${extra}`, "![Peru](pe.svg) :: Peru");
-  const combined = (quizzes: Quiz[], m = meta) => assembleSeries(m, quizzes).quizzes.filter((q) => q.parts);
-
-  it("makes one quiz of all the chunks, at each level they all have", () => {
-    const parts = [al(), mz()];
-    const s = assembleSeries(meta, [...parts, cell("a-l-list", "chunk: A–L\nlevel: list", "France")]);
-    const all = s.quizzes.filter((q) => q.parts);
-    expect(all.length).toBe(1);   // M–Z has no list quiz yet
-    expect(all[0]).toMatchObject({ id: "flags/_all-standard", title: "Flags, all", chunk: ALL_CHUNKS, level: "standard", mode: "prompt", order: "scrambled", dir: "/h/flags" });
-    expect(all[0].parts).toEqual(parts);
-    expect(all[0].items.map((i) => i.canonical)).toEqual(["France", "Italy", "Peru"]);
-    expect(all[0].items.map((i) => [i.prompt?.image, i.prompt?.imageHeight])).toEqual([["a-l/fr.svg", 72], ["a-l/img/it.svg", 50], ["m-z/pe.svg", 90]]);
-    expect(parts[0].items[0].prompt?.image).toBe("fr.svg");
-    expect(previousLevel(s, all[0])).toBeNull();
-    expect(previousChunk(s, all[0])).toBeNull();
-    expect(s.chunks).toEqual(["A–L", "M–Z"]);
-    expect(gridRows(s)).toEqual(["A–L", "M–Z", "all"]);
-  });
-
-  it("lines up data columns and asks a list answer in two chunks once", () => {
-    const [all] = combined([
-      cell("a-l", "chunk: A–L\ncolumns: Year, Party", "Adams | John Adams ;; 1797 ;; F\nJackson ;; 1829 ;; D"),
-      cell("m-z", "chunk: M–Z\ncolumns: Party", "Adams | JQA ;; NR\nPolk ;; D"),
-    ]);
-    expect(all.columns).toEqual(["Year", "Party"]);
-    expect(all.items.map((i) => [i.canonical, i.aliases, i.data])).toEqual([
-      ["Adams", ["John Adams", "JQA"], ["1797", "F"]], ["Jackson", [], ["1829", "D"]], ["Polk", [], ["", "D"]],
-    ]);
-  });
-
-  it("is named as its chunks are", () => {
-    const [all] = combined([al("title: Countries, A–L"), mz("title: Countries, M–Z")]);
-    expect(all.title).toBe("Countries, all");
-    expect(combined([al("title: Countries, A–L"), mz()])[0].title).toBe("Flags, all");
-  });
-
-  it("makes none without two live chunks that go together", () => {
-    expect(combined([al(), mz("retired: true")])).toEqual([]);
-    expect(combined([al(), cell("m-z", "chunk: M–Z\nmode: list", "Peru")])).toEqual([]);
-    const one = parseSeries("title: Flags\n", "/h/flags/series.txt", "/h/flags");
-    expect(combined([cell("standard", "mode: list", "Peru", one)], one)).toEqual([]);
   });
 });

@@ -3,14 +3,15 @@ import { folders, listSeries, listThemes, readAsset, readAttempts, readBanner, r
 import type { Attempt } from "./attempt";
 import { appendAttempt, deleteAttempt } from "./backend";
 import { DEFAULT_CPS, gradeOf, setInstantSeconds, typingSpeed } from "./grade";
-import { belongsTo, isCalibration, parseLog, type AnyAttempt } from "./log";
-import { assembleSeries, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
+import { belongsTo, isCalibration, isUnlock, parseLog, type AnyAttempt } from "./log";
+import { assembleSeries, gated, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
 import { everProficient, isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { configureSound } from "./sound";
 import { applyTheme, FALLBACK_THEME, parseTheme, type Theme } from "./theme";
 import { publish, setWindowBackground } from "./bus";
 import { applyMotion } from "./motion";
+import { chunkOpen, unlockOf, type Unlock, type UnlockHistory } from "./unlocks";
 
 export interface Entry {
   quiz: Quiz;
@@ -20,6 +21,7 @@ export interface Entry {
 export const app = {
   folders: { data: "", hole: "" } as Folders,
   attempts: [] as AnyAttempt[],
+  unlocks: [] as Attempt[],   // attempts at cumulative quizzes, which count nowhere else
   cps: DEFAULT_CPS,
   settings: null as unknown as Settings,
   presets: new Map<string, Theme>(),
@@ -33,6 +35,10 @@ export const app = {
 export async function loadAll(): Promise<void> {
   app.folders = await folders();
   app.settings = await loadSettings();
+  if (!app.settings.schedule.unlocksSince) {
+    app.settings.schedule.unlocksSince = new Date().toISOString();
+    saveSettings(app.settings);
+  }
   await loadThemes();
   applyActiveTheme();
   configureSound(app.settings.sound.enabled, app.settings.sound.volume);
@@ -43,7 +49,9 @@ export async function loadAll(): Promise<void> {
 }
 
 export async function reloadHistory(): Promise<void> {
-  app.attempts = parseLog(await readAttempts());
+  const log = parseLog(await readAttempts());
+  app.attempts = log.filter((a) => !isUnlock(a));
+  app.unlocks = log.filter(isUnlock);
   app.cps = typingSpeed(app.attempts) ?? DEFAULT_CPS;
 }
 
@@ -155,7 +163,7 @@ let planCache: { deps: unknown[]; plan: Map<string, string> } | null = null;
 function dailyPlan(today: string): Map<string, string> {
   const limit = Math.max(0, Math.round(app.settings.schedule.dailyLimit));
   if (!limit) return new Map();
-  const deps = [today, limit, app.attempts, app.attempts.length, app.quizzes, app.library, app.cps, app.settings.grading.instantSeconds];
+  const deps = [today, limit, app.attempts, app.attempts.length, app.unlocks, app.unlocks.length, app.quizzes, app.library, app.cps, app.settings.grading.instantSeconds];
   if (planCache && deps.every((d, i) => d === planCache!.deps[i])) return planCache.plan;
   const quizzes = app.quizzes.filter((q) => q.kind === "normal" && !q.retired && inLibrary(q));
   const reviewedToday = quizzes.filter((q) => {
@@ -184,28 +192,32 @@ export function previousChunkOf(quiz: Quiz): Quiz | null {
   return s ? previousChunk(s, quiz) : null;
 }
 
+const unlockHistory = (): UnlockHistory => ({
+  attemptsOf,
+  everProficient: (q) => everProficient(attemptsOf(q), (a) => gradeOf(a, app.cps)),
+  unlocks: app.unlocks,
+  since: app.settings.schedule.unlocksSince,
+});
+
 // Chunks appear one at a time: a chunk after the first stays locked until
-// the previous chunk has been cleared once (or retired). A chunk that has
-// been played stays in, whatever happens to the one before it.
+// the cumulative quiz of the chunks before it is cracked (see unlocks.ts).
+// A chunk that has been played stays in, whatever happens to the others.
 function waitingOnChunk(quiz: Quiz): boolean {
-  const prev = previousChunkOf(quiz);
-  if (!prev || prev.retired) return false;
-  if (attemptsOf(quiz).length) return false;
-  return !attemptsOf(prev).some((a) => a.cleared);
+  const s = seriesOf(quiz);
+  return !!s && !chunkOpen(s, quiz, previousChunkOf(quiz), unlockHistory());
 }
 
-// The chunks a combined quiz still waits on: the ones that have never been
-// proficient at its level. Once in, it stays in when a chunk is failed later;
-// a chunk added to the series takes it out until that one is proficient too.
-function waitingOnParts(quiz: Quiz): Quiz[] {
-  return (quiz.parts ?? []).filter((q) => !everProficient(attemptsOf(q), (a) => gradeOf(a, app.cps)));
+// The cumulative quizzes of the series in your library, by series title.
+export function unlocks(today = localDate(new Date())): Unlock[] {
+  return app.series.filter((s) => app.library.includes(s.id))
+    .map((s) => unlockOf(s, (q) => !waitingOnChunk(q), unlockHistory(), today))
+    .filter((u): u is Unlock => u !== null)
+    .sort((a, b) => a.series.title.localeCompare(b.series.title, undefined, { numeric: true }));
 }
 
 // A quiz is locked while its chunk waits on the previous chunk, and beyond
-// the first level until the previous level of its chunk is proficient. A
-// combined quiz is locked until every chunk has been proficient.
+// the first level until the previous level of its chunk is proficient.
 export function locked(quiz: Quiz): boolean {
-  if (quiz.parts) return waitingOnParts(quiz).length > 0;
   if (waitingOnChunk(quiz)) return true;
   const prev = previousOf(quiz);
   return !!prev && ownState(prev).status !== "proficient";
@@ -213,12 +225,12 @@ export function locked(quiz: Quiz): boolean {
 
 // Why a quiz is locked, for display.
 export function lockReason(quiz: Quiz): string {
-  if (quiz.parts) {
-    const names = waitingOnParts(quiz).map((q) => q.chunk);
-    const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
-    return `appears when ${listed} ${names.length > 1 ? "are" : "is"} proficient`;
+  const s = seriesOf(quiz);
+  if (s && waitingOnChunk(quiz)) {
+    if (!gated(s)) return `appears when ${previousChunkOf(quiz)?.title} is cleared`;
+    const before = s.chunks[s.chunks.indexOf(quiz.chunk) - 1];
+    return `appears when you crack the cumulative quiz through ${before} in Unlocks`;
   }
-  if (waitingOnChunk(quiz)) return `appears when ${previousChunkOf(quiz)?.title} is cleared`;
   return `unlocks when ${previousOf(quiz)?.title} is proficient`;
 }
 
@@ -310,7 +322,7 @@ export function playable(quiz: Quiz, state: QuizState, today = localDate(new Dat
 }
 
 export function recordAttempt(attempt: Attempt): void {
-  app.attempts.push(attempt);
+  (isUnlock(attempt) ? app.unlocks : app.attempts).push(attempt);
   if (attempt.kind === "calibration") app.cps = typingSpeed(app.attempts) ?? DEFAULT_CPS;
   appendAttempt(attempt).catch((e) => console.error("could not log attempt", e));
 }

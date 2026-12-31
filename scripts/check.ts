@@ -15,7 +15,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { assembleSeries, parseQuiz, parseSeries, type Quiz } from "../src/quiz/format";
+import { assembleSeries, cumulativeQuiz, firstLevel, gated, parseQuiz, parseSeries, type Quiz } from "../src/quiz/format";
 import { normalize } from "../src/quiz/match";
 import { answersInOrder, byText } from "../src/quiz/order";
 
@@ -40,7 +40,7 @@ function checkQuiz(where: string, quiz: Quiz, dir: string): void {
       const n = normalize(form);
       if (n === "") report(where, `item ${i + 1}: empty answer after normalization ("${form}")`);
       const prev = seen.get(n);
-      // Two chunks may take the same short form ("Johnson"); in their combined
+      // Two chunks may take the same short form ("Johnson"); in a cumulative
       // prompt quiz each still takes it on its own prompt.
       if (prev !== undefined && prev !== item.canonical && !(quiz.parts && quiz.mode === "prompt")) {
         report(where, `item ${i + 1}: "${form}" collides with "${prev}"`);
@@ -147,8 +147,11 @@ for (const name of folders(root)) {
     report(name, (e as Error).message.replace(`${root}/`, ""));
     continue;
   }
-  // The combined quizzes Tembo makes: two chunks can clash though each is fine.
-  for (const q of series.quizzes) if (q.parts) checkQuiz(`${name}, ${q.chunk}, ${q.level}`, q, dir);
+  // The cumulative quiz of all the chunks, which Tembo makes: two chunks can
+  // clash though each is fine alone.
+  const chunks = firstLevel(series);
+  if (gated(series)) checkQuiz(`${name}, cumulative`, cumulativeQuiz(series, chunks), dir);
+  else if (chunks.length > 1) report(name, "chunks can't be put in one cumulative quiz (diagrams, or different modes)");
   // An article line whose text is no prompt or answer of the series links
   // nothing; most likely a misspelling.
   const texts = new Set(quizzes.flatMap((q) => q.items.flatMap((it) => [it.canonical, it.prompt?.text ?? ""])));

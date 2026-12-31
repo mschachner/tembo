@@ -31,6 +31,7 @@ export interface Attempt {
   missed: string[];
   rejected: number;      // rejected submissions in total (list mode can't attribute them to items)
   items: ItemResult[];   // file order
+  covers?: string[];     // cumulative quizzes: ids of the chunks' quizzes it was made of
   order?: number[];      // item indices in the order they were displayed
 }
 
@@ -78,6 +79,7 @@ export function makeAttempt(
     missed,
     rejected,
     items,
+    ...(quiz.parts ? { covers: quiz.parts.map((q) => q.id) } : {}),
     order,
   };
 }
