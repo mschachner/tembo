@@ -78,7 +78,7 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
 
   // Leave without recording anything: the attempt never happened.
   function cancel(): void {
-    if (session.finished || !canCancel(session)) return;
+    if (session.finished) return;
     session.finished = true;
     window.clearInterval(session.timer);
     nav.home();
@@ -90,7 +90,6 @@ function startSession(quiz: Quiz, order: number[], onFinish: (attempt: Attempt) 
 function markFound(session: Session, idx: number, typed: string): boolean {
   const first = session.quiz.kind !== "unlock" && !session.everFound.has(session.quiz.items[idx].canonical);
   session.foundOrder.push(idx);
-  session.cancelButton.hidden = !canCancel(session);
   session.timing[idx].acceptedMs = session.elapsedMs();
   session.timing[idx].typedChars = typed.length;
   session.score.textContent = `${session.foundOrder.length} / ${session.quiz.items.length}`;
@@ -125,7 +124,6 @@ function focusBox(el: HTMLElement | null | undefined): void {
 
 function reject(session: Session, input: AnswerBox, idx?: number): void {
   session.rejected++;
-  session.cancelButton.hidden = !canCancel(session);
   if (idx !== undefined) {
     session.timing[idx].wrong++;
     (session.timing[idx].guesses ??= []).push(input.value.trim());
@@ -159,12 +157,6 @@ function lockedAnswer(session: Session, idx: number, cls: string): HTMLElement {
 // nothing, and the Watering Hole unlocks once it has been played.
 function canGiveUp(quiz: Quiz): boolean {
   return quiz.kind !== "calibration";
-}
-
-// A cumulative quiz gets one attempt a day, so it can be cancelled only
-// until the first answer goes in, right or wrong.
-function canCancel(session: Session): boolean {
-  return session.quiz.kind !== "unlock" || session.foundOrder.length + session.rejected === 0;
 }
 
 // Which attempt this is, shown under the title until the quiz is first
