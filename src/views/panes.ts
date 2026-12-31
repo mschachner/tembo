@@ -622,7 +622,7 @@ function unlockRow(u: Unlock): ListRow {
   const where: Record<UnlockStatus, string> = {
     ready: u.attempts ? plural(u.attempts, "attempt") : "new",
     tomorrow: plural(u.attempts, "attempt"),
-    waiting: `${parts - u.waitingOn.length}/${parts} proficient`,
+    waiting: `${parts - u.waitingOn.length}/${parts} cleared`,
     cracked: "cracked",
   };
   return { id: u.series.id, title: u.series.title, playable: u.status === "ready", locked: u.status === "waiting", proficient: false, meta: `${where[u.status]} · ${u.quiz.items.length}` };
@@ -630,10 +630,10 @@ function unlockRow(u: Unlock): ListRow {
 
 // A cumulative quiz's details: what it takes, what it opens, and how the
 // chunks in it stand. Its items aren't listed.
-function unlockPanes(u: Unlock, today: string): { head: HTMLElement; panes: Pane[]; grid: HTMLElement } {
+function unlockPanes(u: Unlock): { head: HTMLElement; panes: Pane[]; grid: HTMLElement } {
   const parts = u.quiz.parts!;
   const state: Record<UnlockStatus, string> = {
-    ready: "ready", tomorrow: "next attempt tomorrow", waiting: "opens when every chunk below has been proficient",
+    ready: "ready", tomorrow: "next attempt tomorrow", waiting: "opens when every chunk below has been cleared",
     cracked: "cracked",
   };
   const goal = u.status === "cracked" ? "Every chunk is unlocked."
@@ -646,7 +646,7 @@ function unlockPanes(u: Unlock, today: string): { head: HTMLElement; panes: Pane
     id: "chunks", title: "Chunks in it", entries: parts, key: (q) => q.id,
     cols: "minmax(0, 1fr) minmax(11ch, 1fr) 6ch", head: ["chunk", "status", "items"],
     rowClass: (q) => u.waitingOn.includes(q) ? "" : "instant",
-    cells: (q) => [q.chunk, u.waitingOn.includes(q) ? statusWord(q, today) : "proficient", String(q.items.length)],
+    cells: (q) => [q.chunk, u.waitingOn.includes(q) ? "not cleared" : "cleared", String(q.items.length)],
     activate: (q) => () => nav.quiz(q),
   });
   return { head, panes: [table], grid: h("div", { class: "detail-grid rich" }, h("div", { class: "tables" }, table.el)) };
@@ -659,7 +659,7 @@ function unlocksView(today: string, legend: HTMLElement, root: HTMLElement): { e
   const byId = (id: string | undefined) => all.find((u) => u.series.id === id);
   let detailIds: string[] = [];
   const show = (id: string) => {
-    const d = unlockPanes(byId(id)!, today);
+    const d = unlockPanes(byId(id)!);
     detail.replaceChildren(d.head, d.grid);
     setPanes(detailIds, d.panes);
     detailIds = d.panes.map((p) => p.id);

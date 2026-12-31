@@ -5,7 +5,7 @@ import { appendAttempt, deleteAttempt } from "./backend";
 import { DEFAULT_CPS, gradeOf, setInstantSeconds, typingSpeed } from "./grade";
 import { belongsTo, isCalibration, isUnlock, parseLog, type AnyAttempt } from "./log";
 import { assembleSeries, gated, parseQuiz, parseSeries, previousChunk, previousLevel, type Quiz, type Series } from "./quiz/format";
-import { everProficient, isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
+import { isDue, localDate, NEW_STATE, planDays, replay, withPlan, type QuizState } from "./schedule";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { configureSound } from "./sound";
 import { applyTheme, FALLBACK_THEME, parseTheme, type Theme } from "./theme";
@@ -194,7 +194,6 @@ export function previousChunkOf(quiz: Quiz): Quiz | null {
 
 const unlockHistory = (): UnlockHistory => ({
   attemptsOf,
-  everProficient: (q) => everProficient(attemptsOf(q), (a) => gradeOf(a, app.cps)),
   unlocks: app.unlocks,
   since: app.settings.schedule.unlocksSince,
 });

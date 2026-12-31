@@ -37,11 +37,10 @@ describe("cumulativeQuiz", () => {
 
 describe("unlocking chunks", () => {
   const today = "2027-02-10";
-  // `played`: chunk quiz id → [cleared, when]; `proficient`: ids.
-  function world(s: Series, o: { played?: Record<string, [boolean, string]>; proficient?: string[]; unlocks?: [string[], boolean, string][]; since?: string }) {
+  // `played`: chunk quiz id → [cleared, when].
+  function world(s: Series, o: { played?: Record<string, [boolean, string]>; unlocks?: [string[], boolean, string][]; since?: string }) {
     const h: UnlockHistory = {
       attemptsOf: (q) => { const p = o.played?.[q.id]; return p ? [{ cleared: p[0], endedAt: p[1], startedAt: p[1] } as Attempt] : []; },
-      everProficient: (q) => (o.proficient ?? []).includes(q.id),
       unlocks: (o.unlocks ?? []).map(([covers, cleared, at]) => ({ quizId: "flags/_unlock", covers, cleared, startedAt: at, endedAt: at }) as Attempt),
       since: o.since ?? "2027-01-01T00:00:00",
     };
@@ -52,14 +51,14 @@ describe("unlocking chunks", () => {
   const [a, b, c] = ["flags/a", "flags/b", "flags/c"];
   const cleared: [boolean, string] = [true, "2027-01-20T12:00:00"];
 
-  it("waits for the open chunks to be proficient; clearing them isn't enough", () => {
+  it("waits for every open chunk to be cleared once", () => {
     expect(world(make(), {})).toEqual({ open: "A", status: "waiting", next: "B", attempts: 0, items: 2 });
-    expect(world(make(), { played: { [a]: cleared } })).toMatchObject({ open: "A", status: "waiting" });
-    expect(world(make(), { played: { [a]: cleared }, proficient: [a] })).toMatchObject({ open: "A", status: "ready", next: "B" });
+    expect(world(make(), { played: { [a]: [false, "2027-01-20T12:00:00"] } })).toMatchObject({ open: "A", status: "waiting" });
+    expect(world(make(), { played: { [a]: cleared } })).toMatchObject({ open: "A", status: "ready", next: "B" });
   });
 
   it("gives one attempt a day until it is cracked, which opens one chunk", () => {
-    const base = { played: { [a]: cleared }, proficient: [a] };
+    const base = { played: { [a]: cleared } };
     expect(world(make(), { ...base, unlocks: [[[a], false, "2027-02-10T09:00:00"]] })).toMatchObject({ open: "A", status: "tomorrow", attempts: 1 });
     expect(world(make(), { ...base, unlocks: [[[a], false, "2027-02-09T09:00:00"]] })).toMatchObject({ open: "A", status: "ready", attempts: 1 });
     expect(world(make(), { ...base, unlocks: [[[a], true, "2027-02-10T09:00:00"]] })).toEqual({ open: "AB", status: "waiting", next: "C", attempts: 0, items: 3 });
@@ -67,7 +66,7 @@ describe("unlocking chunks", () => {
 
   it("stays cracked at the last chunk, and opens a chunk added later at once", () => {
     const s = make("retired: true");
-    const done = { proficient: [a, b], unlocks: [[[a], true, "2027-01-20T09:00:00"], [[a, b], true, "2027-02-01T09:00:00"]] as [string[], boolean, string][] };
+    const done = { played: { [a]: cleared, [b]: cleared }, unlocks: [[[a], true, "2027-01-20T09:00:00"], [[a, b], true, "2027-02-01T09:00:00"]] as [string[], boolean, string][] };
     expect(world(s, done)).toMatchObject({ open: "ABC", status: "cracked", next: null });
     expect(world(make(), done)).toMatchObject({ open: "ABC", status: "waiting", next: null, items: 4 });
   });
@@ -75,7 +74,7 @@ describe("unlocking chunks", () => {
   it("keeps the chunks that had appeared or been played before", () => {
     const old: [boolean, string] = [true, "2026-12-20T12:00:00"];
     expect(world(make(), { played: { [a]: old } })).toMatchObject({ open: "AB", status: "waiting", next: "C" });
-    expect(world(make(), { played: { [a]: old, [b]: [false, "2027-01-20T12:00:00"] }, proficient: [a, b] })).toMatchObject({ open: "AB", status: "ready", items: 3 });
+    expect(world(make(), { played: { [a]: old, [b]: cleared } })).toMatchObject({ open: "AB", status: "ready", items: 3 });
     expect(world(make(), { played: { [c]: cleared } })).toMatchObject({ open: "AC", next: "B" });
   });
 

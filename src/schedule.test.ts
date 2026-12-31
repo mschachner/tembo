@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, everProficient, isDue, multiplier, NEW_STATE, planDays, replay, step, withPlan, type QuizState } from "./schedule";
+import { addDays, daysBetween, isDue, multiplier, NEW_STATE, planDays, replay, step, withPlan, type QuizState } from "./schedule";
 import type { AttemptV1 } from "./log";
 
 function attempt(endedAt: string, cleared: boolean): AttemptV1 {
@@ -43,16 +43,6 @@ describe("step / replay", () => {
     expect(s4.intervalDays).toBe(1);
     expect(s4.dueDate).toBe("2026-10-18");
     expect(s4.attempts).toBe(4);
-  });
-
-  it("remembers having been proficient after a later failure", () => {
-    const clears = ["01-01", "01-02", "01-05", "01-14", "02-10"].map((d) => attempt(`2026-${d}T20:00:00`, true));
-    const failed = [...clears, attempt("2026-05-01T20:00:00", false)];
-    expect(everProficient(clears.slice(0, 4), () => 1)).toBe(false);
-    expect(everProficient(clears, () => 1)).toBe(true);
-    expect(replay(failed, () => 1).status).toBe("learning");
-    expect(everProficient(failed, () => 1)).toBe(true);
-    expect(everProficient([], () => 1)).toBe(false);
   });
 
   it("overdue clears advance from the attempt date, not the due date", () => {
