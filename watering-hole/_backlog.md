@@ -30,6 +30,13 @@ chat.
   the chunks out itself (a chunk appears once the chunk before it has been
   cleared), so the queue doesn't need to. Delete any later queue lines that
   are chunks of the series just built.
+- Chunk size: at most 15 items per chunk, in every new quiz and at every level
+  (Mark, 2026-12-31). This replaces the 8–30 items in the daily task's prompt.
+  Split anything longer into even chunks, at natural breaks where there are
+  any: 32 elements become three chunks, not 15 + 15 + 2. A queue line that
+  names one range or covers a whole list is split the same way, all in the
+  same run; a "set N" line is a single chunk of up to 15. Chunks built before
+  this rule stay as they are unless Mark asks for them to be split.
 - Every series gets a `tags:` header in series.txt; the first tag is its
   topic and is used for grouping in the app. Reuse existing topics where one
   fits (geography, history, literature, science, mathematics, music, language,
