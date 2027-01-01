@@ -51,7 +51,7 @@ chat.
   `level: no clues` (the same prompts without the data columns) or
   `level: list` (list mode where prompt mode gave the order away). A level
   never just presents the same items in reverse order. Tembo already
-  shuffles a prompt quiz once it is proficient, so no level is needed for
+  shuffles a prompt quiz once it is proficient (fixed-order series aside), so no level is needed for
   random order. List the levels in order in the series' `levels:` header. Tembo hides a level until the
   previous level of that chunk is proficient, then brings it into rotation
   on its own; only series ids go in `library.txt` in the data repository (`tembo-data`). Also look over the
@@ -64,6 +64,17 @@ chat.
   text prompt) or `order: scrambled` (image prompts, such as flags) in the
   quiz.txt header; see "Order" in `src/quiz/format.ts`. `npm run check`
   reports quizzes that need it.
+- Fixed order (Mark, 2027-01-01): a series that is a well-defined, rigid
+  sequence gets `order: fixed` in its series.txt, and Tembo then never
+  shuffles it, proficient or cumulative. That means numbered or year-by-year
+  lists of one thing after another: presidents, Best Picture winners, Bond
+  films in order, a ranking asked by rank. Not material that merely has dates
+  or a customary order (director of the film, element symbols). Write its
+  lines in sequence. When a new chunk comes earlier in the sequence than the
+  chunks already built, append it to `chunks:` as usual and add `sequence:`
+  with every chunk in the material's order, so the cumulative quiz runs in
+  order. A level that isn't asked in sequence (flipped) keeps its own
+  `order:` header. See "Order" in `src/quiz/format.ts`.
 - Some material has no harder level, and its series stays at one level. A
   plain list (the Greek alphabet) has no pairs to flip. Material whose items
   are paired with something that can be read off the item itself (each NATO

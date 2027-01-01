@@ -2,6 +2,7 @@ title: US vice presidents
 tags: history, us vice presidents
 levels: standard, flipped
 chunks: 1789–1899, 1901–present
+order: fixed
 ---
 Thomas Jefferson (1st VP) => Thomas Jefferson
 Thomas Jefferson (2nd VP) => Thomas Jefferson

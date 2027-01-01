@@ -3,10 +3,12 @@ import type { Quiz } from "./format";
 
 // The order a prompt quiz's items are laid out in, as item indices. Until
 // the quiz is proficient this is the same on every attempt, as its `order:`
-// header says; once proficient (and always for the calibration quiz and cumulative quizzes) it is
-// a fresh shuffle.
+// header says; once proficient (and always for the calibration quiz and
+// cumulative quizzes) it is a fresh shuffle. A series that is a sequence
+// (`order: fixed`) keeps file order throughout.
 export function promptOrder(quiz: Pick<Quiz, "id" | "kind" | "order" | "items">, proficient: boolean, random: () => number = Math.random): number[] {
   const inFile = quiz.items.map((_, i) => i);
+  if (quiz.order === "fixed") return inFile;
   if (quiz.kind !== "normal" || proficient) return shuffled(inFile, random);
   switch (quiz.order) {
     case "file": return inFile;

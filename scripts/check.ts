@@ -57,7 +57,7 @@ function checkQuiz(where: string, quiz: Quiz, dir: string): void {
   // Answers listed A–Z let a prompt's neighbors give its answer away, unless
   // the prompts are text in the same order (letter → code word), where the
   // prompt itself already says as much.
-  if (quiz.mode === "prompt" && !quiz.diagram && quiz.kind === "normal" && quiz.order === "file" && answersInOrder(quiz)) {
+  if (quiz.mode === "prompt" && !quiz.diagram && quiz.kind === "normal" && (quiz.order === "file" || quiz.order === "fixed") && answersInOrder(quiz)) {
     const texts = quiz.items.map((it) => it.prompt?.text ?? "");
     const promptsAlike = quiz.items.every((it) => !it.prompt?.image) && texts.every((t, i) => i === 0 || byText(texts[i - 1], t) <= 0);
     if (!promptsAlike) report(where, `answers are listed A–Z, so their order gives them away; add \`order: ${quiz.items.some((it) => it.prompt?.image) ? "scrambled" : "prompt"}\``);

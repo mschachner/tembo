@@ -10,7 +10,8 @@
 // one is proficient. Level names are free
 // text; by convention a flipped level swaps prompts and answers (capital →
 // country). Order is not a level: a prompt quiz is shuffled once proficient;
-// until then its `order:` header says how its prompts are laid out.
+// until then its `order:` header says how its prompts are laid out. A series
+// that is itself a sequence (US presidents) is never shuffled.
 //
 // series.txt:
 //
@@ -19,6 +20,8 @@
 //   tags: geography, capitals     # the first tag is the topic, used for grouping
 //   levels: standard, flipped     # in order, easiest first (default: one level, "standard")
 //   chunks: A–M, N–W              # in order (default: the chunks the quizzes name, in folder order)
+//   order: fixed                  # optional; never shuffle the series; see "Order" below
+//   sequence: 1–20, 21–40         # optional, with `order: fixed`; see "Order" below
 //   retired: true                 # optional; drop the whole series from the schedule
 //   ---                           # optional; see "Wikipedia links" below
 //   Thalia => Thalia (Muse)
@@ -95,7 +98,19 @@
 // countries listed A–Z). `npm run check` reports such quizzes. Use `prompt`
 // when the prompts are text and `scrambled` when they are images. Once the
 // quiz is proficient it is shuffled afresh on every attempt, whatever the
-// header says. Diagrams ignore `order:`.
+// header says; so is a cumulative quiz. Diagrams ignore `order:`.
+//
+// Except in a series that is a rigid sequence, where what comes next is part
+// of the material: US presidents, Best Picture winners, Bond films in order.
+// Its series.txt says `order: fixed`, and its prompt quizzes, the cumulative
+// one included, always keep the order of their lines. Merely having dates
+// does not make a sequence (directors of films). A quiz of the series with an
+// `order:` header of its own (a flipped level, laid out A–Z) follows that
+// header instead, and is shuffled like any other.
+//
+// The cumulative quiz takes the chunks in the order of `chunks:`, the order
+// they open in. Where that is not the order of the material (an earlier
+// stretch added later), `sequence:` lists every chunk in the material's order.
 //
 // Diagrams. With `layout: diagram` the answers are nodes of a picture
 // that Tembo draws, and the lines after `---` are of three kinds:
@@ -116,7 +131,7 @@ import { pathParts } from "../platform";
 
 export type Mode = "list" | "prompt";
 export type Kind = "normal" | "calibration" | "unlock";   // unlock: a cumulative quiz, never written in a file
-export type Order = "file" | "prompt" | "scrambled";
+export type Order = "file" | "prompt" | "scrambled" | "fixed";   // fixed: set by the series, never in quiz.txt
 
 export interface Prompt {
   text: string;
@@ -171,7 +186,7 @@ export interface Quiz {
   columns: string[];     // names of the per-item data columns
   promptLabel: string;   // table headings ("" for none)
   answerLabel: string;
-  order: Order;          // how prompts are laid out before the quiz is proficient
+  order: Order;          // how prompts are laid out before the quiz is proficient (always, when fixed)
   items: Item[];
   diagram?: Diagram;     // set when `layout: diagram`
   parts?: Quiz[];        // set on a cumulative quiz: the chunks' quizzes it is made of
@@ -214,6 +229,8 @@ export interface SeriesMeta {
   tags: string[];
   levels: string[];        // easiest first
   chunks: string[] | null;
+  fixed: boolean;          // `order: fixed`: a sequence, never shuffled
+  sequence: string[] | null;   // the chunks in the material's order, where `chunks` isn't
   retired: boolean;
   articles: Map<string, string>;   // prompt or answer text → its Wikipedia article ("" for none)
 }
@@ -241,6 +258,12 @@ export function parseSeries(source: string, path = "", dir = ""): SeriesMeta {
   const chunks = header.chunks === undefined ? null : list(header.chunks);
   if (chunks && new Set(chunks).size !== chunks.length) throw new QuizFormatError(0, "a chunk is listed twice");
   if (chunks && chunks.length === 0) throw new QuizFormatError(0, "`chunks:` names no chunks");
+  if (header.order !== undefined && header.order !== "fixed") {
+    throw new QuizFormatError(0, `unknown order "${header.order}" for a series (only \`fixed\`)`);
+  }
+  const fixed = header.order === "fixed";
+  const sequence = header.sequence === undefined ? null : list(header.sequence);
+  if (sequence && !fixed) throw new QuizFormatError(0, "`sequence:` needs `order: fixed`");
   return {
     path,
     dir,
@@ -249,6 +272,8 @@ export function parseSeries(source: string, path = "", dir = ""): SeriesMeta {
     tags: list(header.tags).map((t) => t.toLowerCase()),
     levels: levels.length ? levels : ["standard"],
     chunks,
+    fixed,
+    sequence,
     retired: (header.retired ?? "false").toLowerCase() === "true",
     articles,
   };
@@ -282,6 +307,9 @@ export function assembleSeries(meta: SeriesMeta, quizzes: Quiz[]): Series {
       throw new Error(`${bare.path}: no \`chunk:\` header, but the series has chunks (${chunks.filter(Boolean).join(", ")})`);
     }
     if (chunks.length === 0) chunks = [""];
+  }
+  if (meta.sequence && [...meta.sequence].sort().join("\n") !== [...chunks].sort().join("\n")) {
+    throw new Error(`${meta.path}: \`sequence:\` must name each of the series' chunks once (${chunks.join(", ")})`);
   }
   const series: Series = { ...meta, chunks, quizzes };
   const seen = new Map<string, Quiz>();
@@ -332,6 +360,8 @@ export function gated(series: Series): boolean {
 // made here, from their files; passing it takes every item. Its folder name
 // starts with `_`, which no quiz's can.
 export function cumulativeQuiz(series: Series, parts: Quiz[]): Quiz {
+  const { sequence } = series;
+  if (sequence) parts = [...parts].sort((a, b) => sequence.indexOf(a.chunk) - sequence.indexOf(b.chunk));
   const first = parts[0];
   const columns = [...new Set(parts.flatMap((q) => q.columns))];
   const items: Item[] = [];
@@ -419,8 +449,9 @@ export function parseQuiz(source: string, path = "", dir = "", series?: SeriesMe
   }
   if (items.length === 0) throw new QuizFormatError(lines.length, "quiz has no items");
 
-  const order = (header.order ?? "file") as Order;
-  if (order !== "file" && order !== "prompt" && order !== "scrambled") {
+  const order = (header.order ?? (series?.fixed ? "fixed" : "file")) as Order;
+  if (header.order === "fixed") throw new QuizFormatError(0, "`order: fixed` goes in series.txt");
+  if (order !== "fixed" && order !== "file" && order !== "prompt" && order !== "scrambled") {
     throw new QuizFormatError(0, `unknown order "${header.order}"`);
   }
   if (order === "prompt" && items.some((it) => it.prompt?.image)) {
