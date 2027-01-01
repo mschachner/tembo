@@ -1,2 +1,3 @@
 title: Signs of the zodiac
 tags: culture, astrology
+order: fixed

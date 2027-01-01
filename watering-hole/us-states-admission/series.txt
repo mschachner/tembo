@@ -2,6 +2,7 @@ title: US states in order of admission
 tags: history, us states
 levels: standard, no clues
 chunks: 1–25, 26–50
+order: fixed
 ---
 Georgia => Georgia (U.S. state)
 New York => New York (state)

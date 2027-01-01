@@ -1,6 +1,7 @@
 title: Ten longest rivers in the world
 tags: geography, rivers
 levels: standard, in order
+order: fixed
 ---
 Amazon => Amazon River
 Mississippi–Missouri => Mississippi River

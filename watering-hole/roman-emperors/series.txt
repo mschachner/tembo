@@ -2,5 +2,6 @@ title: Roman emperors
 tags: history, roman emperors
 levels: standard, no clues
 chunks: 27 BC–AD 96, 96–235
+order: fixed
 ---
 Geta => Geta (emperor)

@@ -15,7 +15,8 @@ images it references (both formats are documented at the top of
 A–M, N–W) by levels (how hard: standard, flipped, no clues). `series.txt`
 carries the title, the `tags:` (the first tag is the topic the Library and
 Watering Hole can group by, with `t`), the `levels:` in order and, when
-there are several, the `chunks:` in order; each `quiz.txt` names its
+there are several, the `chunks:` in order, and `order: fixed` for a series that
+is a rigid sequence (US presidents), which is never shuffled; each `quiz.txt` names its
 `chunk:` and `level:`. Importing a series puts its first chunk into rotation at
 the first level; the next level of a chunk unlocks when the previous one is
 proficient. The next chunk appears by way of the Unlocks tab: once every chunk

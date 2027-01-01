@@ -2,6 +2,7 @@ title: English and British monarchs in order
 tags: history, monarchs
 levels: standard, no clues
 chunks: 1066–1485, 1485–present
+order: fixed
 ---
 William I => William the Conqueror
 William II => William II of England

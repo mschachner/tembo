@@ -440,7 +440,8 @@ function playList(quiz: Quiz): void {
 
 function playPrompt(quiz: Quiz): void {
   // Laid out the same way on every attempt while you're learning a quiz (as
-  // its `order:` header says), and shuffled once it's proficient.
+  // its `order:` header says), and shuffled once it's proficient,
+  // unless its series is a sequence (`order: fixed`).
   const order = promptOrder(quiz, stateOf(quiz).status === "proficient");
   const session = startSession(quiz, order, (attempt) => showResults(quiz, attempt, order));
   const found = (idx: number) => session.foundOrder.includes(idx);
