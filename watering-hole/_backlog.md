@@ -105,7 +105,6 @@ chat.
 
 ## Queue
 
-- [ ] Nhgube bs gur abiry, frg 3 (cebzcg) — arj puhax bs nhgube-bs-gur-abiry
 - [ ] Syntf bs gur HF fgngrf (cebzcg, vzntrf) — pheerag bssvpvny qrfvtaf, vapyhqvat gur 2020f punatrf
 - [ ] Ryrzrag flzobyf, 87–118 (cebzcg) — arj puhax bs ryrzrag-flzobyf
 - [ ] Jnyg Qvfarl Navzngvba Fghqvbf svyzf va beqre (cebzcg: "1fg" → Fabj Juvgr naq gur Frira Qjnesf) — nyy bs gurz, puhaxrq ol ren
@@ -277,3 +276,4 @@ chat.
 - [x] Capitals of Australian states and territories (prompt) — own pick, backlog empty — added 2026-12-29 as capitals-of-australian-states
 - [x] Mohs scale of mineral hardness (prompt: "7" → Quartz) — own pick, backlog empty — added 2026-12-30 as mohs-scale
 - [x] Beatles UK studio albums in order (prompt: "7th" → Revolver) — own pick, backlog empty — added 2026-12-31 as beatles-studio-albums
+- [x] Author of the novel, set 3 (prompt) — new chunk of author-of-the-novel — added 2027-01-01 as author-of-the-novel/set-3

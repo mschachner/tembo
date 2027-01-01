@@ -1,0 +1,24 @@
+chunk: set 3
+mode: prompt
+pass: 100
+columns: Published
+prompt-label: Novel
+answer-label: Author
+wiki-prompt: {prompt}
+wiki-answer: {answer}
+---
+Tom Jones :: Henry Fielding | Fielding ;; 1749
+Ivanhoe :: Walter Scott | Sir Walter Scott | Scott ;; 1820
+The Last of the Mohicans :: James Fenimore Cooper | Fenimore Cooper | Cooper ;; 1826
+Uncle Tom's Cabin :: Harriet Beecher Stowe | Beecher Stowe | Stowe ;; 1852
+Fathers and Sons :: Ivan Turgenev | Turgenev | Turgeniev | Ivan Turgeniev ;; 1862
+The Moonstone :: Wilkie Collins | Collins | William Wilkie Collins ;; 1868
+The Hound of the Baskervilles :: Arthur Conan Doyle | Sir Arthur Conan Doyle | Conan Doyle | Doyle ;; 1902
+Sons and Lovers :: D. H. Lawrence | Lawrence | David Herbert Lawrence ;; 1913
+A Passage to India :: E. M. Forster | Forster | Edward Morgan Forster ;; 1924
+All Quiet on the Western Front :: Erich Maria Remarque | Remarque ;; 1928
+Gone with the Wind :: Margaret Mitchell | Mitchell ;; 1936
+Doctor Zhivago :: Boris Pasternak | Pasternak ;; 1957
+On the Road :: Jack Kerouac | Kerouac ;; 1957
+A Clockwork Orange :: Anthony Burgess | Burgess ;; 1962
+Midnight's Children :: Salman Rushdie | Rushdie ;; 1981
