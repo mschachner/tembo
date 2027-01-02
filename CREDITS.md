@@ -31,3 +31,8 @@ country-flags still has the designs they replaced: Afghanistan
 Painting images in `watering-hole/painter-of-the-painting/` are reproductions of
 public-domain paintings from [Wikimedia Commons](https://commons.wikimedia.org),
 downsized to 500 px wide.
+
+Flag images in `watering-hole/flags-of-us-states/` are the current official US
+state flags from [Wikimedia Commons](https://commons.wikimedia.org) (`Flag of <state>.svg`),
+in the public domain except Mississippi's, which Commons lists as copyrighted
+free use.

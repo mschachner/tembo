@@ -1,0 +1,21 @@
+chunk: Nebraska–Pennsylvania
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: State
+wiki-prompt: Flag of {prompt}
+wiki-answer: {answer}
+order: scrambled
+---
+![Nebraska](flags/ne.svg) :: Nebraska
+![Nevada](flags/nv.svg) :: Nevada
+![New Hampshire](flags/nh.svg) :: New Hampshire
+![New Jersey](flags/nj.svg) :: New Jersey
+![New Mexico](flags/nm.svg) :: New Mexico
+![New York (state)](flags/ny.svg) :: New York
+![North Carolina](flags/nc.svg) :: North Carolina
+![North Dakota](flags/nd.svg) :: North Dakota
+![Ohio](flags/oh.svg) :: Ohio
+![Oklahoma](flags/ok.svg) :: Oklahoma
+![Oregon](flags/or.svg) :: Oregon
+![Pennsylvania](flags/pa.svg) :: Pennsylvania

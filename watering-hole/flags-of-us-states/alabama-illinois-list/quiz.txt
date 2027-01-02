@@ -1,0 +1,20 @@
+chunk: Alabama–Illinois
+level: list
+title: US states, Alabama–Illinois
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois

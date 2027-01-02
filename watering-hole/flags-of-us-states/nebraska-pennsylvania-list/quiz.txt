@@ -1,0 +1,19 @@
+chunk: Nebraska–Pennsylvania
+level: list
+title: US states, Nebraska–Pennsylvania
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania

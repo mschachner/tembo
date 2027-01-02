@@ -1,0 +1,22 @@
+chunk: Alabama–Illinois
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: State
+wiki-prompt: Flag of {prompt}
+wiki-answer: {answer}
+order: scrambled
+---
+![Alabama](flags/al.svg) :: Alabama
+![Alaska](flags/ak.svg) :: Alaska
+![Arizona](flags/az.svg) :: Arizona
+![Arkansas](flags/ar.svg) :: Arkansas
+![California](flags/ca.svg) :: California
+![Colorado](flags/co.svg) :: Colorado
+![Connecticut](flags/ct.svg) :: Connecticut
+![Delaware](flags/de.svg) :: Delaware
+![Florida](flags/fl.svg) :: Florida
+![Georgia (U.S. state)](flags/ga.svg) :: Georgia
+![Hawaii](flags/hi.svg) :: Hawaii
+![Idaho](flags/id.svg) :: Idaho
+![Illinois](flags/il.svg) :: Illinois

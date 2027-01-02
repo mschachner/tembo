@@ -1,0 +1,20 @@
+chunk: Indiana–Montana
+level: list
+title: US states, Indiana–Montana
+mode: list
+pass: 100
+wiki-answer: {answer}
+---
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana

@@ -1,0 +1,10 @@
+title: Flags of the US states
+tags: geography, flags
+levels: standard, list
+chunks: Alabama–Illinois, Indiana–Montana, Nebraska–Pennsylvania, Rhode Island–Wyoming
+---
+Georgia => Georgia (U.S. state)
+Washington => Washington (state)
+New York => New York (state)
+New York (state) => Coat of arms of New York
+Washington (state) => Flag of Washington

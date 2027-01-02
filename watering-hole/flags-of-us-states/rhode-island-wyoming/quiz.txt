@@ -1,0 +1,21 @@
+chunk: Rhode Island–Wyoming
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: State
+wiki-prompt: Flag of {prompt}
+wiki-answer: {answer}
+order: scrambled
+---
+![Rhode Island](flags/ri.svg) :: Rhode Island
+![South Carolina](flags/sc.svg) :: South Carolina
+![South Dakota](flags/sd.svg) :: South Dakota
+![Tennessee](flags/tn.svg) :: Tennessee
+![Texas](flags/tx.svg) :: Texas
+![Utah](flags/ut.svg) :: Utah
+![Vermont](flags/vt.svg) :: Vermont
+![Virginia](flags/va.svg) :: Virginia
+![Washington (state)](flags/wa.svg) :: Washington
+![West Virginia](flags/wv.svg) :: West Virginia
+![Wisconsin](flags/wi.svg) :: Wisconsin
+![Wyoming](flags/wy.svg) :: Wyoming

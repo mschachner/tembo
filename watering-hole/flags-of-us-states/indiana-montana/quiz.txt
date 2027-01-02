@@ -1,0 +1,22 @@
+chunk: Indiana–Montana
+mode: prompt
+pass: 100
+prompt-label: Flag
+answer-label: State
+wiki-prompt: Flag of {prompt}
+wiki-answer: {answer}
+order: scrambled
+---
+![Indiana](flags/in.svg) :: Indiana
+![Iowa](flags/ia.svg) :: Iowa
+![Kansas](flags/ks.svg) :: Kansas
+![Kentucky](flags/ky.svg) :: Kentucky
+![Louisiana](flags/la.svg) :: Louisiana
+![Maine](flags/me.svg) :: Maine
+![Maryland](flags/md.svg) :: Maryland
+![Massachusetts](flags/ma.svg) :: Massachusetts
+![Michigan](flags/mi.svg) :: Michigan
+![Minnesota](flags/mn.svg) :: Minnesota
+![Mississippi](flags/ms.svg) :: Mississippi
+![Missouri](flags/mo.svg) :: Missouri
+![Montana](flags/mt.svg) :: Montana
